@@ -5,8 +5,8 @@ section: "rayo"
 order: 21
 repo: "rayo"
 path: "docs/SECURITY.md"
-commit: "a1eb966e976eba144c1098dd352a81de02812449"
-source: "https://github.com/pesaclarity/rayo/blob/a1eb966e976eba144c1098dd352a81de02812449/docs/SECURITY.md"
+commit: "0d699efcee7216698b3438cdab65139344456741"
+source: "https://github.com/pesaclarity/rayo/blob/0d699efcee7216698b3438cdab65139344456741/docs/SECURITY.md"
 edit: "https://github.com/pesaclarity/rayo/edit/main/docs/SECURITY.md"
 ---
 rayo runs model files and text it did not write: models bundled with an app now, models

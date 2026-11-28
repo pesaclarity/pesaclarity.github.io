@@ -5,8 +5,8 @@ section: "ml"
 order: 30
 repo: "pesaclarity-ml"
 path: "docs/DP-SGD-REVIEW.md"
-commit: "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
-source: "https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/DP-SGD-REVIEW.md"
+commit: "7df0dda904637a00376d4f730df50faa936617cc"
+source: "https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/DP-SGD-REVIEW.md"
 edit: "https://github.com/pesaclarity/pesaclarity-ml/edit/main/docs/DP-SGD-REVIEW.md"
 ---
 Review of the DP-SGD code against the privacy accountant's assumptions, the track thresholds
@@ -16,7 +16,7 @@ and the state of maintained DP libraries. First reviewed on 2026-11-04 on the Ke
 review of the Keras loop (`akili.train.keras_dp_sgd`, removed with TensorFlow in stage 5; it is
 at the `tflite-archive` tag); their line numbers refer to it there. dp-accounting went in stage
 5 too: its figures signed off in #3 are kept as the record in
-[`accountants.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/accountants.v1.json), beside Opacus's.
+[`accountants.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/accountants.v1.json), beside Opacus's.
 
 Some terms used below:
 
@@ -30,15 +30,35 @@ Some terms used below:
 * **Poisson sampling**: each step, every example joins the batch independently with probability
   q. Batch sizes vary.
 
+## 2026-11-25, later: 32 epochs on a new dataset
+
+`dp-sgd` and `audit-dp-sgd` now run 32 epochs (160 steps) at the same 400 people a step and σ
+3.0: RDP ε **4.66** (PRV 4.33) at δ 1e-6, within the app track's 8.0. The ledger's limit is on
+everything spent on one dataset, so `dp-sgd` moved to new invented people (seed 2029) rather
+than spend more of seed 2026, whose total was 5.82
+([CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md#transport-salary-and-money-from-people)). The loop, the
+accountant, `tracks.yaml` and `accountants.v1.json` are unchanged.
+
+## 2026-11-25: `dp-sgd` on payees as the app gives them
+
+The loop and accountant are unchanged. `dp-sgd` and `audit-dp-sgd` now sample 400 people a
+step (q 0.2) with σ 3.0 for 24 epochs (120 steps): RDP ε **4.007** (PRV 3.714) at δ 1e-6, from
+2.666, within the app track's 8.0. The data is harder (names without their till numbers), and
+more people a step was what kept the model useful under the noise
+([CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md#statement-payees)). The table below is the record of the figures
+dp-accounting signed off for the old settings, and `accountants.v1.json` keeps it as it was
+(every signed-off figure is kept); the new settings have no dp-accounting figure (dp-accounting
+is no longer installed), only Opacus's, which `akili epsilon` and the gate use.
+
 ## 2026-11-19: the PyTorch loop and Opacus
 
 Reviewed against PyTorch 2.15.0 (CPU), Opacus 1.6.0, dp-accounting 0.6.0 and Python 3.12.13.
 
 ### The loop: the same algorithm, the same measured checks
 
-[`train/torch_dp_sgd.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/train/torch_dp_sgd.py) is the Keras loop in torch. What
+[`train/torch_dp_sgd.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/train/torch_dp_sgd.py) is the Keras loop in torch. What
 the accountant assumes holds, and each check of the first review was measured again on it
-([`tests/test_torch_dp_sgd.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/tests/test_torch_dp_sgd.py)):
+([`tests/test_torch_dp_sgd.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/tests/test_torch_dp_sgd.py)):
 
 | Check | How | Measured |
 | --- | --- | --- |
@@ -48,7 +68,7 @@ the accountant assumes holds, and each check of the first review was measured ag
 | An empty batch still takes a noise-only step | `noise_only` | read in the code |
 | Steps and q given to the accountant are those taken | counted in the loop; the pipeline refuses a mismatch | `test_dp_sgd_matches_what_the_accountant_is_told` |
 | Noise and sampling from OS entropy unless `dp.noise_seed` | `secrets.randbits(63)`, never returned or logged; the gate refuses seeded reports | `test_noise_comes_from_os_entropy_unless_seeded` |
-| No layer mixes examples | embeddings, a masked mean within each row, two dense layers, dropout (a fresh mask per person: `vmap(..., randomness="different")`); no batch norm | read in [`model.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/model.py) |
+| No layer mixes examples | embeddings, a masked mean within each row, two dense layers, dropout (a fresh mask per person: `vmap(..., randomness="different")`); no batch norm | read in [`model.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/model.py) |
 
 Opacus's own `PrivacyEngine` is not used for training: it clips per example, and the unit here
 is one person. Only its accountants are.
@@ -70,12 +90,12 @@ pseudo-random generator (torch's CPU generator, Mersenne Twister) rather than a 
 
 ### The accountant: Opacus against dp-accounting
 
-[`privacy/accounting.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/privacy/accounting.py) now uses Opacus: `RDPAccountant`
+[`privacy/accounting.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/privacy/accounting.py) now uses Opacus: `RDPAccountant`
 for the figure the gate checks, `PRVAccountant` for the tighter figure reported as
 `epsilon_pld` (`tight_accountant: opacus-prv`; PRV's upper bound, within 1e-3). The ledger
 recomputes every total from each entry's q, σ and steps with Opacus's RDP. The figures of both
 libraries for the same mechanisms are in
-[`accountants.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/accountants.v1.json) (`akili accountants`;
+[`accountants.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/accountants.v1.json) (`akili accountants`;
 `akili accountants --check` in `tool/check` recomputes them): every DP config, the example
 below, a grid of 64 settings (q 0.001 to 0.1, σ 0.8 to 2, 100 and 1,000 steps, δ 1e-6 and
 1e-7), the ledger of the documented audit run, and the most steps each track's limits allow.

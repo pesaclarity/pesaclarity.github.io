@@ -5,8 +5,8 @@ section: "rayo"
 order: 25
 repo: "rayo"
 path: "docs/ROADMAP.md"
-commit: "a1eb966e976eba144c1098dd352a81de02812449"
-source: "https://github.com/pesaclarity/rayo/blob/a1eb966e976eba144c1098dd352a81de02812449/docs/ROADMAP.md"
+commit: "0d699efcee7216698b3438cdab65139344456741"
+source: "https://github.com/pesaclarity/rayo/blob/0d699efcee7216698b3438cdab65139344456741/docs/ROADMAP.md"
 edit: "https://github.com/pesaclarity/rayo/edit/main/docs/ROADMAP.md"
 ---
 What is planned after v0.1.0. Nothing here is promised by a date; issues and pull requests

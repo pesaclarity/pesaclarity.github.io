@@ -5,8 +5,8 @@ section: "ml"
 order: 26
 repo: "pesaclarity-ml"
 path: "README.md"
-commit: "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
-source: "https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/README.md"
+commit: "7df0dda904637a00376d4f730df50faa936617cc"
+source: "https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/README.md"
 edit: "https://github.com/pesaclarity/pesaclarity-ml/edit/main/README.md"
 ---
 Akili is the machine learning side of Pesa Clarity, the free, ad-free app for Android and iPhone that turns M-Pesa
@@ -59,21 +59,25 @@ sqlite:///mlruns/mlflow.db` to browse). Both folders are git-ignored.
 
 ## The model
 
-The categoriser ([docs/CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/CATEGORISER.md)). Input is one int32 vector per transaction: up to 8 hashed payee tokens plus amount bucket,
+The categoriser ([docs/CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md)). Input is one int32 vector per transaction: up to 8 hashed payee tokens plus amount bucket,
 direction, hour bucket, weekday and month phase (start, middle, payday end). Output is a softmax
 over the default Kenyan category set in
-[`src/akili/resources/categories.yaml`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/categories.yaml) (version 3: income
+[`src/akili/resources/categories.yaml`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/categories.yaml) (version 3: income
 splits into salary, business and freelance, money received, support from family, allowance and
 bursary, and gifts; the app's default categories mirror it). 67,731 parameters, trained in
 PyTorch and shipped as rayo's int8 `categoriser.weights` (75,776 bytes, against a 512 KB budget
 in the configs; no TFLite file). The app fine-tunes its two dense layers on the person's own
-choices by the step in [docs/FINE-TUNING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/FINE-TUNING.md). On the configs' held-out
+choices by the step in [docs/FINE-TUNING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/FINE-TUNING.md). On the configs' held-out
 synthetic people it scores level with or above the Keras model it replaced on every config
-(DP-SGD per person: 0.932 against 0.923, the mean over ten noise seeds).
-The app must reproduce [`features.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/features.py) exactly in Dart; it uses FNV-1a
+(DP-SGD per person: 0.932 against 0.923, the mean over ten noise seeds). Since 2026-11-25
+`dp-sgd` trains on payees as the app gives them (`payee_format: app`: the name alone, or a
+statement's details column), where the model before scored 0.34 and the new one 0.85; on the
+invented statement-payee set (`akili statement-eval`) 0.12 before and 0.81 after
+([docs/CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md#statement-payees)).
+The app must reproduce [`features.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/features.py) exactly in Dart; it uses FNV-1a
 hashing so no payee vocabulary ships with the model. [docs/FEATURES.md](/docs/ml/features/) is the
 language-neutral spec, and
-[`feature_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/feature_vectors.v1.json) holds the conformance
+[`feature_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/feature_vectors.v1.json) holds the conformance
 cases the Dart code must pass. Each exported model carries a `model-manifest.json` with the
 feature schema version, so the app can refuse a model it cannot feed.
 
@@ -86,7 +90,7 @@ convolutional network, trained in PyTorch and shipped as rayo's int8 `reader.wei
 188 KB; no TFLite file), and trains on synthetic messages only, built from
 invented institutions, people and amounts in eleven sentence layouts. The person confirms every
 suggestion. [docs/READER.md](/docs/ml/message-reader/) is the spec the app implements, with conformance
-vectors in [`reader_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/reader_vectors.v1.json).
+vectors in [`reader_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/reader_vectors.v1.json).
 
 ```sh
 uv run akili reader --out artefacts/reader      # [torch] train, score unseen layouts, export
@@ -105,7 +109,7 @@ as rayo runs it (the Keras model it replaced: 0.79, 0.70 and 0.98); key-value me
 bank-to-wallet layouts and Sacco alerts (where the Sacco itself is the payee) are the weak
 spots. Layouts it was trained on score close to 1. Real
 messages will score lower.
-[docs/READER-EXAMPLES.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/READER-EXAMPLES.md) shows sample messages for each layout with their
+[docs/READER-EXAMPLES.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/READER-EXAMPLES.md) shows sample messages for each layout with their
 fields marked.
 
 ## Ask
@@ -121,7 +125,7 @@ small models and the app's own database lookups answer; nothing leaves the phone
   both. A 1-D convolutional network like the message reader's: about 240k parameters,
   trained in PyTorch and shipped as rayo's int8 `ask-reader.weights` (about 253 KB, budget
   400 KB; no TFLite file), which the app runs on rayo, or in Dart
-  ([docs/WEIGHTS.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/WEIGHTS.md)).
+  ([docs/WEIGHTS.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/WEIGHTS.md)).
 - The app matches the marked words against its own records, parses the dates with rules and
   runs the lookup.
 - The **ask writer**, a small causal transformer (about 530k parameters; `ask-writer.weights`,
@@ -135,7 +139,7 @@ small models and the app's own database lookups answer; nothing leaves the phone
 Both train on synthetic text only: questions from about 850 templates with Kenyan English,
 Sheng and Swahili wording, typos and no punctuation, and thousands of invented payee and
 account names; replies combined from about 1,000 hand-written fragments. [docs/ASK.md](/docs/ml/ask/) is the spec the app implements, with
-conformance cases in [`ask_examples.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/ask_examples.v1.json).
+conformance cases in [`ask_examples.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/ask_examples.v1.json).
 
 ```sh
 uv run akili ask-reader --out artefacts/ask-reader --jobs 5  # [torch] train, export, score unseen templates
@@ -164,7 +168,7 @@ will score lower; the app falls back to "Sorry, I did not get that" when the rea
 | Config | What it runs |
 | --- | --- |
 | `configs/smoke.yaml` | Centralised training, no DP. Fast check that everything works. |
-| `configs/dp-sgd.yaml` | Centralised DP-SGD per person; reports user-level epsilon and delta. |
+| `configs/dp-sgd.yaml` | Centralised DP-SGD per person on payees as the app gives them; reports user-level epsilon and delta. What ships. |
 | `configs/audit-no-dp.yaml` | Membership-inference audit baseline: varied payees, no DP. Fails. |
 | `configs/audit-dp-sgd.yaml` | The same data and model with DP-SGD, audited with 16 shadow models. |
 | `configs/federated-smoke.yaml` | Federated simulation without update noise; mechanics only. |
@@ -173,21 +177,21 @@ will score lower; the app falls back to "Sorry, I did not get that" when the rea
 
 The two training tracks from the spec, app (on by default) and commercial (separate opt-in), are
 defined with their consent keys and release thresholds in
-[`src/akili/resources/tracks.yaml`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/tracks.yaml).
+[`src/akili/resources/tracks.yaml`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/tracks.yaml).
 
-DP-SGD is implemented in [`train/torch_dp_sgd.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/train/torch_dp_sgd.py) with
+DP-SGD is implemented in [`train/torch_dp_sgd.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/train/torch_dp_sgd.py) with
 `torch.func` per-person gradients (Opacus's own engine clips per example). Budgets are computed
 with [Opacus](https://opacus.ai)'s accountants: RDP for the gate, PRV for the tighter figure
 (decision 0023; [DP-SGD-REVIEW.md](/docs/ml/dp-sgd-review/#2026-11-19-the-pytorch-loop-and-opacus)
 compares them with Google's `dp-accounting`, which computed the figures signed off before;
-[`accountants.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/accountants.v1.json) keeps those figures as the
+[`accountants.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/accountants.v1.json) keeps those figures as the
 record, and `akili accountants --check` recomputes Opacus's beside them).
 
 The privacy unit is one person, as in federated training: each step samples people, and each
 sampled person's examples give one clipped gradient, so the budget covers everything they
 contributed. Noise comes from OS entropy and is never logged; `dp.noise_seed` makes a synthetic
 run reproducible, and the gate refuses any model trained with it. The ledger
-([`privacy/ledger.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/privacy/ledger.py)) composes every DP run on the same data,
+([`privacy/ledger.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/privacy/ledger.py)) composes every DP run on the same data,
 because each run spends the budget again.
 
 ## Release gate
@@ -197,7 +201,7 @@ No model leaves the server until `akili gate --evidence <file>` passes: a DP bud
 seed, the data's total across every recorded run within the limits too, secure aggregation,
 minimum cohort, a real membership-inference audit within the limits, a DPIA filed with the ODPC
 and, for the commercial track, legal review. See
-[docs/RELEASE-CHECKLIST.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/RELEASE-CHECKLIST.md).
+[docs/RELEASE-CHECKLIST.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/RELEASE-CHECKLIST.md).
 
 `akili audit` trains the model, then attacks it with a loss-threshold attack and LiRA (online
 and offline, with shadow models trained the same way) and reports attack AUC, advantage and the
@@ -250,7 +254,7 @@ tool/setup-hooks    # once: the pre-push hook runs tool/check
 ```
 
 Checks run on your machine, not on GitHub; GitHub only runs releases. See
-[CONTRIBUTING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/CONTRIBUTING.md#checks-run-on-your-machine).
+[CONTRIBUTING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/CONTRIBUTING.md#checks-run-on-your-machine).
 
 ## TFLite archive
 
@@ -296,12 +300,12 @@ changes.
 - **Star [the app](https://github.com/pesaclarity/pesaclarity-app)** so more people find a private money app that runs on their phone.
 - Machine learning and privacy reviewers are welcome, especially a second look at the private training and its audits.
 - **Pick a first issue:** [good first issues](https://github.com/pesaclarity/pesaclarity-ml/issues?q=is%3Aopen+label%3A%22good+first+issue%22) or [help wanted](https://github.com/pesaclarity/pesaclarity-ml/issues?q=is%3Aopen+label%3A%22help+wanted%22).
-- **Read [CONTRIBUTING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/CONTRIBUTING.md)** before your first pull request. Never include real messages, statements or phone numbers.
+- **Read [CONTRIBUTING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/CONTRIBUTING.md)** before your first pull request. Never include real messages, statements or phone numbers.
 
 ## Licence
 
-Code: [AGPL-3.0](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/LICENSE). Trained model weights are not covered by the AGPL, and none are
+Code: [AGPL-3.0](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/LICENSE). Trained model weights are not covered by the AGPL, and none are
 committed here. App-track weights, the ones that ship in the app, are under
-[CC BY-SA 4.0](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/LICENSE-WEIGHTS). Commercial-track weights are licensed only by written agreement on
-the [commercial terms](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/COMMERCIAL-MODEL-TERMS.md). See [MODEL-WEIGHTS.md](/docs/ml/model-weights/).
+[CC BY-SA 4.0](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/LICENSE-WEIGHTS). Commercial-track weights are licensed only by written agreement on
+the [commercial terms](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/COMMERCIAL-MODEL-TERMS.md). See [MODEL-WEIGHTS.md](/docs/ml/model-weights/).
 The spec, brand and design decisions live in [pesaclarity/docs](https://github.com/pesaclarity/docs).

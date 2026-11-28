@@ -5,14 +5,14 @@ section: "ml"
 order: 29
 repo: "pesaclarity-ml"
 path: "docs/FEATURES.md"
-commit: "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
-source: "https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/FEATURES.md"
+commit: "7df0dda904637a00376d4f730df50faa936617cc"
+source: "https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/FEATURES.md"
 edit: "https://github.com/pesaclarity/pesaclarity-ml/edit/main/docs/FEATURES.md"
 ---
 This is the contract between the Python training code
-([`src/akili/features.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/features.py)) and the app, which computes the same model
+([`src/akili/features.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/features.py)) and the app, which computes the same model
 input in Dart on the phone. Any implementation that follows this document and reproduces every
-case in [`src/akili/resources/feature_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/feature_vectors.v1.json)
+case in [`src/akili/resources/feature_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/feature_vectors.v1.json)
 is conformant. Where this document and the vectors disagree, the vectors win and this document
 has a bug.
 
@@ -193,7 +193,7 @@ describes version 1. Any change that alters the output of `encode()` for any inp
 4. be released to the app before or with any model trained on it.
 
 Every training run writes `model-manifest.json` next to `categoriser.weights`, the rayo int8
-file the app runs ([CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/CATEGORISER.md#the-model-and-its-file)):
+file the app runs ([CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md#the-model-and-its-file)):
 
 ```json
 {
@@ -221,7 +221,7 @@ file the app runs ([CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-m
 ### Fine-tuning on the phone
 
 The token and context embeddings stay frozen; the two dense layers train with plain SGD by the
-step in [FINE-TUNING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/FINE-TUNING.md), which the app implements and checks against
+step in [FINE-TUNING.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/FINE-TUNING.md), which the app implements and checks against
 `fine_tune_vectors.v1.json`. The app runs `settings.epochs` passes of `settings.batch_size`
 over the person's latest `settings.max_examples` confirmations, waits until there are
 `settings.min_examples`, runs at most once per `settings.min_hours_between_runs` and only while

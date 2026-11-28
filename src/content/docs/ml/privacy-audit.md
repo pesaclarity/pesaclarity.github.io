@@ -5,17 +5,17 @@ section: "ml"
 order: 31
 repo: "pesaclarity-ml"
 path: "docs/PRIVACY-AUDIT.md"
-commit: "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
-source: "https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/PRIVACY-AUDIT.md"
+commit: "7df0dda904637a00376d4f730df50faa936617cc"
+source: "https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/PRIVACY-AUDIT.md"
 edit: "https://github.com/pesaclarity/pesaclarity-ml/edit/main/docs/PRIVACY-AUDIT.md"
 ---
 Before any model leaves the server, the spec requires that "a membership-inference audit
 passes". This page says what the audit does, how to run it and how to read its numbers. The
-code is in [`privacy/audit.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/privacy/audit.py) (metrics, attacks, limits; numpy
-only) and [`privacy/mia.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/privacy/mia.py) (shadow training, with the
+code is in [`privacy/audit.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/privacy/audit.py) (metrics, attacks, limits; numpy
+only) and [`privacy/mia.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/privacy/mia.py) (shadow training, with the
 categoriser's PyTorch backend: needs `[torch]`).
 
-Everything runs on synthetic data from [`synthetic.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/synthetic.py). Never point
+Everything runs on synthetic data from [`synthetic.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/synthetic.py). Never point
 the audit at real messages; when opted-in evaluation data exists it will be audited on the
 server, not in this repository.
 
@@ -108,6 +108,42 @@ audit-dp-sgd (DP-SGD, epsilon 2.67)
   PASS
 ```
 
+On 2026-11-25 both configs moved to payees as the app gives them (`payee_format: app`), and
+`audit-dp-sgd` to `dp-sgd`'s new settings (400 people a step, σ 3.0, 24 epochs: epsilon 4.01;
+[CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md#statement-payees)). The baseline still fails and the DP-SGD model
+is still at chance:
+
+```text
+audit-no-dp (no DP)
+  loss           0.589     0.571-0.606  0.126     0.20%    1.70%  2000+2000
+  lira-online    0.642     0.625-0.659  0.201     4.85%    7.80%  2000+2000
+  lira-offline   0.639     0.622-0.656  0.197     2.35%    6.45%  2000+2000
+  FAIL
+audit-dp-sgd (DP-SGD, epsilon 4.01)
+  loss           0.505     0.487-0.523  0.028     0.30%    1.55%  2000+2000
+  lira-online    0.498     0.480-0.516  0.031     0.00%    0.60%  2000+2000
+  lira-offline   0.503     0.485-0.521  0.025     0.15%    0.90%  2000+2000
+  PASS
+```
+
+The figures before, with the SMS-form payees and the old settings (epsilon 2.67), are above.
+
+Later on 2026-11-25 the app format gained transport, salary and money-in forms, and both DP-SGD
+configs went to 32 epochs (epsilon 4.66; [CATEGORISER.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/CATEGORISER.md#transport-salary-and-money-from-people)):
+
+```text
+audit-no-dp (no DP)
+  loss           0.585     0.567-0.602  0.118     0.00%    1.35%  2000+2000
+  lira-online    0.643     0.626-0.660  0.198     3.05%    6.20%  2000+2000
+  lira-offline   0.660     0.643-0.677  0.233     2.35%    4.60%  2000+2000
+  FAIL
+audit-dp-sgd (DP-SGD, epsilon 4.66)
+  loss           0.514     0.496-0.532  0.041     0.00%    1.50%  2000+2000
+  lira-online    0.497     0.479-0.515  0.019     0.00%    0.45%  2000+2000
+  lira-offline   0.517     0.500-0.535  0.034     0.00%    0.70%  2000+2000
+  PASS
+```
+
 The Keras categoriser's TFLite file, with the same data, configs and seeds (2026-11-04,
 reproduced on 2026-11-19 at cb27820):
 
@@ -179,7 +215,7 @@ people that real statements have and a model can memorise.
 ## Limits
 
 The limits live with the other track thresholds in
-[`resources/tracks.yaml`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/tracks.yaml). They were signed off on 2026-11-05
+[`resources/tracks.yaml`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/tracks.yaml). They were signed off on 2026-11-05
 in [pesaclarity-ml#3](https://github.com/pesaclarity/pesaclarity-ml/issues/3), from the
 recommendations in [DP-SGD-REVIEW.md](/docs/ml/dp-sgd-review/#recommended-thresholds):
 
@@ -207,7 +243,7 @@ Why these values:
 A config's `audit:` section can tighten any limit for one experiment (`max_attack_auc`,
 `max_attack_advantage`, `max_attack_tpr_at_1pct_fpr`, `max_attack_tpr_at_0_1pct_fpr`,
 `min_audit_examples`); looser values there are ignored. Loosening a track limit needs a reason in
-the PR and a maintainer's approval (see [CONTRIBUTING](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/CONTRIBUTING.md)).
+the PR and a maintainer's approval (see [CONTRIBUTING](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/CONTRIBUTING.md)).
 
 ## Scope
 

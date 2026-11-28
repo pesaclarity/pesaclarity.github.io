@@ -3,7 +3,7 @@
   "repos": {
     "pesaclarity-app": {
       "ref": "main",
-      "commit": "ab3c93185e8ee59ebc23157ce24e5fb3b117157c"
+      "commit": "6b34d2187ca723120ee8211378556908477668b2"
     },
     "ujumbe-parsers": {
       "ref": "main",
@@ -11,11 +11,11 @@
     },
     "rayo": {
       "ref": "main",
-      "commit": "a1eb966e976eba144c1098dd352a81de02812449"
+      "commit": "0d699efcee7216698b3438cdab65139344456741"
     },
     "pesaclarity-ml": {
       "ref": "main",
-      "commit": "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
+      "commit": "7df0dda904637a00376d4f730df50faa936617cc"
     },
     "pesaclarity-backend": {
       "ref": "main",
@@ -23,65 +23,65 @@
     },
     ".github": {
       "ref": "main",
-      "commit": "26f5c711ade04a1b2e3685d4542c91be05eb8079"
+      "commit": "cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c"
     },
     "docs": {
       "ref": "main",
-      "commit": "4cfe460b3ffa848f4cb14685c7a0aa63c217ade6"
+      "commit": "c087989283e4d13d363eb2c14fadef476cb67847"
     }
   },
   "dates": {
     "parsers@0.1.0": "2026-10-27"
   },
   "files": {
-    "src/content/docs/app/repositories.md": "52d597eeee7f057b2cbf85bbe3a363dec0458fc830ef644607e9ee7267388d31",
-    "src/content/docs/app/performance-budget.md": "f2645e71c7b521ef7224eb183a50611c8e876ee076faa9eec15e466d95af59ff",
-    "src/content/docs/app/auto-categorise.md": "5c11e0577aed4e38d5ae52bd389189cebca54c25e0d74d185fc30d0614a5a659",
-    "src/content/docs/app/message-reader.md": "fe0658193aefabe714f23209021e5070d125d020159361e80e8aa5a4839acdd2",
-    "src/content/docs/app/runtime-overhead.md": "fa01f0713e23cd8679236216e706506420cb3eadcc51c2a72db6d70ee0cbbc8b",
+    "src/content/docs/app/repositories.md": "d8923baf899383f5994e0c540887d0b2ed65fed3d35289e4185ab52a9d3bb698",
+    "src/content/docs/app/performance-budget.md": "6afb5ce12300bdfe193baf1c4cb28f0bdd78c7f5065cdf9ec1b56658a366ec8e",
+    "src/content/docs/app/auto-categorise.md": "1cd2600b448f53005f2299279d75390414cf8a7da23ca4fafe0d3a5fe55008d3",
+    "src/content/docs/app/message-reader.md": "3fea88a98b8421ca97fa5e10e64462570b498f9f9ddcbe2a8465036128959d21",
+    "src/content/docs/app/runtime-overhead.md": "15f053c581fe136368dac19e7623d3410519250b72e39327ccae7fa9a6bd73c5",
     "src/content/docs/parser-packs/overview.md": "a435ca3758fd0c082df06c967e704d1fbde4a444f9a302ebae373dec1fd61ceb",
     "src/content/docs/parser-packs/write-a-parser-pack.md": "6acbecde990ae2a36587488a4a585d848431823754bbd08d64e06a05a21a85f4",
     "src/content/docs/parser-packs/signing-and-releases.md": "e640864b9d6374f8cdde7970a0912d2fa675e97a82f312fa43902806ef8092d6",
     "src/content/docs/parser-packs/signing-packs.md": "4d92022118fe9c2efb7ea15ebf9da9cb5f8680085308ac8ed26c3145be0f872b",
     "src/content/docs/parser-packs/example-messages.md": "206e12de9c05777a264d445c70d1d49c3fe52f238456164a38ef2a123849f89a",
     "src/content/docs/parser-packs/contributing.md": "5b4b266c0875c22ee6a0c51c0afccfce4efd476999b7c89d774d70ba8280dfed",
-    "src/content/docs/rayo/overview.md": "7d118e9fbc1cd6694c2208bf744d8e5da340501c519b859fdcbc9f24b63cd0d4",
-    "src/content/docs/rayo/getting-started.md": "13e411000383509c006fca7335fdbf53cb4be8c8506157cf317bfcc554b95ef7",
-    "src/content/docs/rayo/concepts.md": "78492dd352001772f00e72111cb8f70e9e2e2d00ac032276b7bbdff08a44e206",
-    "src/content/docs/rayo/c-api.md": "f0432f63bd7b2f537bfc295306eb6fac945b10527f3d741a073f395fd67235a6",
-    "src/content/docs/rayo/dart-api.md": "bed0f1a4a2ac8b34ec64959cf797e3667ba3e6b7035084006206fad5e2d95cc9",
-    "src/content/docs/rayo/converting.md": "b0b2847442df89dda54a4d35ae2ea8f2212d5d0227ecb5909133cda35ee2c86a",
-    "src/content/docs/rayo/small-language-models.md": "1869046eea27ebdca9f6e024c74ba1e1699c5ee2721d86d5743abed49cda7401",
-    "src/content/docs/rayo/ops.md": "4540c649440af3c44972c045e1d714a141b05c722505958b7c857b5a2b8fb4da",
-    "src/content/docs/rayo/format.md": "936c567a5c5a7efef17579a3929f135072536000c15af929b22d379ced7fa6fe",
-    "src/content/docs/rayo/performance.md": "63aeadd52d25018985d4a6bf14ec05ade864ccbcab2d7588f436c63b3e2ccedf",
-    "src/content/docs/rayo/security.md": "c1480a800e870855f2fe54d08b9a3ceedbc91d4a27fd4813268f478b9e13503a",
-    "src/content/docs/rayo/licensing.md": "453055b862cc29b3354929d1df1bd94b484c51d65b8d5618c8a5e7ae569bb91f",
-    "src/content/docs/rayo/troubleshooting.md": "1afde6351bbfce4df9c9125534f7a68ec960285cb79fde58f937a2191b896278",
-    "src/content/docs/rayo/faq.md": "508900e90b5d6c1948cb4941d2730c085b2cd96d7684a9791f19b3503e1cf245",
-    "src/content/docs/rayo/roadmap.md": "bc0c93ffe1ea8e2ff5841ae051addb7fe6313f80ef466f950a5b5eea148d57d4",
-    "src/content/docs/ml/overview.md": "34a9612e7e908e66e12e4e9fef65e434a427ec0df569c759b005f1cd0e0e841e",
-    "src/content/docs/ml/ask.md": "1d4dd791e017ba1caf3cd287415e42582683ab7f7589fbe0cce5c7af09a8fe86",
-    "src/content/docs/ml/message-reader.md": "f3fc4eb994a9e39ad30eaae329515eb6228b25f4df856baab26151050c8495ab",
-    "src/content/docs/ml/features.md": "cc0ad6886dae1093a0b7c1b694039d828411518e62b464f8b17e6df906574cf7",
-    "src/content/docs/ml/dp-sgd-review.md": "7055c6b6c3f0107de9fd11cb32b8010d46269ef042ad07561c3c610b72ebed4c",
-    "src/content/docs/ml/privacy-audit.md": "b787389b604cb0d29d007584ee99a8d9be6de7a7ec3cb8921e520c621fcfccb0",
-    "src/content/docs/ml/model-weights.md": "62d78e325da678fd11fc4f533bbda0bb24097885b88d8135cba0e9fdb0bfcec3",
+    "src/content/docs/rayo/overview.md": "bb393a4a0c791e17095a301144fad17a273a4f5bbc04e24da8bc26fe87aeeb05",
+    "src/content/docs/rayo/getting-started.md": "d5c9491745308ce07a5cd7719709c64888e2235b762fb8d6b7645d5d561bdd7f",
+    "src/content/docs/rayo/concepts.md": "6a6b4eeba06b6bfbfa1f1b13eaa60e8ceb65cb6f4caacf12eb93a4b2bac8d0c2",
+    "src/content/docs/rayo/c-api.md": "35465163e1526635d1296902c5b8fb05750dd5525eda5a37bf411ca8494bfd6e",
+    "src/content/docs/rayo/dart-api.md": "5268731e4772b32ba9515875a8895770e8ba06a10bad85b1c912a67ddf356d91",
+    "src/content/docs/rayo/converting.md": "a7587bfc12b89b7975915561b8cbd11c217f8926f0bb7aaa03539ebc8b301c83",
+    "src/content/docs/rayo/small-language-models.md": "7a45312151b1ad207986aacceb8697af448356f2291b8daee15dbd34df9ec3fc",
+    "src/content/docs/rayo/ops.md": "5e7b2ca57a9f002bca6019d8b91b15bc8eee95edebce7e039b70aadce7f375d9",
+    "src/content/docs/rayo/format.md": "212c59f4fe142d4b6c145b00bcc31425664df73801aec3a0fea410a4a729c225",
+    "src/content/docs/rayo/performance.md": "e6471fbd97cdda35ef34df9360803c534305bd3c08825fccd02eef8cbc7dac45",
+    "src/content/docs/rayo/security.md": "2936575b61dc2f93c7225be2b6efb7d0f6861d718293036e2d583a3a48677b1c",
+    "src/content/docs/rayo/licensing.md": "595ffdb7cb672188104e0f473e2474d38a173bc7d4f19d78e42629ecfb5307f6",
+    "src/content/docs/rayo/troubleshooting.md": "ba34db63a524bfbeca299f60956f40f7ef0178138298dc5d2cc59988186c60ff",
+    "src/content/docs/rayo/faq.md": "75b26b52cdd0eee6096468a3a3d86e3a05f0e91128c4fdf32616f128813341b1",
+    "src/content/docs/rayo/roadmap.md": "32770c3203650ce8e45c9a15f34ec73a3aa0c4462d5ac02083db0c9f660722b8",
+    "src/content/docs/ml/overview.md": "c3d414d81040953be8582d2a409d29eeeb26660073bdcf48a0a8ad8dbe752fd1",
+    "src/content/docs/ml/ask.md": "6d28dd00874ad7380b7e3dfe2ead8e44857845800dfcac5197e7ea300668893e",
+    "src/content/docs/ml/message-reader.md": "a487277f663e37bca16a0440db3ac3894b28f515d39b4b2e19f84a8a96dd04c2",
+    "src/content/docs/ml/features.md": "501c52cfc25407fa7bb691599e53b096c0162505d6094098d3ad875be7c17772",
+    "src/content/docs/ml/dp-sgd-review.md": "1fb68e58eee064312d637b12982b7612d5acf396c7006d566978790af1910ef3",
+    "src/content/docs/ml/privacy-audit.md": "b2a0c8e88fbe55de6f887c19755f17010198ddff4bbb3399ffda9e119a7456ad",
+    "src/content/docs/ml/model-weights.md": "2efdf4bb17ff213c26ed331842c3f52343602c7627aaf2462970f08854228b6d",
     "src/content/docs/server/overview.md": "0cade1b212442fa18a86cdb6c78e09e3a68cc9116c3567beb551ed6a03db38cc",
     "src/content/docs/server/deploying.md": "4cc90109387816d88d60fd918164f634ddb096d304c0be2ce96d0d65e9ad4256",
     "src/content/docs/server/settings-on-cloud-run.md": "5fffd82c65300be44bc72f95b85b30ebb64c53bc04cdc3b6ad19fe1f83914855",
     "src/content/docs/server/settings-in-github.md": "2c9832eb7639e0bfaf2c1f7ceb5eb794a2bea78725526a776ec85de74de008c8",
-    "src/content/docs/security/security-policy.md": "f2de258ab1afba779135d159b18fa3b5483e036d84191d317d36bc49e6063700",
-    "src/content/docs/security/pinned-certificate-authorities.md": "73eebe68c5ec69dd3c70fa4dae28b38189140a53cda2cc34e5d66cc4b1f679cd",
-    "src/content/docs/security/federated-learning.md": "6a03a5a6212ede617675452f56e58c610c57a47ea68b8f8db1c08246754d26d2",
-    "src/content/docs/verify/reproducible-builds.md": "aa69f8307fc4a3dab9c45ac31bea34b0c1e18b4dd7ad4c1fca9ba17c9b99a4f4",
-    "src/content/docs/verify/releasing.md": "85533f40e76fa52bb9c6b4a520afe006587d786ba55b7ed2c987db517ffacf06",
-    "src/content/docs/contribute/contributing.md": "49ad08dfc03f58be407d91106e6da2ef2e9cd8eb1011430366da3d57c1f2c897",
-    "src/content/docs/contribute/code-of-conduct.md": "8cee58d939fb55c46bf05c9fdb9306b47d72d019fab0efb678d418c47b4771f7",
-    "src/data/changes/app.md": "ff46aa89781b669eaf099855e0124256043fbfde79669759573b127d2e230271",
+    "src/content/docs/security/security-policy.md": "861857d90f966811f75415834657f2751d735ecf9fc8326b6ea9b55d1a45bbb2",
+    "src/content/docs/security/pinned-certificate-authorities.md": "e057ffd7c0ae3aff6a766b3d3ec4f75ef83520673cca9873446248dab7bed9cd",
+    "src/content/docs/security/federated-learning.md": "bd6668b17ee0bf402cd538e27be4b7fdb9b9da567687ae8d0435dda57bd1246c",
+    "src/content/docs/verify/reproducible-builds.md": "022f9963b0ba318c2c5f6dac5fdc44d95348674d977e0ac9d3a5e4d770f2867a",
+    "src/content/docs/verify/releasing.md": "7e870278b8d150136001727727f97c59412fa6823462be0ab01dd4a850bbea5d",
+    "src/content/docs/contribute/contributing.md": "b803a1bb1316209adefed0e91f06fecae1d663fc461d6cec050b79d4a7d5ca37",
+    "src/content/docs/contribute/code-of-conduct.md": "f017be9ff5024ad3861c38e6243d22dd7ab76e57b5134d33374b14231fb80099",
+    "src/data/changes/app.md": "dd9a122dcd980e174c5f9a81a9651c1115b9789da623b0beb0818b7614c8be3f",
     "src/data/changes/parsers.md": "6b5399ab5d16376942ab6a1d276df96deb0215eef5f0bc4306a24ae536599561",
-    "src/data/changes/rayo.md": "7bc3c0111791c069baedb981ee311ac13a87788b23f379f017710700b80b9680",
-    "src/data/changes/ml.md": "069930ed6c5fd0b7b12417d24beb78a7726ddf294e9130201ec8cdb02e24dda0",
+    "src/data/changes/rayo.md": "e494c6357503c3e55efa6fa6adf045aaa915e0fea18e715b80a955a3afdbfa4a",
+    "src/data/changes/ml.md": "911b6683aeaf3fa359d6777dcb6ff82643d2d3222010518106ac882ab10a5963",
     "src/data/changes/server.md": "4a3c9fb52fabc6fbe2a26c53d932b1e3bde183c7277c4bb3fdda97b98a9c2274"
   }
 }

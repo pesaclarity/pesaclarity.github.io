@@ -5,8 +5,8 @@ section: "ml"
 order: 27
 repo: "pesaclarity-ml"
 path: "docs/ASK.md"
-commit: "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
-source: "https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/ASK.md"
+commit: "7df0dda904637a00376d4f730df50faa936617cc"
+source: "https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/ASK.md"
 edit: "https://github.com/pesaclarity/pesaclarity-ml/edit/main/docs/ASK.md"
 ---
 Ask lets people ask questions about their own money in plain words ("how much did I spend on
@@ -22,11 +22,11 @@ database lookups answer:
    placeholders. The app fills the placeholders, checks the reply and, if the check fails,
    shows the kind's fixed fallback sentence instead.
 
-Both models train on synthetic text only ([`questions.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/questions.py),
-[`replies.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/replies.py)). This document is the contract between the Python
-code ([`schema.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/schema.py)) and the app. An implementation that follows it
+Both models train on synthetic text only ([`questions.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/questions.py),
+[`replies.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/replies.py)). This document is the contract between the Python
+code ([`schema.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/schema.py)) and the app. An implementation that follows it
 and passes every case in
-[`ask_examples.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/ask_examples.v1.json) is conformant. Where this
+[`ask_examples.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/ask_examples.v1.json) is conformant. Where this
 document and the examples disagree, the examples win. Both manifests carry
 `ask_schema_version`; the app refuses a model whose version it does not implement.
 
@@ -35,7 +35,7 @@ document and the examples disagree, the examples win. Both manifests carry
 ### Input
 
 Exactly the message reader's input: `int32[n, 192]`, the 96 token ids then the 96 shape ids
-of [`akili.reader.tokens.encode`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/reader/tokens.py), as specified in
+of [`akili.reader.tokens.encode`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/reader/tokens.py), as specified in
 [READER.md](/docs/ml/message-reader/) (`reader_schema_version` 1). The app's existing Dart tokeniser serves
 both models unchanged. Questions longer than 96 tokens are cut, as for messages.
 
@@ -49,7 +49,7 @@ The manifest (`ask-reader-manifest.json`) lists both and their labels; read the 
 shape (rank 2 is the intent, rank 3 the slots), as with the message reader.
 
 The app runs the reader on rayo (in Dart where rayo cannot load) from `ask-reader.weights`,
-in the plain format of [WEIGHTS.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/WEIGHTS.md), which also says how to run it. The reader is
+in the plain format of [WEIGHTS.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/WEIGHTS.md), which also says how to run it. The reader is
 trained in PyTorch and exported through ONNX to rayo-convert, which quantises it to int8
 ([The model and its file](#the-model-and-its-file)); there is no TFLite file. The manifest gives
 the weights' file, SHA-256, size and format version, and the ONNX file they were converted from
@@ -122,7 +122,7 @@ the first is the period asked about, the second the one to compare with.
 ### Training and scores
 
 `akili ask-reader` (the `[torch]` extra) trains on 120,000 synthetic questions from 850
-templates ([`questions.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/questions.py)) for 30 epochs and exports
+templates ([`questions.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/questions.py)) for 30 epochs and exports
 `ask-reader.weights` (int8, with its rayo graph), the ONNX file it was converted from
 (`ask-reader.onnx`), the manifest and `ask-reader-report.json`; every score is of the int8 file
 as rayo's C library runs it (`--rayo-dir` or `RAYO_DIR`, a rayo checkout; without one,
@@ -131,7 +131,7 @@ deterministic algorithms and fixed seeds, so the same code, torch version and ma
 same SHA-256 (the model is trained and exported before any evaluation is read, and
 `--skip-evaluation` skips the five folds; `--jobs 5` trains the folds in processes of their
 own, beside the released model, with the same scores). Payee and account holes mostly take
-invented names ([`names.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/names.py)): Kenyan-sounding words built from
+invented names ([`names.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/names.py)): Kenyan-sounding words built from
 syllables, business words, "Example"/"Sample"/"Demo" names, banks, wallets and Saccos, one to
 four words, in mixed case; version 4 adds one-word names (a syllable word or an invented word
 that starts with a vowel, "Egizu"), common first names alone ("kevin") and names with plain
@@ -149,8 +149,8 @@ The report holds these scores:
   `v2` scores the version 2 templates (on the very questions v2 was scored on), `v3` the
   version 3 ones (on the very questions v3 was scored on, but for the Sacco fix of version 4)
   and `v4` the version 4 ones. A fold can run in a process of its own (`fold_scores`, joined by
-  `summarise_folds` in [`reader.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/reader.py)), which keeps memory down.
-- `hard_held_out` ([`probes.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/probes.py)): 2,000 questions from 45 templates
+  `summarise_folds` in [`reader.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/reader.py)), which keeps memory down.
+- `hard_held_out` ([`probes.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/probes.py)): 2,000 questions from 45 templates
   that training never uses, on counts and sums for one payee, "how much to X", money in from
   someone, money in, "<account> balance" and look-alikes that are out of scope or help, with
   names from a pool whose syllable words training never sees (its business words, prefixes
@@ -276,11 +276,11 @@ v2's; in PyTorch it is 0.050 higher. The PyTorch reader has the same known misse
 
 ### The model and its file
 
-[`AskReader`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/reader_model.py) is the Keras network (`keras_reader.py`, at the
+[`AskReader`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/reader_model.py) is the Keras network (`keras_reader.py`, at the
 `tflite-archive` tag) as a `torch.nn` module, layer for
 layer and under the same names (`token_embedding`, `shape_embedding`, `conv_1` .. `conv_3`,
 `slot_hidden`, `slot_context`, `slot_span`, `slots`, `intent_hidden`, `intent`), 239,589
-parameters. [`fit`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/reader.py) trains it with the Keras trainer's recipe, data
+parameters. [`fit`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/reader.py) trains it with the Keras trainer's recipe, data
 and token swaps, plus label smoothing of 0.05 on both heads, AdamW's decoupled weight decay of
 0.01 (which keeps the weights small, so the int8 file stays close to torch) and 30 epochs. Each
 batch runs on its longest
@@ -319,7 +319,7 @@ Without weight decay, version 4's data took the slots to the limits (0.06 at the
 percentile in half the runs); with it, six runs stayed between 0.047 and 0.052.
 
 The NumPy forward pass the Dart reader copies
-([`reader_weights.forward`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/reader_weights.py)) runs as rayo runs the file:
+([`reader_weights.forward`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/reader_weights.py)) runs as rayo runs the file:
 every activation in float32 and each operation in rayo's order (the int8 layers' finish,
 `bias + float(sum - zero * rowsum) * (scale * weight scale)`, and the pooling's sums, one
 position after another in float32). Every int8 layer so quantises rayo's very inputs, and no
@@ -335,7 +335,7 @@ file.
   patterns: money in from a name in few words ("received from X", "got from X", "was paid by
   X"), with sends to a name as the look-alike; a payee in compare, trend, biggest-payment, debt,
   bill and income-source questions ("compare my spending at X with last month"); one-word names
-  first names alone and names with plain words in them ([`names.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/names.py));
+  first names alone and names with plain words in them ([`names.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/names.py));
   amounts and amount filters typed many ways ("over 1000", "ksh 2,500 and above", "at least
   1.5k"), never bare digits; and look-alikes: counts ("my 5 biggest payments"), repaid loans
   ("did X pay me back"), a category where a name could stand ("what did rent cost me"). They are
@@ -381,7 +381,7 @@ dfb9c24, v0.2.0), until Ask LM replaces it. Its Keras trainer went with TensorFl
 so it is not retrained or changed here; the code and the TFLite file are at the
 `tflite-archive` tag and in its release. A fix it needs before Ask LM ships goes in the app's
 checks and fixed sentences. What follows stays the contract: the vocabulary
-([`akili.ask.writer`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/ask/writer.py)), the fact grammar, the checker and the
+([`akili.ask.writer`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/ask/writer.py)), the fact grammar, the checker and the
 conformance cases.
 
 ### Vocabulary
@@ -550,7 +550,7 @@ model wrote no number of its own.
 
 ## Conformance file
 
-[`ask_examples.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/ask_examples.v1.json), regenerated by
+[`ask_examples.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/ask_examples.v1.json), regenerated by
 `akili ask-examples` (`--check` fails when it is out of date):
 
 - `questions`: 68 hand-written questions with the intent and slot spans (character offsets)

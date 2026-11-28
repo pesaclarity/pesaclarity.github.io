@@ -5,8 +5,8 @@ section: "rayo"
 order: 23
 repo: "rayo"
 path: "docs/TROUBLESHOOTING.md"
-commit: "a1eb966e976eba144c1098dd352a81de02812449"
-source: "https://github.com/pesaclarity/rayo/blob/a1eb966e976eba144c1098dd352a81de02812449/docs/TROUBLESHOOTING.md"
+commit: "0d699efcee7216698b3438cdab65139344456741"
+source: "https://github.com/pesaclarity/rayo/blob/0d699efcee7216698b3438cdab65139344456741/docs/TROUBLESHOOTING.md"
 edit: "https://github.com/pesaclarity/rayo/edit/main/docs/TROUBLESHOOTING.md"
 ---
 What goes wrong most often, what rayo says when it does, and what to do. Every failure comes

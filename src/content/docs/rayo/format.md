@@ -5,8 +5,8 @@ section: "rayo"
 order: 19
 repo: "rayo"
 path: "docs/FORMAT.md"
-commit: "a1eb966e976eba144c1098dd352a81de02812449"
-source: "https://github.com/pesaclarity/rayo/blob/a1eb966e976eba144c1098dd352a81de02812449/docs/FORMAT.md"
+commit: "0d699efcee7216698b3438cdab65139344456741"
+source: "https://github.com/pesaclarity/rayo/blob/0d699efcee7216698b3438cdab65139344456741/docs/FORMAT.md"
 edit: "https://github.com/pesaclarity/rayo/edit/main/docs/FORMAT.md"
 ---
 A rayo model is a **plain-weights file** (PCWT, version 1), the format pesaclarity-ml writes

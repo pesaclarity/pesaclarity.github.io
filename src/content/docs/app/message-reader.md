@@ -5,8 +5,8 @@ section: "app"
 order: 3
 repo: "pesaclarity-app"
 path: "docs/specs/0004-message-reader.md"
-commit: "ab3c93185e8ee59ebc23157ce24e5fb3b117157c"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/ab3c93185e8ee59ebc23157ce24e5fb3b117157c/docs/specs/0004-message-reader.md"
+commit: "6b34d2187ca723120ee8211378556908477668b2"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/6b34d2187ca723120ee8211378556908477668b2/docs/specs/0004-message-reader.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/docs/specs/0004-message-reader.md"
 ---
 **Status:** Implemented

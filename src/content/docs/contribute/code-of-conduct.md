@@ -5,8 +5,8 @@ section: "contribute"
 order: 43
 repo: ".github"
 path: "CODE_OF_CONDUCT.md"
-commit: "26f5c711ade04a1b2e3685d4542c91be05eb8079"
-source: "https://github.com/pesaclarity/.github/blob/26f5c711ade04a1b2e3685d4542c91be05eb8079/CODE_OF_CONDUCT.md"
+commit: "cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c"
+source: "https://github.com/pesaclarity/.github/blob/cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c/CODE_OF_CONDUCT.md"
 edit: "https://github.com/pesaclarity/.github/edit/main/CODE_OF_CONDUCT.md"
 ---
 ## Our Pledge

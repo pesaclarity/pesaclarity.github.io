@@ -5,21 +5,21 @@ section: "ml"
 order: 28
 repo: "pesaclarity-ml"
 path: "docs/READER.md"
-commit: "43d001e8c939e25f28ad5ab5d22c562769d9b14b"
-source: "https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/READER.md"
+commit: "7df0dda904637a00376d4f730df50faa936617cc"
+source: "https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/READER.md"
 edit: "https://github.com/pesaclarity/pesaclarity-ml/edit/main/docs/READER.md"
 ---
 The message reader suggests the fields of a bank or wallet message that no parser rule matched:
 amount, payee, date, time, balance, reference and fee, and whether it is money out, money in
 or not a transaction. The app shows the suggestions in the review inbox; the person confirms
 every one before anything is saved. It trains on synthetic messages only
-([`src/akili/reader/synthetic.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/reader/synthetic.py)); no real message is ever
+([`src/akili/reader/synthetic.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/reader/synthetic.py)); no real message is ever
 used or uploaded.
 
 This document is the contract between the Python code
-([`src/akili/reader/tokens.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/reader/tokens.py)) and the app. An implementation
+([`src/akili/reader/tokens.py`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/reader/tokens.py)) and the app. An implementation
 that follows it and reproduces every case in
-[`src/akili/resources/reader_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/resources/reader_vectors.v1.json) is
+[`src/akili/resources/reader_vectors.v1.json`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/resources/reader_vectors.v1.json) is
 conformant. Where this document and the vectors disagree, the vectors win.
 
 ## Tokens
@@ -85,7 +85,7 @@ is the app's job; the reader only finds it.
 
 ## The model and its file
 
-The network ([`akili.reader.model`](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/src/akili/reader/model.py)) is a PyTorch module:
+The network ([`akili.reader.model`](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/src/akili/reader/model.py)) is a PyTorch module:
 token and shape embeddings (`token_embedding`, 4096 x 32; `shape_embedding`, 12 x 8),
 concatenated; `conv_1` and `conv_2` (64 filters, width 5, ReLU, `conv_2` added to its input);
 `conv_3` (width 3, dilated by 4, added likewise); `fields`, a softmax per token; and, on the
@@ -93,7 +93,7 @@ tokens' max (padding left out), `kind_hidden` (32, ReLU) and `kind`. 179,627 par
 layers keep the names of the Keras model it replaced.
 
 It ships as one file, `reader.weights`, in the plain weights format with rayo's graph
-([WEIGHTS.md](https://github.com/pesaclarity/pesaclarity-ml/blob/43d001e8c939e25f28ad5ab5d22c562769d9b14b/docs/WEIGHTS.md)): `torch.onnx` exports the module and rayo-convert quantises it to
+([WEIGHTS.md](https://github.com/pesaclarity/pesaclarity-ml/blob/7df0dda904637a00376d4f730df50faa936617cc/docs/WEIGHTS.md)): `torch.onnx` exports the module and rayo-convert quantises it to
 int8 (pesaclarity/docs, decision 0023). There is no TFLite file for the reader any more. rayo
 takes the input as two, `tokens` (the first 96 ids) and `shapes` (the last 96), each
 `int32[T]` with `T` bound to 96; padding tokens are part of the input, as above. Its outputs

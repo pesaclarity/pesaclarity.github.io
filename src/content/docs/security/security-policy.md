@@ -5,8 +5,8 @@ section: "security"
 order: 37
 repo: ".github"
 path: "SECURITY.md"
-commit: "26f5c711ade04a1b2e3685d4542c91be05eb8079"
-source: "https://github.com/pesaclarity/.github/blob/26f5c711ade04a1b2e3685d4542c91be05eb8079/SECURITY.md"
+commit: "cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c"
+source: "https://github.com/pesaclarity/.github/blob/cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c/SECURITY.md"
 edit: "https://github.com/pesaclarity/.github/edit/main/SECURITY.md"
 ---
 Pesa Clarity handles people's financial messages, so we take reports seriously.
@@ -28,7 +28,7 @@ Out of scope: denial of service, social engineering, and reports from automated 
 
 ## Supported versions
 
-Pre-alpha: only the latest `main` of each repository is supported.
+Only the latest release of the app, on Google Play and on GitHub Releases, and the latest `main` of each repository are supported.
 
 ## Disclosure
 

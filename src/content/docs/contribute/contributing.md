@@ -5,8 +5,8 @@ section: "contribute"
 order: 42
 repo: ".github"
 path: "CONTRIBUTING.md"
-commit: "26f5c711ade04a1b2e3685d4542c91be05eb8079"
-source: "https://github.com/pesaclarity/.github/blob/26f5c711ade04a1b2e3685d4542c91be05eb8079/CONTRIBUTING.md"
+commit: "cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c"
+source: "https://github.com/pesaclarity/.github/blob/cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c/CONTRIBUTING.md"
 edit: "https://github.com/pesaclarity/.github/edit/main/CONTRIBUTING.md"
 ---
 Thanks for helping. This guide applies to every repository in the organisation; a repo's own `CONTRIBUTING.md` adds setup and checks specific to it.

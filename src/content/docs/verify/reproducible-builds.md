@@ -5,8 +5,8 @@ section: "verify"
 order: 40
 repo: "pesaclarity-app"
 path: "docs/reproducible-builds.md"
-commit: "ab3c93185e8ee59ebc23157ce24e5fb3b117157c"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/ab3c93185e8ee59ebc23157ce24e5fb3b117157c/docs/reproducible-builds.md"
+commit: "6b34d2187ca723120ee8211378556908477668b2"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/6b34d2187ca723120ee8211378556908477668b2/docs/reproducible-builds.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/docs/reproducible-builds.md"
 ---
 The spec asks that anyone can confirm a published APK matches this source. F-Droid can then ship our signed APK after rebuilding it and comparing. This page lists what that needs and what currently stands in the way.
@@ -15,7 +15,7 @@ The spec asks that anyone can confirm a published APK matches this source. F-Dro
 
 | Need | Status on `main` |
 | --- | --- |
-| Pinned Flutter SDK | CI pins `FLUTTER_VERSION: "3.47.8"`; `pubspec.yaml` only asks for `>=3.47.0`. Release builds must use the CI version exactly, and the F-Droid recipe must name the same Flutter tag as its srclib. |
+| Pinned Flutter SDK | CI pins `FLUTTER_VERSION: "3.50.1"`; `pubspec.yaml` only asks for `>=3.50.0`. Release builds must use the CI version exactly, and the F-Droid recipe must name the same Flutter tag as its srclib. |
 | Locked Dart dependencies | `pubspec.lock` is committed. The one git dependency (`ujumbe`) is pinned to a commit; switch it to a tag once one exists. |
 | Pinned Android toolchain | AGP 9.4.1, Kotlin 2.4.21 and Gradle 9.8.2 are pinned in `android/settings.gradle.kts` and `gradle-wrapper.properties`. JDK 17 (Temurin in CI). The compile and target SDK come from the Flutter version, so pinning Flutter pins them. |
 | Same build path | Flutter compiles the absolute path of a generated file (`.dart_tool/flutter_build/dart_plugin_registrant.dart`) into `libapp.so`, and native libraries built by package hooks, such as `libdartjni.so`, carry a build id that depends on it. Builds in two folders differ in both, so build a `foss` release in `/home/vagrant/build/com.pesaclarity.app`, the path F-Droid's builder uses. |
