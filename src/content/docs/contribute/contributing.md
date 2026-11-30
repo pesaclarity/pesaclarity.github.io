@@ -5,8 +5,8 @@ section: "contribute"
 order: 42
 repo: ".github"
 path: "CONTRIBUTING.md"
-commit: "cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c"
-source: "https://github.com/pesaclarity/.github/blob/cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c/CONTRIBUTING.md"
+commit: "078e458a742c13336a5ac9d0f7319a0deabcb7db"
+source: "https://github.com/pesaclarity/.github/blob/078e458a742c13336a5ac9d0f7319a0deabcb7db/CONTRIBUTING.md"
 edit: "https://github.com/pesaclarity/.github/edit/main/CONTRIBUTING.md"
 ---
 Thanks for helping. This guide applies to every repository in the organisation; a repo's own `CONTRIBUTING.md` adds setup and checks specific to it.
@@ -34,6 +34,16 @@ Thanks for helping. This guide applies to every repository in the organisation; 
 5. Fill in the pull request template. If the change alters the spec, how something is set up or deployed, or makes a decision that is expensive to reverse, open a matching pull request in [docs](https://github.com/pesaclarity/docs) (the spec, or a record in `decisions/`), so the docs never fall behind the code.
 
 Changes land through reviewed pull requests whose local checks pass; never force-push. In `pesaclarity-app`, `pesaclarity-backend`, `pesaclarity-ml` and `ujumbe-parsers`, `main` is what users get: pull requests go to `dev`, and `dev` reaches `main` only after the checks pass and QA approves (merged with a merge commit), after which release-please tags the release ([0008](https://github.com/pesaclarity/docs/blob/main/decisions/0008-dev-branch-and-release-please.md)).
+
+## Engineering principles
+
+These hold in every repository with code. Each repo's own `CONTRIBUTING.md` turns them into its folders, rules and checks; the [app's guide](https://github.com/pesaclarity/pesaclarity-app/blob/dev/CONTRIBUTING.md#architecture) is the fullest example.
+
+- **One home for each rule.** A calculation, a format or a piece of wording lives in one place and everything else calls it. Two copies are not yet a pattern: leave the second, give the third a home. Things that look alike but change for different reasons stay apart.
+- **The simplest thing that works.** No layer, interface, option or dependency until something needs it. Delete what nothing calls.
+- **One job each.** A module, class or function does one thing you can say without "and". Small ones are easier to test, review and replace.
+- **Depend inwards.** The rules of the product (money maths, reading messages, privacy) know nothing of the screen, the database, the network or the framework. Those depend on the rules, never the other way round.
+- **Let the checks hold the line.** A rule that can be checked is checked by `tool/check`, not by reviewers' memory. A rule the code does not meet yet starts from a list of what is wrong today, and that list only gets shorter.
 
 ## Code style
 

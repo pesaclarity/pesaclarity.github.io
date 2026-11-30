@@ -5,8 +5,8 @@ section: "server"
 order: 36
 repo: "pesaclarity-backend"
 path: "docs/specs/0002-github-holds-settings.md"
-commit: "f91420a806b3bc6243e69de1fe1c17f649ae238d"
-source: "https://github.com/pesaclarity/pesaclarity-backend/blob/f91420a806b3bc6243e69de1fe1c17f649ae238d/docs/specs/0002-github-holds-settings.md"
+commit: "b19922b52c9bcc72ecf0d31f8e98bcc6b996690e"
+source: "https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/docs/specs/0002-github-holds-settings.md"
 edit: "https://github.com/pesaclarity/pesaclarity-backend/edit/main/docs/specs/0002-github-holds-settings.md"
 ---
 **Status:** Implemented

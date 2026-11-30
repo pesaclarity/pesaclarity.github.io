@@ -5,8 +5,8 @@ section: "server"
 order: 34
 repo: "pesaclarity-backend"
 path: "docs/deploying.md"
-commit: "f91420a806b3bc6243e69de1fe1c17f649ae238d"
-source: "https://github.com/pesaclarity/pesaclarity-backend/blob/f91420a806b3bc6243e69de1fe1c17f649ae238d/docs/deploying.md"
+commit: "b19922b52c9bcc72ecf0d31f8e98bcc6b996690e"
+source: "https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/docs/deploying.md"
 edit: "https://github.com/pesaclarity/pesaclarity-backend/edit/main/docs/deploying.md"
 ---
 How the server runs in production, and the commands to set it up and look after it. Everything here runs from a terminal with `gcloud`, `gh` and `jq`, plus a few clicks in the Cloud Run and GitHub consoles. The design is in [specs 0001](/docs/server/settings-on-cloud-run/) and [0002](/docs/server/settings-in-github/).
@@ -21,6 +21,7 @@ How the server runs in production, and the commands to set it up and look after 
 | Retention | The purge job (`ngome-purge`) | Cloud Scheduler starts it daily |
 | Sign-in email | Brevo, over SMTP | |
 | Backups | Postgres for now; Cloudflare R2 later ([Adding R2](#adding-r2)) | |
+| Group sync | The same service, database and blob store: nothing of its own to host ([Group sync](#group-sync-decision-0035)) | Off until `NGOME_LICENCE_PUBLIC_KEY` is set |
 
 GitHub wins: a setting edited directly on Cloud Run is replaced by the next sync. GitHub won't show a secret's value back; to read one, use Secret Manager (`gcloud secrets versions access latest --secret <name>`).
 
@@ -149,6 +150,78 @@ gh workflow run "Sync settings"
 **Country.** Off until DB-IP Lite's CC BY 4.0 licence is confirmed on db-ip.com. Then build the image with `--build-arg DBIP_COUNTRY_LITE_MONTH=<YYYY-MM>` (add it to the Cloud Build trigger and `tool/cloudbuild.yaml`), set `NGOME_COUNTRY_LOOKUP_ENABLED=true` and `NGOME_COUNTRY_DB_PATH=/app/data/dbip-country-lite.mmdb`, and refresh the month in each month's first deploy.
 
 **The purge job** now also deletes closed counting periods, old crash reports, expired dashboard sessions and codes, idle sign-in limits and audit entries over 90 days old, so point it at the new image after the deploy (see "After a deploy: the jobs' image").
+
+## Group sync (decision 0035)
+
+The routes under `/v1/spaces` ship with the server (README, "Group sync"). Until the licence key is set they refuse every licence, so no shared space can be made. Before turning it on, in this order:
+
+1. **Request logs.** The server's own log lines carry no space id, member key or address. Google's request log does record each request's URL, which holds the space id and, for `…/members/{key}`, a member's key, and the caller's address, and keeps them for 30 days by default. Decision 0033 allows no address in logs beyond 7 days. Excluding these routes, as for app status and crash reports, keeps that rule. It is the owner's call, since the routes then leave no request log to look back at:
+
+   ```sh
+   gcloud logging sinks update _Default --project "$GCP_PROJECT_ID" \
+     --add-exclusion=name=ngome-no-sync-request-logs,description="Decision 0035: no request logs for group sync",filter='resource.type="cloud_run_revision" AND resource.labels.service_name="'"$CLOUD_RUN_SERVICE"'" AND log_id("run.googleapis.com/requests") AND httpRequest.requestUrl:"/v1/spaces/"'
+   ```
+
+2. **Object storage first.** Batches go to the blob store the vault uses. The server reads from one store at a time, so [add R2](#adding-r2) before the first space is made; batches left in Postgres could not be read after the move.
+3. **The purge job's image.** The daily purge now also deletes old nonces, batches everyone has pulled once they are 90 days old (at once in a space over half its quota), batches waiting only for members who have not pulled for 180 days, objects left by a push that died, and the rows of licences that ran out and hold no space. Point it at the new image (see "After a deploy: the jobs' image"). It has to run daily for the quotas below to make room.
+4. **The licence key.** Make the pair on your own machine, and keep the private key file offline; it goes nowhere near GitHub or Cloud Run until the licence issuer (decision 0032) needs it. The public key is not a secret, so it is a plain variable and needs no change to the Sync settings workflow:
+
+   ```sh
+   uv run ngome-licence-key new licence.key      # prints NGOME_LICENCE_PUBLIC_KEY=<key>
+   gh variable set NGOME_LICENCE_PUBLIC_KEY --env production --body "<key>"
+   gh workflow run "Sync settings"
+   ```
+
+   To turn group sync off again, remove the variable and sync. No new space can be made and none can be renewed; spaces that exist carry on until their licence runs out, then go read-only.
+
+The limits (`NGOME_GROUP_SYNC_KEY_REQUESTS_PER_MINUTE`, `NGOME_GROUP_SYNC_KEY_PUSHES_PER_MINUTE`, `NGOME_GROUP_SYNC_ADDRESS_REQUESTS_PER_MINUTE`) are kept in each instance's memory, so with the service's maximum of 3 instances a caller can get up to three times each. Many phones can share one address on a mobile network; raise the per-address limit if phones report `rate_limited`.
+
+Slow uploads are capped as well. A body that has not all arrived after one second needs one of a few places: `NGOME_GROUP_SYNC_BODIES_PER_ADDRESS` (4) for one address and `NGOME_GROUP_SYNC_BODIES_PER_INSTANCE` (16) on an instance. With none left it gets `rate_limited`, which the app tries again. Keep the second well under the service's concurrency (80 requests an instance by default), since its job is to leave room for sign-in and the vault when uploads are slow or held open. A body is cut off after 10 seconds with nothing arriving, or when it falls behind 4 KiB a second, so the largest batch (1 MiB) needs up to about 270 seconds: leave the service's request timeout at its default of 300 seconds or more.
+
+### Quotas (decision 0038)
+
+Sync shares the database, the blob store and each instance's memory with sign-in and the vault, so one licence and one space can take only so much. Each limit is a plain variable in GitHub's `production` environment (no secret, so no change to the Sync settings workflow), applied with **Sync settings**:
+
+| Variable | Default | What it bounds | Past it |
+| --- | --- | --- | --- |
+| `NGOME_GROUP_SYNC_SPACES_PER_LICENCE` | 10 | Spaces one licence holds at once | `409 too_many_spaces` on making a space, or on a renewal that would move one onto a full licence |
+| `NGOME_GROUP_SYNC_MAX_SPACE_BATCHES` | 20000 | Batches one space stores: Postgres rows of about 560 bytes, so about 11 MB a space | `409 storage_full` on push; pulls go on |
+| `NGOME_GROUP_SYNC_MAX_SPACE_BYTES` | 268435456 (256 MiB) | Padded bytes one space stores in the blob store | `409 storage_full` on push; pulls go on |
+| `NGOME_GROUP_SYNC_PULLS_PER_KEY` | 2 | Pulls at once for one member key in a space, per instance | `503 busy`; the app tries again |
+| `NGOME_GROUP_SYNC_PULLS_PER_INSTANCE` | 8 | Pulls at once on an instance, each holding up to about 8 MiB (4 MiB of batches and their base64) while it reads them and builds its answer | `503 busy` |
+| `NGOME_RETENTION_SYNC_ABSENT_MEMBER_DAYS` | 180 | How long the purge waits for a member who does not pull | Their batches go once 90 days old; their next pull answers `"missed": true` |
+
+So one licence holds at most about 110 MB of Postgres and 2.5 GiB of R2 at the defaults, and 8 pulls hold at most about 70 MiB of an instance's 512 MiB. A built answer (up to about 5.4 MiB) then waits in memory until the phone has it, which the places do not count; the service's concurrency (80 requests an instance) bounds that, as for every route. A space over half of either of its two storage quotas has what everyone has pulled deleted by the next purge without the usual 90 days.
+
+The server counts a licence by a keyed digest (HMAC-SHA256 with a key derived from `NGOME_CONTACT_PEPPER`), never the licence or the account in it. That is one more reason the pepper must never change: a new one would give every licence a new digest, and the spaces already made would no longer count against their licence until renewed.
+
+The release with these quotas migrates to `0011`, which adds `sync_licences` and the counts. It works them out for spaces that are already there; those count on no licence until their next renewal. While the previous release still serves during the deploy, what it writes is not counted, so deploy it before group sync is turned on, as now.
+
+### A batch whose object is gone
+
+**What you see.** In the service's log, `sync.error` with `kind=ObjectMissingError`, once each time one member's phone syncs, and `500` on `GET /v1/spaces/{space}/batches` in the request log if you kept it. A batch's row is in Postgres and its object is not in the blob store. The server does not skip it: the member it is for gets every batch before it and none after, until someone deals with it. Pushes, and other members' pulls, carry on.
+
+**What to do.**
+
+1. **Check the store before anything else.** The usual cause is not a lost object but the server reading another store than the one the batches were written to: `NGOME_VAULT_BLOB_STORE` or one of the `NGOME_VAULT_S3_*` settings changed, the bucket was emptied, or a lifecycle rule deletes objects. If so, put the setting or the objects back. Nothing is lost then, and no row should be deleted.
+2. **Count them.** This deletes nothing. It uses the purge job, which has the server's settings:
+
+   ```sh
+   gcloud run jobs execute "$CLOUD_RUN_PURGE_JOB" --region "$GCP_REGION" --args lost-batches --wait
+   gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="'"$CLOUD_RUN_PURGE_JOB"'" AND jsonPayload.event="sync.lost_batches"' \
+     --limit 1 --format 'value(jsonPayload)'   # checked=… lost=… dropped=0
+   ```
+
+   Elsewhere: `ngome-purge lost-batches`, with the same environment as the API. It opens every stored batch's object once, so it takes a while on a large store.
+3. **If the objects are truly gone, drop their rows:**
+
+   ```sh
+   gcloud run jobs execute "$CLOUD_RUN_PURGE_JOB" --region "$GCP_REGION" --args lost-batches,--drop --wait
+   ```
+
+   The log then says `dropped=…`. Each dropped batch is an update that will never reach the member it was for. The log does not say who that is; the member's next pull answers `"missed": true` (decision 0038), and their phone carries on from the next batch. If more than half of all batches have no object the command deletes nothing and exits with 2, because that is what the wrong store looks like: go back to step 1. Only when you are sure the store is right, add `--even-if-most` (`--args lost-batches,--drop,--even-if-most`).
+
+To try it against a test build of the app, mint a licence with the private key (`uv run ngome-licence-key mint --key-file licence.key --days 30`). The app has no place to hold a licence yet (decision 0032), so a test build needs a small change to send it.
 
 ## Adding R2
 
@@ -282,6 +355,7 @@ After the first sync, Secret Manager holds the contact pepper as version 1. Keep
 | `NGOME_APP_ATTEST_ENABLED` | `false`, until there's an Apple team id. Then `true`, plus `NGOME_APP_ATTEST_APP_ID` (`<team id>.com.pesaclarity.app`) and `NGOME_APP_ATTEST_ENVIRONMENT` (`production`) |
 | `NGOME_VAULT_UNATTESTED_UPLOADS` | `allow`, because F-Droid builds can't attest |
 | `NGOME_VAULT_BLOB_STORE` | `postgres` until [R2](#adding-r2) |
+| `NGOME_LICENCE_PUBLIC_KEY` | Unset until group sync is turned on ([Group sync](#group-sync-decision-0035)). Then the licence key's public half, base64url |
 | `NGOME_PRIVACY_POLICY_SHA256` | The SHA-256 of each approved privacy policy, as a JSON list: `["<digest>"]`, where the digest is `sha256sum assets/policy/privacy_policy.md` in pesaclarity-app. Add each new version's digest when the app ships it, and keep older ones while older app versions are in use. Unset keeps the policy email off |
 | `FORWARDED_ALLOW_IPS` | `*` |
 | `NGOME_PROXY_HOPS` | `1` (the default). Where the caller's address sits in `X-Forwarded-For`, counted from the right: Cloud Run appends it last, and anything to its left is written by the caller. Set `2` only behind a Google load balancer |

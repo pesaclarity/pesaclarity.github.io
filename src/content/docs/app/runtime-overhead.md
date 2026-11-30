@@ -5,8 +5,8 @@ section: "app"
 order: 4
 repo: "pesaclarity-app"
 path: "docs/specs/0002-runtime-overhead.md"
-commit: "6b34d2187ca723120ee8211378556908477668b2"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/6b34d2187ca723120ee8211378556908477668b2/docs/specs/0002-runtime-overhead.md"
+commit: "b5f2aee7b4e4604917642b9fea5f683b2b68f999"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/b5f2aee7b4e4604917642b9fea5f683b2b68f999/docs/specs/0002-runtime-overhead.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/docs/specs/0002-runtime-overhead.md"
 ---
 **Status:** Implemented

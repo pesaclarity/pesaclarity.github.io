@@ -5,8 +5,8 @@ section: "security"
 order: 37
 repo: ".github"
 path: "SECURITY.md"
-commit: "cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c"
-source: "https://github.com/pesaclarity/.github/blob/cbc4e9e13a3f63fe3928d7f0f1fcb5ec1917ef8c/SECURITY.md"
+commit: "078e458a742c13336a5ac9d0f7319a0deabcb7db"
+source: "https://github.com/pesaclarity/.github/blob/078e458a742c13336a5ac9d0f7319a0deabcb7db/SECURITY.md"
 edit: "https://github.com/pesaclarity/.github/edit/main/SECURITY.md"
 ---
 Pesa Clarity handles people's financial messages, so we take reports seriously.
