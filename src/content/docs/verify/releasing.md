@@ -5,8 +5,8 @@ section: "verify"
 order: 41
 repo: "pesaclarity-app"
 path: "RELEASING.md"
-commit: "6b34d2187ca723120ee8211378556908477668b2"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/6b34d2187ca723120ee8211378556908477668b2/RELEASING.md"
+commit: "b5f2aee7b4e4604917642b9fea5f683b2b68f999"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/b5f2aee7b4e4604917642b9fea5f683b2b68f999/RELEASING.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/RELEASING.md"
 ---
 How a release of the app is built, signed and published. Nothing here has been submitted to a store yet; the checklists at the end track what is still to do.

@@ -5,8 +5,8 @@ section: "app"
 order: 1
 repo: "pesaclarity-app"
 path: "docs/performance-budget.md"
-commit: "6b34d2187ca723120ee8211378556908477668b2"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/6b34d2187ca723120ee8211378556908477668b2/docs/performance-budget.md"
+commit: "b5f2aee7b4e4604917642b9fea5f683b2b68f999"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/b5f2aee7b4e4604917642b9fea5f683b2b68f999/docs/performance-budget.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/docs/performance-budget.md"
 ---
 The spec promises the app "works on 2 GB RAM Android Go phones". These are the targets a release must meet on that class of phone, and how to measure them. Measure release or profile builds only; debug builds are much slower.
