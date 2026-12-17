@@ -131,6 +131,8 @@ for (const { name, html } of pages) {
             "features/index.html",
             "screens/index.html",
             "faq/index.html",
+            "install/index.html",
+            "security/index.html",
           ].includes(name),
           name,
         );

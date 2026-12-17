@@ -13,7 +13,12 @@ interface Props {
 const { label, items } = Astro.props;
 ---
 
-<nav class="section-nav" aria-label={label} data-section-nav>
+<nav
+  class="section-nav"
+  aria-label={label}
+  data-section-nav
+  data-pagefind-ignore
+>
   <div class="container">
     <ul role="list">
       {items.map((item) => (
