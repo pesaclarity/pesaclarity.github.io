@@ -1,7 +1,8 @@
 ---
 import { withBase } from "../lib/paths";
 import Base from "../layouts/Base.astro";
-import { links, support, supportMail } from "../data/site";
+import PageHead from "../components/PageHead.astro";
+import { links, supportMail } from "../data/site";
 import {
   contributorRepos,
   contributors,
@@ -28,18 +29,13 @@ const totals = [
   title="Contributors"
   description="The people who build Pesa Clarity, and how to reach them."
 >
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <p class="eyebrow">Contributors</p>
-      <h1 id="page-title">Built in the open.</h1>
-      <p class="lead">
-        Pesa Clarity is made by the people below, across its{" "}
-        {contributorRepos.length} repositories on GitHub. The numbers are
-        counted from GitHub each time the site is built, and leave out bots.
-      </p>
-      <p class="muted small-note">Counted {formatDate(counted)}.</p>
-    </div>
-  </section>
+  <PageHead
+    eyebrow="Contributors"
+    title="Built in the open"
+    lead={`Pesa Clarity is made by the people below, across its ${contributorRepos.length} repositories on GitHub. The numbers are counted from GitHub each time the site is built, and leave out bots.`}
+  >
+    <p class="muted small-note counted">Counted {formatDate(counted)}.</p>
+  </PageHead>
 
   <section class="section totals-section" aria-label="Totals">
     <div class="container">
@@ -56,12 +52,12 @@ const totals = [
 
   <section class="section" aria-labelledby="people-title">
     <div class="container">
-      <h2 id="people-title" class="label">
+      <h2 id="people-title" class="section-title">
         Who builds it
       </h2>
-      <ul class="cards cards-3" role="list">
+      <ul class="cards cards-3 people" role="list">
         {contributors.map((p) => (
-          <li class="card-item person">
+          <li class="card-item person rise-in">
             <div class="who">
               {p.avatar ? (
                 <img
@@ -113,17 +109,20 @@ const totals = [
   </section>
 
   <section class="section" aria-labelledby="counted-title">
-    <div class="container split">
-      <h2 id="counted-title" class="label">
+    <div class="container narrow">
+      <h2 id="counted-title" class="section-title">
         How it is counted
       </h2>
-      <div class="prose">
+      <div class="prose counted-list">
         <ul>
-          <li>Commits on each repository's main branch, by GitHub account.</li>
-          <li>Pull requests merged, by who opened them.</li>
           <li>
-            First and latest: the day of each person's first and newest commit
-            or merged pull request.
+            Commits are counted on each repository's main branch, by GitHub
+            account.
+          </li>
+          <li>Merged pull requests count for the person who opened them.</li>
+          <li>
+            First and latest are the days of each person's first and newest
+            commit or merged pull request.
           </li>
           <li>
             Bots are left out: dependabot, release-please, github-actions,
@@ -145,11 +144,11 @@ const totals = [
     aria-labelledby="contact-title"
   >
     <div class="container">
-      <h2 id="contact-title" class="label">
+      <h2 id="contact-title" class="section-title">
         Get in touch
       </h2>
-      <ul class="cards cards-3" role="list">
-        <li class="card-item contact">
+      <ul class="cards cards-3 contacts" role="list">
+        <li class="card-item contact rise-in">
           <h3>Help with the app</h3>
           <p>
             Something wrong, or a question? Write to us and a person answers.
@@ -158,24 +157,24 @@ const totals = [
             class="button button-primary"
             href={supportMail("Pesa Clarity help")}
           >
-            {support}
+            Email us
           </a>
         </li>
-        <li class="card-item contact">
+        <li class="card-item contact rise-in">
           <h3>Report a problem</h3>
           <p>
-            A bug, a bank it reads wrongly, or an idea. Open an issue on GitHub,
-            in public.
+            Found a bug or a bank it reads wrongly, or have an idea? Open a
+            public issue on GitHub.
           </p>
           <a class="button button-secondary" href={links.appIssues}>
             App issues
           </a>
         </li>
-        <li class="card-item contact">
+        <li class="card-item contact rise-in">
           <h3>Help build it</h3>
           <p>
-            Code, a parser for your bank, or a fix to this site. Start with the
-            guide.
+            You can write code, a parser for your bank or a fix to this site.
+            Start with the guide.
           </p>
           <a
             class="button button-secondary"
@@ -188,7 +187,7 @@ const totals = [
       <p class="muted small-note contact-note">
         Security problems go to the{" "}
         <a href={withBase("/security/#report")}>private report</a>, never an
-        issue. Problems with this website:{" "}
+        issue. Report problems with this website in the{" "}
         <a href={`${links.webSource}/issues`}>website issues</a>.
       </p>
     </div>
@@ -202,6 +201,17 @@ const totals = [
   }
   .contact-note {
     margin-top: var(--space-5);
+  }
+  .counted {
+    margin-top: var(--space-4);
+  }
+  .people,
+  .contacts,
+  .counted-list {
+    margin-top: var(--space-5);
+  }
+  .narrow > * {
+    max-width: 48rem;
   }
   .totals-section {
     border-top: 0;

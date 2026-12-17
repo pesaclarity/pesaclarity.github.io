@@ -28,7 +28,7 @@ export const problems: readonly Problem[] = [
   },
   {
     title: "Without giving your data away",
-    body: "No bank logins, no ads, no account needed, and your data is never sold. Every feature is free for everyone.",
+    body: "You don't need a bank login or an account, there are no ads, and your data is never sold. Every feature is free for everyone.",
   },
 ];
 
