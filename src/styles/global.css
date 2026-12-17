@@ -792,25 +792,6 @@ main:focus {
   color: var(--color-text-muted);
 }
 
-/* The top of help, docs, changes and security pages. */
-.page-hero {
-  padding-block: var(--space-7);
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-background);
-}
-
-.page-hero h1 {
-  font-size: var(--text-2xl);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.page-hero .lead {
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
-  max-width: 36rem;
-}
-
 /* Small grey tags, such as a repository name. */
 .tag {
   display: inline-flex;
