@@ -1081,3 +1081,10 @@ main:focus {
 .chips a:hover {
   border-color: var(--color-text-muted);
 }
+
+/* The page you are on, when the chips are a filter (What's new). */
+.chips a[aria-current="page"] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-background);
+}
