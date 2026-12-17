@@ -1,6 +1,7 @@
 ---
 import { darkScreen } from "../lib/screens";
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
 import { links, screens, sponsor, sponsorCosts } from "../data/site";
 import { withBase } from "../lib/paths";
 ---
@@ -9,60 +10,64 @@ import { withBase } from "../lib/paths";
   title="Sponsor Pesa Clarity"
   description="Pesa Clarity is free, with no ads and no investors. A small gift helps get it onto the App Store and keeps it running."
 >
-  <article class="container sponsor-page">
-    <div class="prose">
-      <p class="eyebrow">Sponsor</p>
-      <h1>Pesa Clarity is free. Help keep it that way.</h1>
-      <p class="statement">
-        No ads, no investors, no selling data. Your money data stays on your
-        phone. People who find it useful pay for the rest.
-      </p>
-    </div>
-
-    <section class="give card" aria-labelledby="give-title">
-      <h2 id="give-title">Buy us a coffee</h2>
-      <p class="muted">
-        One-time gifts by <span class="nowrap">M-Pesa</span>. Choose{" "}
-        {sponsor.amounts.map((a, i) => (
-          <>
-            <span class="number">{a.toLocaleString("en-KE")}</span>
-            {i < sponsor.amounts.length - 2
-              ? ", "
-              : i === sponsor.amounts.length - 2
-                ? " or "
-                : ""}
-          </>
-        ))}{" "}
-        shillings, or any amount.
-      </p>
-      {sponsor.url ? (
-        <div class="button-row">
-          <a class="button button-primary button-large" href={sponsor.url}>
-            Give with <span class="nowrap">M-Pesa</span>
-          </a>
-        </div>
-      ) : (
-        <p class="soon" data-sponsor="soon">
-          Giving by <span class="nowrap">M-Pesa</span> opens here soon. Until
-          then, a star on GitHub or telling a friend helps too.
-        </p>
-      )}
-      <p class="muted small">
-        Paid through {sponsor.provider}. <span class="nowrap">M-Pesa</span> asks
-        for your PIN as usual. Giving never unlocks anything: every feature is
-        free for everyone.
-      </p>
-    </section>
-
-    <section class="in-app" aria-labelledby="in-app-title">
-      <div class="prose">
-        <h2 id="in-app-title">In the app</h2>
+  <PageHead
+    eyebrow="Sponsor"
+    title="Pesa Clarity is free, and you can help keep it that way"
+    lead="There are no ads, no investors and no selling of data, and your money data stays on your phone. People who find the app useful pay for the rest."
+  />
+  <section class="section give-section" aria-labelledby="give-title">
+    <div class="container">
+      <div class="give card">
+        <h2 id="give-title">Buy us a coffee</h2>
         <p class="muted">
-          The F-Droid build has a Support screen in Profile, and now and then a
-          quiet card on Home: never in the first 30 days, never when money is
-          tight, and never again if you say so. The Android build with Google
-          sign-in and the iPhone test build show nothing about giving; this page
-          is where to give. None of them is in an app store yet.
+          One-time gifts by <span class="nowrap">M-Pesa</span>. Choose{" "}
+          {sponsor.amounts.map((a, i) => (
+            <>
+              <span class="number">{a.toLocaleString("en-KE")}</span>
+              {i < sponsor.amounts.length - 2
+                ? ", "
+                : i === sponsor.amounts.length - 2
+                  ? " or "
+                  : ""}
+            </>
+          ))}{" "}
+          shillings, or any amount.
+        </p>
+        {sponsor.url ? (
+          <div class="button-row">
+            <a class="button button-primary button-large" href={sponsor.url}>
+              Give with <span class="nowrap">M-Pesa</span>
+            </a>
+          </div>
+        ) : (
+          <p class="soon" data-sponsor="soon">
+            Giving by <span class="nowrap">M-Pesa</span> opens here soon. Until
+            then, a star on GitHub or telling a friend helps too.
+          </p>
+        )}
+        <p class="muted small">
+          Paid through {sponsor.provider}. <span class="nowrap">M-Pesa</span>{" "}
+          asks for your PIN as usual. Giving never unlocks anything, because
+          every feature is free for everyone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="in-app-title">
+    <div class="container in-app">
+      <div>
+        <h2 id="in-app-title" class="section-title">
+          Giving in the app
+        </h2>
+        <p class="section-lead">
+          The F-Droid build has a Support screen in Profile, and now and then it
+          shows a quiet card on Home. The card never appears in the first 30
+          days or when money is tight, and never again once you say so.
+        </p>
+        <p class="muted">
+          The Google Play build and the iPhone test build don't take gifts in
+          the app. Their Support screen links to this page instead.
         </p>
       </div>
       <figure class="shot">
@@ -88,30 +93,38 @@ import { withBase } from "../lib/paths";
         )}
         <figcaption>{screens.support.name}</figcaption>
       </figure>
-    </section>
+    </div>
+  </section>
 
-    <section class="why" aria-labelledby="why-title">
-      <h2 id="why-title">Why we need it</h2>
-      <p class="muted">
-        The app is on Google Play, but not on the App Store yet. Publishing
-        there costs money, and sponsorship pays for it, so the app can reach
-        more people safely. The rest keeps it running.
+  <section class="section" aria-labelledby="why-title">
+    <div class="container">
+      <h2 id="why-title" class="section-title">
+        What your gift pays for
+      </h2>
+      <p class="section-lead">
+        The app is on Google Play but not on the App Store yet. Publishing there
+        costs money, and sponsorship pays for it so the app can reach more
+        people safely. The rest keeps it running.
       </p>
-      <ul class="cards" role="list">
+      <ul class="cards cards-3 why-cards" role="list">
         {sponsorCosts.map((c) => (
-          <li class="card-item">
+          <li class="card-item rise-in">
             <h3>{c.title}</h3>
             <p>{c.body}</p>
           </li>
         ))}
       </ul>
-      <p class="muted">
+      <p class="muted after">
         Each year we will post what came in and what it paid for.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section class="prose" aria-labelledby="privacy-title">
-      <h2 id="privacy-title">Your gift and your privacy</h2>
+  <section class="section section-alt" aria-labelledby="privacy-title">
+    <div class="container narrow">
+      <h2 id="privacy-title" class="section-title">
+        Your gift and your privacy
+      </h2>
       <p>
         {sponsor.provider} handles the payment and sees what any{" "}
         <span class="nowrap">M-Pesa</span> payment shows: your phone number, the
@@ -125,11 +138,15 @@ import { withBase } from "../lib/paths";
         We never call you, never send an <span class="nowrap">M-Pesa</span>{" "}
         request you didn't start, and never ask for your PIN.
       </p>
-    </section>
+    </div>
+  </section>
 
-    <section class="prose" aria-labelledby="other-title">
-      <h2 id="other-title">Other ways to help</h2>
-      <ul>
+  <section class="section" aria-labelledby="other-title">
+    <div class="container narrow">
+      <h2 id="other-title" class="section-title">
+        Other ways to help
+      </h2>
+      <ul class="help-list">
         <li>
           <a href={links.star}>Star the app on GitHub</a>, so more people find
           it.
@@ -143,15 +160,14 @@ import { withBase } from "../lib/paths";
           <a href={links.contribute}>help build it</a>.
         </li>
       </ul>
-    </section>
-  </article>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .sponsor-page {
-    display: grid;
-    gap: var(--space-7);
-    padding-block: var(--space-7);
+  .give-section {
+    border-top: 0;
+    padding-top: var(--space-4);
   }
 
   .give {
@@ -160,9 +176,29 @@ import { withBase } from "../lib/paths";
     max-width: 40rem;
   }
 
-  .give h2,
-  .why h2 {
+  .give h2 {
     margin: 0;
+  }
+
+  .narrow > * {
+    max-width: 48rem;
+  }
+
+  .why-cards {
+    margin-top: var(--space-5);
+  }
+
+  .after {
+    margin: var(--space-5) 0 0;
+  }
+
+  .help-list {
+    margin: var(--space-5) 0 0;
+    padding-left: 1.2em;
+  }
+
+  .help-list li + li {
+    margin-top: var(--space-2);
   }
 
   .in-app {

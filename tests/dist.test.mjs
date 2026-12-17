@@ -133,6 +133,8 @@ for (const { name, html } of pages) {
             "faq/index.html",
             "install/index.html",
             "security/index.html",
+            "privacy/index.html",
+            "terms/index.html",
           ].includes(name),
           name,
         );

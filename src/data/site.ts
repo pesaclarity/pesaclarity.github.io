@@ -592,7 +592,7 @@ export const sponsorCosts: readonly Item[] = [
   },
   {
     title: "Keeping it running",
-    body: "The website, a web address of its own, and the text messages that carry sign-in codes for backups.",
+    body: "The website, its own web address, and the emails that carry sign-in codes for backups.",
   },
   {
     title: "Time",
