@@ -37,6 +37,7 @@ function setUp(root: HTMLElement) {
       const on = i === current;
       tab.setAttribute("aria-selected", String(on));
       tab.tabIndex = on ? 0 : -1;
+      tab.toggleAttribute("data-done", i < current);
     });
     steps.forEach((step, i) => {
       const on = i === current;
@@ -56,16 +57,6 @@ function setUp(root: HTMLElement) {
         .filter(Boolean)
         .join(" ");
     }
-    // Keep the chosen tab in view in the row that scrolls on phones,
-    // without moving the page.
-    const tab = tabs[current];
-    const left = tab.offsetLeft - tablist!.offsetLeft;
-    if (left < tablist!.scrollLeft) tablist!.scrollLeft = left;
-    else if (
-      left + tab.offsetWidth >
-      tablist!.scrollLeft + tablist!.clientWidth
-    )
-      tablist!.scrollLeft = left + tab.offsetWidth - tablist!.clientWidth;
   }
 
   tabs.forEach((tab, i) => {

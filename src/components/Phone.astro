@@ -1,0 +1,41 @@
+---
+/*
+ * A real app screen in a phone frame. Used on the home and features pages;
+ * the gallery shows the same screens without the frame.
+ */
+import Screen from "./Screen.astro";
+import type { Screen as ScreenData } from "../data/site";
+
+interface Props {
+  screen: ScreenData;
+  class?: string;
+  eager?: boolean;
+  priority?: boolean;
+}
+
+const { screen, class: className, eager, priority } = Astro.props;
+---
+
+<div class:list={["phone-frame", className]}>
+  <Screen screen={screen} eager={eager} priority={priority} />
+</div>
+
+<style>
+  .phone-frame {
+    width: min(100%, 18rem);
+    padding: 0.5rem;
+    border-radius: 2.75rem;
+    background: #0e0e0e;
+    box-shadow:
+      0 0 0 1px #2a2a2a,
+      0 40px 80px -40px var(--color-shadow),
+      0 20px 40px -30px var(--color-shadow);
+  }
+
+  .phone-frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2.25rem;
+  }
+</style>

@@ -3,6 +3,7 @@ import { withBase } from "../lib/paths";
 import Base from "../layouts/Base.astro";
 import PlayButton from "../components/PlayButton.astro";
 import StatusBadge from "../components/StatusBadge.astro";
+import Phone from "../components/Phone.astro";
 import {
   currencies,
   lookFeatures,
@@ -69,11 +70,10 @@ const control: readonly (Item & { status: "live" | "planned" })[] = [
   <section class="section features-intro" aria-labelledby="page-title">
     <div class="container">
       <p class="eyebrow">Features</p>
-      <h1 id="page-title">What it helps you decide</h1>
+      <h1 id="page-title">Everything it does, by the kind of money you have</h1>
       <p class="lead muted">
-        Organised by the kind of money you have. Each feature names the screen
-        that does it and whether it is in the Google Play version (
-        {playBuild.version}), in testing, or planned.
+        Everything here is in the Google Play version ({playBuild.version})
+        unless it's marked In testing or Planned.
       </p>
       <nav aria-label="On this page">
         <ul class="button-row jumps" role="list">
@@ -97,25 +97,39 @@ const control: readonly (Item & { status: "live" | "planned" })[] = [
     >
       <div class="container">
         <div class="guide-head">
-          <h2 id={`${g.id}-title`} class="label">
-            {g.title}
-          </h2>
-          <p>{g.who}</p>
-          <dl class="facts">
-            <div>
-              <dt>Set up</dt>
-              <dd>{g.setup}</dd>
-            </div>
-            <div>
-              <dt>Tabs</dt>
-              <dd>{g.tabs.join(" · ")}</dd>
-            </div>
-          </dl>
+          <div>
+            <h2 id={`${g.id}-title`} class="guide-title">
+              {g.title}
+            </h2>
+            <p>{g.who}</p>
+            <dl class="facts">
+              <div>
+                <dt>Set up</dt>
+                <dd>{g.setup}</dd>
+              </div>
+              <div>
+                <dt>Tabs</dt>
+                <dd>{g.tabs.join(" · ")}</dd>
+              </div>
+            </dl>
+          </div>
+          {(() => {
+            const key = g.workflows.find(
+              (w) => w.screen && screenKeys.has(w.screen),
+            )?.screen as keyof typeof screens | undefined;
+            return (
+              key && (
+                <div class="guide-visual">
+                  <Phone screen={screens[key]} />
+                </div>
+              )
+            );
+          })()}
         </div>
         <ul class="cards cards-3" role="list">
           {g.workflows.map((w) => (
             <li class="card-item workflow">
-              <StatusBadge status={w.status} />
+              {w.status !== "live" && <StatusBadge status={w.status} />}
               <h3>{w.goal}</h3>
               <p>{w.how}</p>
               <p class="where">
@@ -295,9 +309,55 @@ const control: readonly (Item & { status: "live" | "planned" })[] = [
     margin: var(--space-5) 0 0;
   }
 
+  /* On phones the jump links are one row that scrolls sideways. */
+  @media (max-width: 40rem) {
+    .jumps {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 2px var(--gutter) var(--space-2);
+      scrollbar-width: none;
+    }
+
+    .jumps li {
+      flex: 0 0 auto;
+    }
+  }
+
   .guide-head {
-    max-width: 48rem;
-    margin-bottom: var(--space-6);
+    display: grid;
+    gap: var(--space-6);
+    align-items: end;
+    margin-bottom: var(--space-7);
+  }
+
+  @media (min-width: 52rem) {
+    .guide-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+      gap: var(--space-8);
+    }
+  }
+
+  .guide-title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-section);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  /* A real screen for the section, cropped to its top half. */
+  .guide-visual {
+    display: grid;
+    justify-items: center;
+    max-height: 20rem;
+    overflow: hidden;
+    padding: var(--space-6) var(--space-4) 0;
+    border-radius: var(--radius-large);
+    background: var(--color-subtle);
+  }
+
+  .guide-visual :global(.phone-frame) {
+    width: min(100%, 15rem);
   }
 
   .guide-head p {

@@ -2,27 +2,55 @@
 /*
  * The home page demo: five steps of one made-up week (src/data/demo.ts).
  *
- * With no script it is an ordered list of five static frames, one under
- * the other. src/scripts/demo.ts turns it into a stepper: tabs and Back and
- * Next buttons, moved only by the visitor. It never plays on its own and
- * never takes over scrolling. With reduced motion the frames change with no
- * movement at all.
+ * With no script it is an ordered list of five still frames, one under the
+ * other. src/scripts/demo.ts turns it into a stepper: a progress row of tabs
+ * and Back and Next buttons, moved only by the visitor. It never plays on its
+ * own and never takes over scrolling. With reduced motion the frames change
+ * with no movement at all.
+ *
+ * The phone is drawn in HTML, after the app's own Home: the red Safe to spend
+ * card, rows with initials, and the tab bar. Each step links to the real
+ * screen in the gallery.
  */
 import { withBase } from "../lib/paths";
 import { demoSteps } from "../data/demo";
 
 const total = demoSteps.length;
+const toNumber = (s: string | null) => (s ? Number(s.replace(/,/g, "")) : 0);
+const fmt = (n: number) => n.toLocaleString("en-KE");
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+// How much each step changes Safe to spend, against the step before.
+const steps = demoSteps.map((s, i) => {
+  const before = i > 0 ? toNumber(demoSteps[i - 1].safe) : 0;
+  const change = s.safe ? toNumber(s.safe) - before : 0;
+  return { ...s, change };
+});
+
+const nav = [
+  { label: "Home", d: "M3 10l7-6 7 6v7h-5v-5H8v5H3z" },
+  { label: "Activity", d: "M4 5h12M4 10h12M4 15h12" },
+  { label: "Plan", d: "M3 6h14v11H3zM3 9h14M7 3v4M13 3v4" },
+  { label: "Goals", d: "M5 17V3M5 4h9l-2 3 2 3H5" },
+  { label: "Insights", d: "M3 15l4-5 3 3 6-7" },
+];
 ---
 
 <div class="demo" data-demo>
   <div
-    class="demo-controls"
+    class="demo-tabs"
     role="tablist"
     aria-label="Demo steps"
     data-demo-tabs
     hidden
   >
-    {demoSteps.map((s, i) => (
+    {steps.map((s, i) => (
       <button
         type="button"
         role="tab"
@@ -35,13 +63,13 @@ const total = demoSteps.length;
         <span class="tab-n" aria-hidden="true">
           {i + 1}
         </span>
-        {s.tab}
+        <span class="tab-label">{s.tab}</span>
       </button>
     ))}
   </div>
 
   <ol class="demo-steps" role="list">
-    {demoSteps.map((s, i) => (
+    {steps.map((s, i) => (
       <li
         id={`demo-${s.id}`}
         class="demo-step"
@@ -49,86 +77,140 @@ const total = demoSteps.length;
         data-safe={s.safe ?? ""}
         aria-labelledby={`demo-title-${s.id}`}
       >
-        <div class="phone" aria-hidden="true">
-          <div class="phone-screen">
+        <div class="device" aria-hidden="true">
+          <div class:list={["screen", { lock: s.view === "messages" }]}>
+            <div class="status-bar">
+              <span>9:41</span>
+              <span class="status-icons">
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+
             {s.view === "messages" ? (
-              <div class="messages">
-                {s.messages?.map((m) => (
-                  <div class:list={["sms", { note: m.note }]}>
-                    <p class="sms-from">{m.from}</p>
-                    <p class="sms-body">{m.body}</p>
-                  </div>
-                ))}
-              </div>
+              <>
+                <p class="lock-time">9:41</p>
+                <p class="lock-date">Friday 18 December</p>
+                <div class="notifs">
+                  {s.messages?.map((m) => (
+                    <div class="notif">
+                      <span class:list={["notif-icon", { calendar: m.note }]}>
+                        {m.note ? "21" : initials(m.from).slice(0, 1)}
+                      </span>
+                      <div class="notif-text">
+                        <p class="notif-head">
+                          <b>{m.from}</b>
+                          <span>{m.note ? "Reminder" : "now"}</span>
+                        </p>
+                        <p>{m.body}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
             ) : (
               <>
+                <div class="app-top">
+                  <span class="chip">Personal ▾</span>
+                </div>
+                <p class="app-title">Home</p>
                 <div class="safe">
                   <p class="safe-label">Safe to spend today</p>
-                  <p class="safe-amount number">KES {s.safe}</p>
+                  <p class="safe-amount">KES {s.safe}</p>
                   <p class="safe-line">{s.perDay}</p>
                 </div>
-                {s.view === "activity" && (
-                  <div class="list">
-                    <p class="list-head">Today</p>
+
+                <dl class="card summary">
+                  <div>
+                    <dt>In this week</dt>
+                    <dd class="in">{s.week?.in}</dd>
+                  </div>
+                  <div>
+                    <dt>Out this week</dt>
+                    <dd>{s.week?.out}</dd>
+                  </div>
+                  <div>
+                    <dt>Set aside</dt>
+                    <dd>{s.week?.aside}</dd>
+                  </div>
+                </dl>
+
+                {s.bill && (
+                  <div class="block">
+                    <p class="block-head">Coming up</p>
+                    <div class="card">
+                      <div class:list={["row", { "row-new": s.bill.isNew }]}>
+                        <span class="avatar cal">21</span>
+                        <span class="row-text">
+                          <span class="row-name">{s.bill.name}</span>
+                          <span class="row-detail">{s.bill.due}</span>
+                        </span>
+                        <span class="row-amount">{s.bill.amount}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div class="block">
+                  <p class="block-head">Today</p>
+                  <div class="card">
                     {s.rows?.map((r) => (
                       <div class:list={["row", { "row-new": r.isNew }]}>
+                        <span class="avatar">{initials(r.name)}</span>
                         <span class="row-text">
                           <span class="row-name">{r.name}</span>
                           <span class="row-detail">{r.detail}</span>
                         </span>
-                        <span class:list={["row-amount number", { in: r.in }]}>
+                        <span class:list={["row-amount", { in: r.in }]}>
                           {r.amount}
                         </span>
                       </div>
                     ))}
                   </div>
-                )}
-                {s.view === "plan" && s.bill && (
-                  <div class="list">
-                    <p class="list-head">Bills, income and one-offs</p>
-                    <div class="row row-new">
-                      <span class="row-text">
-                        <span class="row-name">{s.bill.name}</span>
-                        <span class="row-detail">{s.bill.due}</span>
-                      </span>
-                      <span class="row-amount number">{s.bill.amount}</span>
-                    </div>
-                  </div>
-                )}
-                {s.view === "summary" && (
-                  <dl class="summary">
-                    {s.summary?.map((x) => (
-                      <div>
-                        <dt>{x.label}</dt>
-                        <dd class="number">{x.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
+                </div>
+
+                <div class="tab-bar">
+                  {nav.map((n, k) => (
+                    <span class:list={["tab-item", { on: k === 0 }]}>
+                      <svg viewBox="0 0 20 20" width="16" height="16">
+                        <path d={n.d} />
+                      </svg>
+                      {n.label}
+                    </span>
+                  ))}
+                  <span class="fab">+</span>
+                </div>
               </>
             )}
           </div>
         </div>
 
         <div class="demo-copy">
-          <p class="step-count muted">
+          <p class="step-count">
             Step {i + 1} of {total}
           </p>
           <h3 id={`demo-title-${s.id}`}>{s.title}</h3>
-          <p>{s.body}</p>
-          <p class="safe-text">
-            Safe to spend today:{" "}
-            <strong class="number">
-              {s.safe ? `KES ${s.safe}` : "not clear yet"}
-            </strong>
-          </p>
-          {s.screen && (
-            <p class="real-screen">
-              In the app:{" "}
-              <a href={withBase(`/screens/#${s.screen.key}`)}>
-                the {s.screen.name} screen
-              </a>
+          <p class="step-body">{s.body}</p>
+          <div class="stat">
+            <p class="stat-label">Safe to spend today</p>
+            <p class="stat-row">
+              <span class:list={["stat-value", { unknown: !s.safe }]}>
+                {s.safe ? `KES ${s.safe}` : "Not clear yet"}
+              </span>
+              {s.change !== 0 && (
+                <span class:list={["delta", s.change > 0 ? "up" : "down"]}>
+                  {s.change > 0 ? "+" : "−"}
+                  {fmt(Math.abs(s.change))}
+                </span>
+              )}
             </p>
+          </div>
+          {s.screen && (
+            <a class="real-screen" href={withBase(`/screens/#${s.screen.key}`)}>
+              See the real {s.screen.name} screen{" "}
+              <span aria-hidden="true">→</span>
+            </a>
           )}
         </div>
       </li>
@@ -139,15 +221,16 @@ const total = demoSteps.length;
     <button type="button" class="button button-secondary" data-demo-prev>
       <span aria-hidden="true">←</span> Back
     </button>
-    <button type="button" class="button button-secondary" data-demo-next>
+    <button type="button" class="button button-primary" data-demo-next>
       Next <span aria-hidden="true">→</span>
     </button>
   </div>
   <p class="visually-hidden" aria-live="polite" data-demo-status></p>
-  <p class="demo-note muted">
-    Made-up names and amounts. The figures follow the app's sum for irregular
-    income, with Plan › My plan › Make it last until set 10 days ahead. Once it
-    knows your usual spending, it weighs that in too.
+  <p class="demo-note">
+    Sample names and figures.{" "}
+    <a href={withBase("/learn/balance-vs-safe-to-spend/")}>
+      How safe to spend is worked out
+    </a>
   </p>
 </div>
 
@@ -156,44 +239,52 @@ const total = demoSteps.length;
 </script>
 
 <style>
-  .demo-controls {
-    display: flex;
+  /* Progress row: one segment a step, filled red up to the one shown. */
+  .demo-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--space-2);
-    overflow-x: auto;
-    padding: 2px 2px var(--space-3);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-6);
   }
 
-  .demo-controls button {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
+  .demo-tabs button {
+    display: flex;
+    align-items: baseline;
     gap: var(--space-2);
     min-height: var(--size-touch-target);
-    padding: 0 var(--space-4);
-    border: 1px solid var(--color-text-muted);
-    border-radius: 999px;
-    background: var(--color-surface);
-    color: var(--color-text);
+    padding: var(--space-3) 0 0;
+    border: 0;
+    border-top: 3px solid var(--color-border);
+    background: none;
+    color: var(--color-text-muted);
     font: inherit;
-    font-weight: 600;
+    font-size: var(--text-sm);
+    text-align: left;
     cursor: pointer;
   }
 
-  .demo-controls button[aria-selected="true"] {
-    background: var(--color-text);
-    color: var(--color-surface);
-    border-color: var(--color-text);
+  .demo-tabs button[data-done] {
+    border-top-color: var(--color-text-muted);
+  }
+
+  .demo-tabs button[aria-selected="true"] {
+    border-top-color: var(--color-brand);
+    color: var(--color-text);
+    font-weight: 600;
   }
 
   .tab-n {
-    display: inline-grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 50%;
-    border: 1px solid currentColor;
-    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 34rem) {
+    .demo-tabs button {
+      flex-direction: column;
+      gap: 0;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
   }
 
   .demo-steps {
@@ -201,171 +292,333 @@ const total = demoSteps.length;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-8);
   }
 
   .demo-step {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-6);
     align-items: center;
   }
 
-  @media (min-width: 48rem) {
+  @media (min-width: 52rem) {
     .demo-step {
-      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-      gap: var(--space-7);
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .demo-step .device {
+      width: min(100%, 19rem);
     }
   }
 
   /* The controls stay out of sight until the script shows them; with no
      script every step shows as a still frame. Enhanced: one step at a time. */
-  .demo-controls[hidden],
+  .demo-tabs[hidden],
   .demo-nav[hidden],
   .demo[data-enhanced] .demo-step[hidden] {
     display: none;
   }
 
-  .demo[data-enhanced] .demo-step.entering .phone-screen > * {
-    animation: rise 260ms ease-out both;
+  .demo[data-enhanced] .demo-step.entering .screen > * {
+    animation: rise 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .demo[data-enhanced] .demo-step.entering .screen > :nth-child(3) {
+    animation-delay: 40ms;
+  }
+
+  .demo[data-enhanced] .demo-step.entering .screen > :nth-child(4) {
+    animation-delay: 80ms;
+  }
+
+  .demo[data-enhanced] .demo-step.entering .screen > :nth-child(5) {
+    animation-delay: 120ms;
   }
 
   .demo[data-enhanced] .demo-step.entering .row-new {
-    animation: flash 900ms ease-out both;
+    animation: flash 1200ms ease-out both;
+  }
+
+  .demo[data-enhanced] .demo-step.entering .demo-copy {
+    animation: fade 320ms ease-out both;
   }
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(0.5rem);
+      transform: translateY(0.6rem);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
     }
   }
 
   @keyframes flash {
     from {
-      background: var(--color-subtle);
+      background: color-mix(in srgb, var(--color-brand) 14%, transparent);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .demo[data-enhanced] .demo-step.entering .phone-screen > *,
-    .demo[data-enhanced] .demo-step.entering .row-new {
+    .demo[data-enhanced] .demo-step.entering .screen > *,
+    .demo[data-enhanced] .demo-step.entering .row-new,
+    .demo[data-enhanced] .demo-step.entering .demo-copy {
       animation: none;
     }
   }
 
-  /* A plain phone, drawn in HTML so the words stay text. */
-  .phone {
+  /* The phone. */
+  .device {
     justify-self: center;
-    width: min(100%, 17rem);
-    border: 6px solid var(--color-device);
-    border-radius: 2rem;
+    width: min(100%, 16.5rem);
+    aspect-ratio: 390 / 800;
+    padding: 0.55rem;
+    border-radius: 2.9rem;
+    background: #0e0e0e;
+    box-shadow:
+      0 0 0 1px #2a2a2a,
+      0 40px 80px -40px var(--color-shadow),
+      0 20px 40px -30px var(--color-shadow);
+  }
+
+  .screen {
+    height: 100%;
+    border-radius: 2.35rem;
+    overflow: hidden;
     background: var(--color-background);
-    padding: var(--space-5) var(--space-4);
-    min-height: 26rem;
-    box-shadow: 0 30px 60px -30px var(--color-shadow);
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.7rem 0.85rem 0.6rem;
+    font-size: 0.75rem;
+    line-height: 1.35;
   }
 
-  .phone-screen {
-    display: grid;
-    gap: var(--space-4);
-    font-size: var(--text-sm);
-  }
-
-  .phone p {
+  .screen p {
     margin: 0;
   }
 
-  .messages {
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.7rem;
+    padding: 0 0.4rem;
+  }
+
+  .status-icons {
+    display: flex;
+    gap: 3px;
+  }
+
+  .status-icons i {
+    display: block;
+    width: 12px;
+    height: 7px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.85;
+  }
+
+  .status-icons i:first-child {
+    width: 9px;
+  }
+
+  /* Before: the lock screen, with the messages as they arrive. */
+  .screen.lock {
+    color: #ffffff;
+    background:
+      radial-gradient(120% 55% at 50% 0%, #5c0b19 0%, transparent 70%),
+      linear-gradient(180deg, #1d1d1d, #0b0b0b);
+  }
+
+  .lock-time {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-top: 0.9rem !important;
+  }
+
+  .lock-date {
+    text-align: center;
+    font-size: 0.78rem;
+    opacity: 0.85;
+    margin-bottom: 0.8rem !important;
+  }
+
+  .notifs {
     display: grid;
-    gap: var(--space-3);
+    gap: 0.45rem;
   }
 
-  .sms {
-    background: var(--color-surface);
+  .notif {
+    display: flex;
+    gap: 0.55rem;
+    padding: 0.6rem 0.65rem;
+    border-radius: 1.1rem;
+    background: rgb(245 245 245 / 0.92);
+    color: #171717;
+  }
+
+  .notif-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 0.45rem;
+    background: #171717;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .notif-icon.calendar {
+    background: #ffffff;
+    color: #c8102e;
+    box-shadow: inset 0 0 0 1px #e5e5e5;
+  }
+
+  .notif-text {
+    min-width: 0;
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .notif-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .notif-head span {
+    color: #525252;
+  }
+
+  /* After: the app's Home. */
+  .app-top {
+    display: flex;
+  }
+
+  .chip {
     border: 1px solid var(--color-border);
-    border-radius: 0.9rem;
-    padding: var(--space-3);
-    box-shadow: 0 6px 16px -12px var(--color-shadow);
-  }
-
-  .sms:nth-child(2) {
-    margin-left: var(--space-4);
-  }
-
-  .sms:nth-child(3) {
-    margin-right: var(--space-4);
-  }
-
-  .sms-from {
+    background: var(--color-surface);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.68rem;
     font-weight: 600;
   }
 
-  .sms-body {
-    color: var(--color-text-muted);
-  }
-
-  .note .sms-from::before {
-    content: "◷ ";
+  .app-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   .safe {
     background: var(--color-brand);
     color: var(--color-on-brand);
     border-radius: 1rem;
-    padding: var(--space-4);
+    padding: 0.8rem 0.9rem;
+  }
+
+  .safe-label {
+    font-size: 0.7rem;
+    font-weight: 600;
   }
 
   .safe-amount {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.7rem;
     font-weight: 700;
-    line-height: 1.1;
-    margin: var(--space-1) 0 !important;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
   }
 
-  .list {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: var(--space-3);
+  .safe-line {
+    font-size: 0.68rem;
+    opacity: 0.9;
+  }
+
+  .block {
     display: grid;
-    gap: var(--space-2);
+    gap: 0.35rem;
   }
 
-  .list-head {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+  .block-head {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-text-muted);
   }
 
+  .card {
+    margin: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    padding: 0.3rem;
+  }
+
   .row {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: var(--space-3);
-    border-radius: 0.5rem;
-    padding: var(--space-2);
+    gap: 0.55rem;
+    padding: 0.45rem;
+    border-radius: 0.6rem;
+  }
+
+  .avatar {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 0.55rem;
+    background: var(--color-subtle);
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .avatar.cal {
+    color: var(--color-brand-link);
   }
 
   .row-text {
     display: grid;
     min-width: 0;
+    flex: 1;
   }
 
   .row-name {
     font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .row-detail {
     color: var(--color-text-muted);
-    font-size: 0.8rem;
+    font-size: 0.65rem;
   }
 
   .row-amount {
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   .row-amount.in {
@@ -373,57 +626,185 @@ const total = demoSteps.length;
   }
 
   .summary {
-    margin: 0;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    padding: var(--space-3) var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0.6rem 0.4rem;
   }
 
   .summary div {
-    display: flex;
-    justify-content: space-between;
-    padding: var(--space-2) 0;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0 0.35rem;
   }
 
   .summary div + div {
-    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .summary dt {
+    font-size: 0.6rem;
+    color: var(--color-text-muted);
+    line-height: 1.2;
+  }
+
+  .summary dd.in {
+    color: var(--color-success-text);
   }
 
   .summary dd {
     margin: 0;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tab-bar {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.45rem 0.3rem 0.25rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-inline: -0.85rem;
+    margin-bottom: -0.6rem;
+    padding-inline: 0.7rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .tab-item {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    font-size: 0.52rem;
+    color: var(--color-text-muted);
+  }
+
+  .tab-item.on {
+    color: var(--color-brand-link);
+    font-weight: 700;
+  }
+
+  .tab-item svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .fab {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    font-size: 1.1rem;
     font-weight: 600;
   }
 
-  .demo-copy h3 {
-    font-size: var(--text-xl, 1.5rem);
-    margin: var(--space-1) 0 var(--space-3);
-  }
-
-  .demo-copy p {
-    margin: 0 0 var(--space-3);
-    max-width: 34rem;
+  /* The words beside the phone. */
+  .demo-copy {
+    max-width: 32rem;
   }
 
   .step-count {
+    margin: 0 0 var(--space-2);
     font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-brand-link);
   }
 
-  .safe-text strong {
-    white-space: nowrap;
+  .demo-copy h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xl);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
-  .real-screen a {
+  .step-body {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .stat {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .stat-label {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .stat-row {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-value.unknown {
+    color: var(--color-text-muted);
+  }
+
+  .delta {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: var(--color-subtle);
+  }
+
+  .delta.up {
+    color: var(--color-success-text);
+  }
+
+  .delta.down {
+    color: var(--color-brand-link);
+  }
+
+  .real-screen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: var(--size-touch-target);
+    margin-top: var(--space-3);
     color: var(--color-text);
+    font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.25em;
   }
 
   .demo-nav {
     display: flex;
-    justify-content: space-between;
     gap: var(--space-3);
-    margin-top: var(--space-5);
+    margin-top: var(--space-6);
+  }
+
+  @media (min-width: 52rem) {
+    .demo-nav {
+      margin-left: calc(20rem + var(--space-8));
+    }
   }
 
   .demo-nav button {
@@ -431,12 +812,25 @@ const total = demoSteps.length;
   }
 
   .demo-nav button:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     cursor: default;
   }
 
   .demo-note {
+    margin: var(--space-6) 0 0;
     font-size: var(--text-sm);
-    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 52rem) {
+    .demo-note {
+      margin-left: calc(20rem + var(--space-8));
+    }
+  }
+
+  .demo-note a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 </style>

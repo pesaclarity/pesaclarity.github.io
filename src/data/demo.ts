@@ -43,12 +43,13 @@ export interface DemoStep {
   safe: string | null;
   /** The line under it. */
   perDay?: string;
-  /** What the phone shows. */
-  view: "messages" | "activity" | "plan" | "summary";
+  /** What the phone shows: the lock screen, or the app's Home. */
+  view: "messages" | "app";
   messages?: readonly DemoMessage[];
+  /** Money in, out and set aside so far this week. */
+  week?: { in: string; out: string; aside: string };
   rows?: readonly DemoRow[];
-  bill?: { name: string; due: string; amount: string };
-  summary?: readonly { label: string; value: string }[];
+  bill?: { name: string; due: string; amount: string; isNew?: boolean };
 }
 
 const messages: readonly DemoMessage[] = [
@@ -79,12 +80,14 @@ const groceries: DemoRow = {
   amount: "-1,200",
 };
 
+const rent = { name: "Rent", due: "Due Monday 21 Dec", amount: "15,000" };
+
 export const demoSteps: readonly DemoStep[] = [
   {
     id: "before",
     tab: "Before",
-    title: "Messages everywhere",
-    body: "A client pays into your bank account. You buy groceries with M-Pesa. Rent is due next week. Each one is a separate message, and none of them tells you what is left.",
+    title: "Three messages. No answer.",
+    body: "A client pays you. You buy groceries. Rent is due Monday. None of these messages tells you what you can spend.",
     safe: null,
     view: "messages",
     messages,
@@ -92,49 +95,51 @@ export const demoSteps: readonly DemoStep[] = [
   {
     id: "money-in",
     tab: "Money in",
-    title: "A bank deposit comes in",
-    body: "Pesa Clarity reads the Equity Bank message on your phone and records KES 40,000 as money in. Safe to spend goes up, spread over the 10 days until your next money.",
+    title: "Money comes in",
+    body: "The Equity SMS becomes KES 40,000 in. With what you already had, that's about KES 4,140 a day until your next money, 10 days away.",
     screen: { name: "Activity", key: "activity" },
     safe: "4,140",
     perDay: "About KES 4,140 a day for 10 days",
-    view: "activity",
+    view: "app",
+    week: { in: "40,000", out: "0", aside: "0" },
     rows: [{ ...deposit, isNew: true }],
   },
   {
     id: "money-out",
     tab: "Money out",
-    title: "An M-Pesa payment goes out",
-    body: "The M-Pesa message becomes KES 1,200 spent on Food at Green Basket Grocers. It comes off today's amount.",
+    title: "You buy groceries",
+    body: "The M-Pesa SMS becomes KES 1,200 on food. It comes straight off today.",
     screen: { name: "Activity", key: "activity" },
     safe: "2,940",
     perDay: "About KES 4,140 a day for 10 days",
-    view: "activity",
+    view: "app",
+    week: { in: "40,000", out: "1,200", aside: "0" },
     rows: [{ ...groceries, isNew: true }, deposit],
   },
   {
     id: "bill",
-    tab: "Bill due",
-    title: "A bill is coming up",
-    body: "You add rent, KES 15,000 due Monday, in Plan. It is due before your next money, so the app sets it aside first. Safe to spend drops before you spend the rent by mistake.",
+    tab: "Rent due",
+    title: "Rent is coming",
+    body: "Add rent once in Plan. It's due before your next money, so KES 15,000 is set aside now, before you spend it by mistake.",
     screen: { name: "Plan", key: "plan" },
     safe: "1,440",
     perDay: "About KES 2,640 a day for 10 days",
-    view: "plan",
-    bill: { name: "Rent", due: "Due Monday 21 Dec", amount: "15,000" },
+    view: "app",
+    week: { in: "40,000", out: "1,200", aside: "15,000" },
+    bill: { ...rent, isNew: true },
+    rows: [groceries, deposit],
   },
   {
     id: "after",
     tab: "After",
-    title: "One clear view",
-    body: "What came in, where it went and what is left, in one place. The same three messages, now a number you can act on.",
+    title: "Now you know",
+    body: "What came in, what went out, what's set aside, and what you can spend today. Same three messages, one clear answer.",
     screen: { name: "Home", key: "home" },
     safe: "1,440",
     perDay: "About KES 2,640 a day for 10 days",
-    view: "summary",
-    summary: [
-      { label: "Came in", value: "40,000" },
-      { label: "Went out", value: "1,200" },
-      { label: "Set aside for bills", value: "15,000" },
-    ],
+    view: "app",
+    week: { in: "40,000", out: "1,200", aside: "15,000" },
+    bill: rent,
+    rows: [groceries, deposit],
   },
 ];
