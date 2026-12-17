@@ -506,7 +506,7 @@ export const gallery: readonly {
   {
     id: "personal",
     title: "Personal money",
-    lead: "Home, Activity, Plan, Goals and Insights: what is safe to spend, where it went and what is coming.",
+    lead: "The tabs you use every day, showing what's safe to spend, where your money went and what's coming up.",
     screens: [
       "home",
       "activity",
@@ -524,7 +524,7 @@ export const gallery: readonly {
   {
     id: "product-sellers",
     title: "Product sellers",
-    lead: "A Business space that sells products: Today, Money, People, Stock and Insights.",
+    lead: "A Business space that sells products, with tabs for today's sales, money, people, stock and insights.",
     screens: [
       "today",
       "sell",
@@ -541,7 +541,7 @@ export const gallery: readonly {
   {
     id: "service-businesses",
     title: "Service businesses",
-    lead: "A Business space that sells services: how each client pays, contracts, jobs, invoices and tax.",
+    lead: "A Business space that sells services, covering how each client pays, contracts, jobs, invoices and tax.",
     screens: [
       "howYouCharge",
       "contract",
@@ -553,7 +553,7 @@ export const gallery: readonly {
   {
     id: "consulting",
     title: "Consulting",
-    lead: "In a services business, under Time › Timesheet and invoices: hours, clients, invoice packages and foreign-currency payments.",
+    lead: "Inside a services business under Time › Timesheet and invoices, where you track hours and clients, build invoice packs and match payments in other currencies.",
     screens: [
       "consultingTimesheet",
       "consultingHome",
@@ -565,7 +565,7 @@ export const gallery: readonly {
   {
     id: "everywhere",
     title: "In every space",
-    lead: "Spaces, accounts in more than one currency, and supporting the app.",
+    lead: "Screens you'll find in every space, including Spaces, accounts in more than one currency and supporting the app.",
     screens: ["spaces", "accounts", "currencies", "support"],
   },
 ];

@@ -1,9 +1,19 @@
 ---
 import { withBase } from "../lib/paths";
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionNav from "../components/SectionNav.astro";
+import ClosingBand from "../components/ClosingBand.astro";
 import ContactBox from "../components/ContactBox.astro";
 import { faqGroups } from "../data/faq";
 import { doesNot, playBuild } from "../data/product";
+
+// Shorter names for the section bar, so the topics fit on one row.
+const short: Record<string, string> = {
+  imports: "Importing",
+  providers: "Banks and phones",
+  "backup-and-export": "Backup",
+};
 
 const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
 ---
@@ -12,33 +22,20 @@ const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
   title="Common questions"
   description="Practical answers about Pesa Clarity: importing your money, the SMS permission, privacy, supported banks and phones, backup and export, and what the app does not do."
 >
-  <section class="section" aria-labelledby="page-title">
+  <PageHead
+    eyebrow="Common questions"
+    title="Before you install"
+    lead={`Straight answers about privacy, the SMS permission, banks and backups. Everything here is true for the Google Play version (${playBuild.version}).`}
+  />
+  <SectionNav
+    label="Topics"
+    items={[
+      ...faqGroups.map((g) => ({ id: g.id, label: short[g.id] ?? g.title })),
+      { id: "does-not", label: "What it doesn't do" },
+    ]}
+  />
+  <section class="section faq-body" aria-label="Questions and answers">
     <div class="container faq-page">
-      <p class="eyebrow">Common questions</p>
-      <h1 id="page-title">Before you install</h1>
-      <p class="lead muted">
-        Straight answers about privacy, the SMS permission, banks and backups.
-        Everything here is true for the Google Play version ({playBuild.version}
-        ).
-      </p>
-
-      <nav aria-label="Topics">
-        <ul class="button-row topics" role="list">
-          {faqGroups.map((g) => (
-            <li>
-              <a class="button button-secondary" href={`#${g.id}`}>
-                {g.title}
-              </a>
-            </li>
-          ))}
-          <li>
-            <a class="button button-secondary" href="#does-not">
-              What it doesn't do
-            </a>
-          </li>
-        </ul>
-      </nav>
-
       <div
         data-pagefind-body
         data-pagefind-meta="crumb:Common questions"
@@ -82,26 +79,25 @@ const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
       <ContactBox />
     </div>
   </section>
+  <ClosingBand />
 </Base>
 
 <style>
-  .faq-page {
+  .faq-page > * {
     max-width: 48rem;
   }
 
-  .lead {
-    font-size: var(--text-lg);
-  }
-
-  .topics {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-5) 0 var(--space-6);
+  .faq-body {
+    padding-top: var(--space-6);
   }
 
   .group {
     margin-top: var(--space-7);
     scroll-margin-top: var(--space-6);
+  }
+
+  .group:first-child {
+    margin-top: 0;
   }
 
   .group h2 {

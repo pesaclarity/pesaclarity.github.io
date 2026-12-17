@@ -8,6 +8,9 @@
  */
 import Base from "../layouts/Base.astro";
 import StatusBadge from "../components/StatusBadge.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionNav from "../components/SectionNav.astro";
+import ClosingBand from "../components/ClosingBand.astro";
 import { withBase } from "../lib/paths";
 import { darkScreen } from "../lib/screens";
 import { gallery, screens, type Screen } from "../data/site";
@@ -23,33 +26,22 @@ const count = gallery.reduce((n, g) => n + g.screens.length, 0);
   title="Screens"
   description="Every Pesa Clarity screen, captioned with what it helps you decide, for personal money, product sellers, service businesses and consulting. Made-up records only."
 >
-  <section class="section" aria-labelledby="page-title">
-    <div class="container">
-      <p class="eyebrow">Screens</p>
-      <h1 id="page-title">Look around the app</h1>
-      <p class="lead muted">
-        {count} screens, drawn by the app itself with made-up records. Tap one
-        to see it full size.
-      </p>
-      <p class="source muted">
-        Drawn from{" "}
-        {source.label ? `version ${source.label.replace(/^v/, "")}, ` : ""}
-        <a href={commitUrl}>commit {source.commit.slice(0, 7)}</a>. Google Play
-        has version {playBuild.version}.
-      </p>
-      <nav aria-label="Screens by Space">
-        <ul class="button-row jumps" role="list">
-          {gallery.map((g) => (
-            <li>
-              <a class="button button-secondary" href={`#${g.id}`}>
-                {g.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-  </section>
+  <PageHead
+    eyebrow="Screens"
+    title="Look around the app"
+    lead={`${count} screens, drawn by the app itself with made-up records. Tap any screen to see it full size.`}
+  >
+    <p class="source muted">
+      Drawn from{" "}
+      {source.label ? `version ${source.label.replace(/^v/, "")}, ` : ""}
+      <a href={commitUrl}>commit {source.commit.slice(0, 7)}</a>. Google Play
+      has version {playBuild.version}.
+    </p>
+  </PageHead>
+  <SectionNav
+    label="Screens by Space"
+    items={gallery.map((g) => ({ id: g.id, label: g.title }))}
+  />
 
   {gallery.map((g, gi) => (
     <section
@@ -58,10 +50,10 @@ const count = gallery.reduce((n, g) => n + g.screens.length, 0);
       aria-labelledby={`${g.id}-title`}
     >
       <div class="container">
-        <h2 id={`${g.id}-title`} class="label">
+        <h2 id={`${g.id}-title`} class="section-title">
           {g.title}
         </h2>
-        <p class="group-lead muted">{g.lead}</p>
+        <p class="section-lead">{g.lead}</p>
         <ul class="shots" role="list">
           {g.screens.map((key, i) => {
             const s = all[key];
@@ -112,15 +104,12 @@ const count = gallery.reduce((n, g) => n + g.screens.length, 0);
       </div>
     </section>
   ))}
+  <ClosingBand />
 </Base>
 
 <style>
-  .lead {
-    font-size: var(--text-lg);
-    max-width: 40rem;
-  }
-
   .source {
+    margin: var(--space-4) 0 0;
     font-size: var(--text-sm);
   }
 
@@ -128,17 +117,6 @@ const count = gallery.reduce((n, g) => n + g.screens.length, 0);
     color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-
-  .jumps {
-    list-style: none;
-    padding: 0;
-    margin: var(--space-5) 0 0;
-  }
-
-  .group-lead {
-    max-width: 44rem;
-    margin: 0 0 var(--space-6);
   }
 
   .shots {

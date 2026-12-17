@@ -1,0 +1,23 @@
+---
+/*
+ * The opening of an inner page: eyebrow, title and one line under it. Used
+ * on Features, Screens, Learn and Questions so they all start the same way.
+ * Anything extra (a source line, a button) goes in the slot.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-head" aria-labelledby="page-title">
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 id="page-title">{title}</h1>
+    {lead && <p class="page-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

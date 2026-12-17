@@ -165,7 +165,7 @@ export const faqGroups: readonly FaqGroup[] = [
     ],
   },
   {
-    id: "backup",
+    id: "backup-and-export",
     title: "Backup and export",
     items: [
       {

@@ -1,5 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import ClosingBand from "../../components/ClosingBand.astro";
 import { withBase } from "../../lib/paths";
 import { learnArticles, learnUrl } from "../../lib/learn";
 
@@ -10,15 +12,13 @@ const articles = await learnArticles();
   title="Learn"
   description="Worked examples with made-up figures: balance or safe to spend, setting aside money for bills, and keeping business and household money apart, each tied to the Pesa Clarity screens that do it."
 >
-  <section class="section" aria-labelledby="page-title">
+  <PageHead
+    eyebrow="Learn"
+    title="Money, worked through"
+    lead="Each guide walks through a real situation with made-up numbers and shows you where to find it in the app. Read them before you install, or whenever a number in the app surprises you."
+  />
+  <section class="section learn-body" aria-label="Guides">
     <div class="container">
-      <p class="eyebrow">Learn</p>
-      <h1 id="page-title">Money, worked through</h1>
-      <p class="lead muted">
-        Each guide walks through a real situation with made-up numbers and shows
-        you where to find it in the app. Read them before you install, or
-        whenever a number in the app surprises you.
-      </p>
       <ul class="learn-list" role="list">
         {articles.map((a, i) => (
           <li>
@@ -40,13 +40,12 @@ const articles = await learnArticles();
       </p>
     </div>
   </section>
+  <ClosingBand />
 </Base>
 
 <style>
-  .lead {
-    font-size: var(--text-lg);
-    max-width: 40rem;
-    margin-bottom: var(--space-7);
+  .learn-body {
+    padding-top: var(--space-6);
   }
 
   .learn-list {
