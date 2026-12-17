@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
 import Search from "../../components/Search.astro";
 import { withBase } from "../../lib/paths";
 import { docSections } from "../../data/docs";
@@ -14,34 +15,35 @@ const count = (id: string) => pages.filter((p) => p.data.section === id).length;
   title="Developer documentation"
   description="How Pesa Clarity works, and how to build on it: parser packs, rayo, the ML models, the server, the security model and reproducible builds."
 >
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <p class="eyebrow">Developers</p>
-      <h1 id="page-title">Developer documentation</h1>
-      <p class="lead">
-        How Pesa Clarity works, and how to build on it. Every page is written in
-        its own repository and copied here when the site is built.
-      </p>
-      <div class="docs-search">
-        <Search
-          id="docs-search"
-          label="Search docs"
-          placeholder="Search docs"
-          area="Docs"
-          size="small"
-        />
-      </div>
+  <PageHead
+    eyebrow="Developers"
+    title="Developer documentation"
+    lead="How Pesa Clarity works, and how to build on it. Every page is written in its own repository and copied here when the site is built."
+  >
+    <div class="head-search">
+      <Search
+        id="docs-search"
+        label="Search docs"
+        placeholder="Search docs"
+        area="Docs"
+        size="small"
+      />
     </div>
-  </section>
+  </PageHead>
 
   <section class="section sections" aria-labelledby="sections-title">
     <div class="container">
-      <h2 id="sections-title" class="label">
-        Sections
+      <h2 id="sections-title" class="section-title">
+        Browse by section
       </h2>
-      <ul class="cards cards-4" role="list">
+      <p class="section-lead">
+        The pages are copied from {Object.keys(lock.repos).length} repositories
+        at pinned commits, and each one links to its source and to where you can
+        edit it.
+      </p>
+      <ul class="section-grid" role="list">
         {docSections.map((s) => (
-          <li>
+          <li class="rise-in">
             <a class="link-card" href={withBase(`/docs/${s.id}/`)}>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
@@ -51,32 +53,38 @@ const count = (id: string) => pages.filter((p) => p.data.section === id).length;
                 ))}
               </span>
               <span class="link-card-foot">
-                {count(s.id)} {count(s.id) === 1 ? "page" : "pages"}
+                {count(s.id)} {count(s.id) === 1 ? "page" : "pages"} →
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="muted pinned">
-        Copied from {Object.keys(lock.repos).length} repositories at pinned
-        commits. Each page links to its source and to where you can edit it.
-      </p>
     </div>
   </section>
 </Base>
 
 <style>
-  .docs-search {
+  .head-search {
     max-width: 40rem;
-    margin-top: var(--space-5);
+    margin-top: var(--space-6);
   }
 
   .sections {
     border-top: 0;
+    padding-top: var(--space-6);
   }
 
-  .sections li {
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-4);
     list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+  }
+
+  .section-grid .link-card {
+    padding: var(--space-5);
   }
 
   .tags {
@@ -85,10 +93,5 @@ const count = (id: string) => pages.filter((p) => p.data.section === id).length;
     gap: var(--space-2);
     margin-top: var(--space-3);
     color: var(--color-text-muted);
-  }
-
-  .pinned {
-    margin: var(--space-6) 0 0;
-    font-size: var(--text-sm);
   }
 </style>

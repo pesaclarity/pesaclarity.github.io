@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import DocsBar from "../../../components/DocsBar.astro";
+import PageHead from "../../../components/PageHead.astro";
 import { withBase } from "../../../lib/paths";
 import { docSections, type DocSection } from "../../../data/docs";
 import { docPages, docUrl, sourceName } from "../../../lib/docs";
@@ -18,19 +19,16 @@ interface Props {
 
 const { section } = Astro.props;
 const pages = (await docPages()).filter((p) => p.data.section === section.id);
+const others = docSections.filter((s) => s.id !== section.id);
 ---
 
 <Base title={`${section.title} · Docs`} description={section.body}>
   <DocsBar />
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <nav aria-label="Breadcrumb" class="crumbs">
-        <a href={withBase("/docs/")}>Docs</a>
-      </nav>
-      <h1 id="page-title">{section.title}</h1>
-      <p class="lead">{section.body}</p>
-    </div>
-  </section>
+  <PageHead
+    crumbs={[{ href: withBase("/docs/"), label: "Docs" }]}
+    title={section.title}
+    lead={section.body}
+  />
   <section class="section pages" aria-labelledby="pages-title">
     <div class="container">
       <h2 id="pages-title" class="visually-hidden">
@@ -38,12 +36,28 @@ const pages = (await docPages()).filter((p) => p.data.section === section.id);
       </h2>
       <ul class="page-list" role="list">
         {pages.map((p) => (
-          <li>
+          <li class="rise-in">
             <a class="link-card" href={docUrl(p)}>
               <h3>{p.data.title}</h3>
               {p.data.description && <p>{p.data.description}</p>}
               <span class="tag tag-code">{sourceName(p)}</span>
+              <span class="link-card-foot">Read the page →</span>
             </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="others-title">
+    <div class="container">
+      <h2 id="others-title" class="section-title">
+        Other sections
+      </h2>
+      <ul class="chips" role="list">
+        {others.map((s) => (
+          <li>
+            <a href={withBase(`/docs/${s.id}/`)}>{s.short ?? s.title}</a>
           </li>
         ))}
       </ul>
@@ -52,17 +66,9 @@ const pages = (await docPages()).filter((p) => p.data.section === section.id);
 </Base>
 
 <style>
-  .crumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-touch-target);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
   .pages {
     border-top: 0;
-    padding-block-start: var(--space-7);
+    padding-top: var(--space-6);
   }
 
   .page-list {
