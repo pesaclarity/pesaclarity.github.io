@@ -1,22 +1,32 @@
 ---
 import { withBase } from "../lib/paths";
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
 ---
 
 <Base title="Page not found" description="This page does not exist." noindex>
-  <section class="container not-found">
-    <p class="eyebrow number">404</p>
-    <h1>We could not find that page</h1>
-    <p class="muted">It may have moved, or the link may be mistyped.</p>
-    <a class="button button-primary" href={withBase("/")}>
-      Go to the home page
-    </a>
-  </section>
+  <PageHead
+    eyebrow="404"
+    title="We couldn't find that page"
+    lead="It may have moved, or the link may be mistyped. These might help instead."
+  >
+    <div class="button-row not-found-actions">
+      <a class="button button-primary" href={withBase("/")}>
+        Go to the home page
+      </a>
+      <a class="button button-secondary" href={withBase("/help/")}>
+        Help
+      </a>
+      <a class="button button-secondary" href={withBase("/faq/")}>
+        FAQ
+      </a>
+    </div>
+  </PageHead>
 </Base>
 
 <style>
-  .not-found {
-    padding-block: var(--space-8);
-    min-height: 50vh;
+  .not-found-actions {
+    margin-top: var(--space-6);
+    padding-bottom: var(--space-8);
   }
 </style>
