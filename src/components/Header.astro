@@ -6,10 +6,11 @@ import PlayButton from "./PlayButton.astro";
 
 const nav = [
   { href: withBase("/features/"), label: "Features" },
-  { href: withBase("/analyse/"), label: "Statement analyser" },
+  { href: withBase("/screens/"), label: "Screens" },
+  { href: withBase("/learn/"), label: "Learn" },
+  { href: withBase("/faq/"), label: "Questions" },
   { href: withBase("/help/"), label: "Help" },
   { href: withBase("/docs/"), label: "Docs" },
-  { href: withBase("/security/"), label: "Security" },
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => path === href || path.startsWith(href);
@@ -66,6 +67,12 @@ const current = (href: string) => path === href || path.startsWith(href);
             ))}
             <li>
               <a href={withBase("/sponsor/")}>Sponsor</a>
+            </li>
+            <li>
+              <a href={withBase("/analyse/")}>Statement analyser</a>
+            </li>
+            <li>
+              <a href={withBase("/security/")}>Security</a>
             </li>
             <li>
               <a href={withBase("/changes/")}>What's new</a>
@@ -209,7 +216,8 @@ const current = (href: string) => path === href || path.startsWith(href);
     background: var(--color-subtle);
   }
 
-  @media (max-width: 62rem) {
+  /* Six links, Sponsor, Download and the theme switch need about 69rem. */
+  @media (max-width: 70rem) {
     .nav-wide {
       display: none;
     }

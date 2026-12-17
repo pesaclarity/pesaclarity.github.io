@@ -59,6 +59,12 @@ test("builds the expected pages", () => {
     "changes/index.html",
     "security/index.html",
     "impact/index.html",
+    "faq/index.html",
+    "screens/index.html",
+    "learn/index.html",
+    "learn/balance-vs-safe-to-spend/index.html",
+    "learn/setting-aside-for-bills/index.html",
+    "learn/business-and-household-money/index.html",
     // The parser-pack and rayo docs, end to end from their repositories.
     "docs/parser-packs/write-a-parser-pack/index.html",
     "docs/rayo/overview/index.html",
@@ -105,16 +111,19 @@ for (const { name, html } of pages) {
     assert.equal(inline.length, 1, "one inline script, the theme switch");
     assert.equal(inline[0][1], "", "the theme script has no attributes");
     assert.match(inline[0][2], /data-theme-switch/);
-    // Any other script is the search or the docs' controls, files of this
-    // site, each on the pages that use it.
+    // Any other script is the search, the docs' controls or the home demo,
+    // files of this site, each on the pages that use it.
     for (const [, attrs, body] of scripts.filter((s) => /\ssrc=/.test(s[1]))) {
       assert.match(
         attrs,
-        new RegExp(`src="${base}/_astro/(Search|DocBody|analyse)[^"]+\\.js"`),
+        new RegExp(
+          `src="${base}/_astro/(Search|DocBody|analyse|Demo)[^"]+\\.js"`,
+        ),
       );
       assert.equal(body.trim(), "");
       if (/DocBody/.test(attrs)) assert.match(name, /^docs\/[^/]+\/[^/]+\//);
       else if (/analyse/.test(attrs)) assert.equal(name, "analyse/index.html");
+      else if (/Demo/.test(attrs)) assert.equal(name, "index.html");
       else assert.match(html, /data-search-input/);
     }
     assert.doesNotMatch(html, /\son[a-z]+="/i);
@@ -372,9 +381,9 @@ test("Android downloads go to Google Play, with the Play button", () => {
   }
 });
 
-test("home: the daily plan, with Android links only to Google Play", () => {
+test("home: the promise, with Android links only to Google Play", () => {
   const home = pages.find((p) => p.name === "index.html").html;
-  assert.match(home, /<h1[^>]*>Your money has a plan now\.<\/h1>/);
+  assert.match(home, /<h1[^>]*>\s*See where your money goes\./);
   assert.match(home, /class="play-store/, "the Play button");
   // Every link to an app download on the home page goes to the Play listing.
   for (const [, href] of home.matchAll(/href="([^"]+)"/g)) {
@@ -387,8 +396,27 @@ test("home: the daily plan, with Android links only to Google Play", () => {
       assert.doesNotMatch(img, /loading="lazy"/, img);
     }
   }
-  assert.match(home, /<img\b[^>]*fetchpriority="high"[^>]*>/);
   assert.doesNotMatch(home, /daily budget/);
+});
+
+test("home demo: every step is a static frame; the controls wait for the script", () => {
+  const home = pages.find((p) => p.name === "index.html").html;
+  const frames = [...home.matchAll(/<li\b[^>]*data-demo-step[^>]*>/g)];
+  assert.equal(frames.length, 5, "five steps");
+  for (const [li] of frames) assert.doesNotMatch(li, /\shidden/, li);
+  for (const ctl of ["data-demo-tabs", "data-demo-nav"]) {
+    const tag = home.match(new RegExp(`<[a-z]+\\b[^>]*${ctl}[^>]*>`))?.[0];
+    assert.ok(tag, ctl);
+    assert.match(tag, /\shidden/, `${ctl} is hidden until the script runs`);
+  }
+  // Each step names the real screen it stands for, and that screen is in the
+  // gallery.
+  const screens = pages.find((p) => p.name === "screens/index.html").html;
+  const links = [...home.matchAll(/href="[^"]*\/screens\/#([a-zA-Z]+)"/g)];
+  assert.ok(links.length >= 4, "the steps link to their screens");
+  for (const [, id] of links)
+    assert.match(screens, new RegExp(`id="${id}"`), id);
+  assert.doesNotMatch(home, /autoplay/);
 });
 
 test("the redesign mockups are not published", () => {

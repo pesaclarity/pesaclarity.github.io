@@ -1,0 +1,96 @@
+---
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/paths";
+import { learnArticles, learnUrl } from "../../lib/learn";
+
+const articles = await learnArticles();
+---
+
+<Base
+  title="Learn"
+  description="Worked examples with made-up figures: balance or safe to spend, setting aside money for bills, and keeping business and household money apart, each tied to the Pesa Clarity screens that do it."
+>
+  <section class="section" aria-labelledby="page-title">
+    <div class="container">
+      <p class="eyebrow">Learn</p>
+      <h1 id="page-title">Money, worked through</h1>
+      <p class="lead muted">
+        Short examples with made-up figures, each tied to the screen in the app
+        that does it. Read them before you install, or when a number surprises
+        you.
+      </p>
+      <ul class="learn-list" role="list">
+        {articles.map((a, i) => (
+          <li>
+            <a class="link-card" href={learnUrl(a)}>
+              <span class="n number" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span class="q">“{a.data.question}”</span>
+              <span class="t">{a.data.title}</span>
+              <span class="muted">{a.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more muted">
+        Looking for steps in the app? See <a href={withBase("/help/")}>Help</a>.
+        Questions about privacy, banks or phones? See{" "}
+        <a href={withBase("/faq/")}>common questions</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lead {
+    font-size: var(--text-lg);
+    max-width: 40rem;
+    margin-bottom: var(--space-7);
+  }
+
+  .learn-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 62rem) {
+    .learn-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .n {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-text-muted);
+    font-weight: 700;
+  }
+
+  .q {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .t {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-xl);
+  }
+
+  .more {
+    margin-top: var(--space-7);
+  }
+
+  .more a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

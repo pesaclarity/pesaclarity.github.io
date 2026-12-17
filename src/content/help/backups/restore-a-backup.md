@@ -10,7 +10,7 @@ A backup opens with your passphrase or your recovery key. Your current data stay
 ## Restore a backup
 
 1. On **Home**, tap **Profile** at the top right, then **Backup and restore**.
-2. Under **Restore from**, choose where the backup is: your backup folder, **Google Drive**, **Vault**, or **A file on this phone** and **Choose file**.
+2. Under **Restore from**, choose where the backup is: your backup folder, **Vault** if you use it, or **A file on this phone** and **Choose file**. Google Drive shows as coming soon.
 3. Pick the backup.
 4. Type your passphrase. If you forgot it, tap **Use my recovery key** and type that instead.
 5. Tap **Restore**. The app says **Restored.**, with the date your data is from.

@@ -62,6 +62,16 @@ The screens in `public/screens/` come from the app itself. The app's `Screenshot
 
 `.github/workflows/app-screens.yml` then downloads the PNGs and the manifest, and `tool/app-screens.mjs` checks each against its SHA-256 and writes it as a 780 × 1688 WebP (quality 82, as before) under the name `tool/app-screens.json` gives it: `<name>.webp` for the light theme and `<name>-dark.webp` for the dark one, which the site shows in dark mode. Only files whose bytes change are written, and the workflow opens or updates one pull request, `content: app screenshots from <commit>`, on the `content/app-screenshots` branch. Nothing is merged on its own: check the images, and the alt text in `src/data/site.ts` when a screen shows something new. A screen the app no longer draws keeps its current image, with a warning.
 
+**Show only what Google Play has.** The screenshot releases follow the app's `dev` and `main` branches, which can be ahead of the version on Play (`playBuild` in `src/data/product.ts`). Before merging a screens pull request, check that its commit is in the Play version. When it is not, draw the screens from the Play tag instead (Flutter at the version in the app's `tool/check.env`):
+
+```sh
+git -C pesaclarity-app worktree add ../app-play v0.5.26   # the Play version's tag
+(cd app-play && flutter pub get && dart run build_runner build --delete-conflicting-outputs && tool/screenshots.sh /tmp/app-screens)
+node tool/app-screens.mjs /tmp/app-screens --label v0.5.26
+```
+
+`tool/app-screens.mjs` records the commit (and the label) in `src/data/screens-source.json`, and the Screens page says which version drew them.
+
 Run it by hand from Actions › App screens › Run workflow (choose the release), or locally:
 
 ```sh

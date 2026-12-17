@@ -2,160 +2,206 @@
 import { withBase } from "../lib/paths";
 import Base from "../layouts/Base.astro";
 import PlayButton from "../components/PlayButton.astro";
-import Screen from "../components/Screen.astro";
-import {
-  appRelease,
-  links,
-  playRelease,
-  screens,
-  testRelease,
-} from "../data/site";
+import Demo from "../components/Demo.astro";
+import { links, testRelease } from "../data/site";
+import { playBuild, spaceGuides } from "../data/product";
 import { goals, notEndorsed } from "../data/impact";
 
-// What the app shows, each with its own screen. On phones they scroll
-// sideways in one row; wider screens show all four side by side.
-const features = [
-  {
-    title: "Daily plan",
-    body: "Know what is safe to spend today. One number, from your balances, bills and plan.",
-    screen: screens.plan,
-  },
-  {
-    title: "Activity",
-    body: "Every payment, read from your messages. Fees and Fuliza charges counted, not hidden.",
-    screen: screens.activity,
-  },
-  {
-    title: "Bills and debts",
-    body: "See what is due and what you owe: loans, Fuliza and money lent to friends.",
-    screen: screens.debts,
-  },
-  {
-    title: "Insights",
-    body: "Where your money went this month, and where it leaks. Ask in your own words.",
-    screen: screens.insights,
-  },
+// Before and after: the same three messages, then one view of them.
+const before = [
+  "A bank SMS for money in",
+  "An M-Pesa SMS for money out",
+  "A bill you have to remember",
+  "Your own sums, in your head",
+];
+const after = [
+  { label: "Came in", value: "KES 40,000" },
+  { label: "Went out", value: "KES 1,200" },
+  { label: "Set aside for bills", value: "KES 15,000" },
+  { label: "Safe to spend today", value: "KES 1,440" },
 ];
 
-// The app's own setup, in its order (pesaclarity-app, onboarding routes).
-const steps = [
+// What it helps you decide, each with the part of Features that shows how.
+const decisions = [
   {
-    title: "Choose your currency and how money comes to you",
-    body: "Salary, business, family support. Pick all that fit.",
+    q: "Can I spend today?",
+    a: "One number at the top of Home, after the bills due before your next money.",
+    href: "/features/#personal",
   },
   {
-    title: "Tick your accounts",
-    body: "M-Pesa, Airtel Money, Equity, KCB and more. Only their messages are read.",
+    q: "Where did my money go?",
+    a: "Every payment from your SMS, with its category and fee, and own transfers left out.",
+    href: "/features/#personal",
   },
   {
-    title: "Let the app read those SMS",
-    body: "On your phone. It keeps the amount, date, fee and payee, then deletes the text.",
+    q: "Did the shop make money?",
+    a: "Sales by cash, M-Pesa and credit, stock that counts down, and a drawer that matches.",
+    href: "/features/#product-sellers",
   },
   {
-    title: "Get your first look, then your plan",
-    body: "Three optional questions shape your Plan and first goal.",
+    q: "Who still owes me?",
+    a: "Customers and clients who owe you, invoices, and a friendly reminder by WhatsApp or SMS.",
+    href: "/features/#service-businesses",
   },
 ];
 
 // Each claim with the page that backs it.
 const privacy = [
   {
-    body: "Your transactions, messages and questions stay on your phone, in an encrypted database.",
+    body: "Messages are read on your phone. Your records stay there, in an encrypted database, and work offline.",
     link: "Privacy policy",
     href: withBase("/privacy/"),
   },
   {
-    body: "No account needed. Backups to our vault are encrypted on your phone first.",
-    link: "Security",
-    href: withBase("/security/"),
+    body: "It reads only the senders you tick. No bank login, no PIN, no account needed.",
+    link: "How messages are read",
+    href: withBase("/help/reading-messages/how-messages-are-read/"),
   },
   {
-    body: "No ads, no trackers, no analytics.",
-    link: "Privacy policy",
-    href: withBase("/privacy/"),
+    body: "No ads, no trackers, no analytics. Your transactions never reach our server.",
+    link: "Common questions",
+    href: withBase("/faq/#privacy"),
   },
   {
-    body: "Open source under AGPL-3.0. Read the code that handles your money.",
+    body: "Open source under AGPL-3.0. Anyone can read the code that handles your money.",
     link: "Source code",
     href: links.appSource,
+  },
+];
+
+const explore = [
+  {
+    title: "Screens",
+    body: "Every screen from the app, with what it is for.",
+    href: "/screens/",
+  },
+  {
+    title: "Learn",
+    body: "Worked examples: balance or safe to spend, bills, business and home.",
+    href: "/learn/",
+  },
+  {
+    title: "Questions",
+    body: "Imports, SMS permission, privacy, banks, backups, and what it won't do.",
+    href: "/faq/",
   },
 ];
 ---
 
 <Base>
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <h1 id="hero-title">Your money has a plan now.</h1>
-        <p class="lead">
-          Pesa Clarity reads your M-Pesa and bank SMS on your phone and shows
-          what you can safely spend today. Free, no ads, open source.
-        </p>
-        <div class="button-row">
-          <PlayButton />
-          <a class="button button-secondary button-large" href="#how">
-            How it works
-          </a>
-        </div>
-        <p class="hero-meta muted" data-version={appRelease?.version}>
-          {playRelease
-            ? `Google Play ${playRelease.version.replace(/^v/, "")} · `
-            : ""}
-          {testRelease ? `Test build ${testRelease.version} · ` : ""}
-          iPhone test build and F-Droid:{" "}
-          <a href={withBase("/install/")}>other ways to install</a>
-        </p>
+    <div class="container">
+      <h1 id="hero-title">
+        See where your money goes. <span>Know what's left.</span>
+      </h1>
+      <p class="lead">
+        Pesa Clarity reads your M-Pesa and bank SMS on your phone and turns them
+        into one clear view: what came in, where it went, and what is safe to
+        spend today.
+      </p>
+      <div class="button-row">
+        <PlayButton />
+        <a class="button button-secondary button-large" href="#demo">
+          See it work
+        </a>
       </div>
-      <div class="shot hero-shot">
-        <Screen screen={screens.home} priority />
+      <ul class="pledge" role="list">
+        <li>Free</li>
+        <li>No ads</li>
+        <li>Open source</li>
+      </ul>
+      <p class="hero-meta muted">
+        Google Play {playBuild.version} · Android {playBuild.minAndroid} and up
+        {testRelease ? ` · Test build ${testRelease.version}` : ""} · iPhone in
+        testing: <a href={withBase("/install/")}>other ways to install</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="demo" class="section rule" aria-labelledby="demo-title">
+    <div class="container">
+      <h2 id="demo-title" class="title">
+        See it work
+      </h2>
+      <p class="lead">
+        One made-up week: a client pays into your bank, you pay for groceries
+        with M-Pesa, and rent is due. Step through at your own pace.
+      </p>
+      <Demo />
+    </div>
+  </section>
+
+  <section class="section rule" aria-labelledby="ba-title">
+    <div class="container">
+      <h2 id="ba-title" class="title">
+        From scattered messages to one view
+      </h2>
+      <div class="ba">
+        <div class="ba-side">
+          <h3>Before</h3>
+          <ul role="list">
+            {before.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="ba-side ba-after">
+          <h3>After</h3>
+          <dl>
+            {after.map((a) => (
+              <div>
+                <dt>{a.label}</dt>
+                <dd class="number">{a.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section rule" aria-labelledby="features-title">
+  <section class="section rule" aria-labelledby="decide-title">
     <div class="container">
-      <h2 id="features-title" class="title">
-        What it shows you
+      <h2 id="decide-title" class="title">
+        What it helps you decide
       </h2>
-      <ul
-        class="features"
-        role="list"
-        aria-label="What it shows you, one screen each"
-        tabindex="0"
-      >
-        {features.map((f, i) => (
+      <ul class="grid-4 decide" role="list">
+        {decisions.map((d) => (
           <li>
-            <div class="shot">
-              <Screen screen={f.screen} eager={i === 0} />
-            </div>
-            <h3>{f.title}</h3>
-            <p class="muted">{f.body}</p>
+            <h3>{d.q}</h3>
+            <p class="muted">{d.a}</p>
+            <a href={withBase(d.href)}>
+              How <span class="visually-hidden">: {d.q}</span>
+            </a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section id="how" class="section rule" aria-labelledby="how-title">
+  <section class="section rule" aria-labelledby="spaces-title">
     <div class="container">
-      <h2 id="how-title" class="title">
-        How it works
+      <h2 id="spaces-title" class="title">
+        Set up for your kind of money
       </h2>
-      <ol class="grid-4 steps" role="list">
-        {steps.map((s, i) => (
+      <p class="lead">
+        Each Space keeps its money apart, with tabs that fit it. Move a
+        transaction that landed in the wrong one.
+      </p>
+      <ul class="grid-4 spaces" role="list">
+        {spaceGuides.map((g) => (
           <li>
-            <span class="step-n number" aria-hidden="true">
-              {i + 1}
-            </span>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.body}</p>
+            <h3>
+              <a href={withBase(`/features/#${g.id}`)}>{g.title}</a>
+            </h3>
+            <p class="muted">{g.who}</p>
+            <p class="tabs-line">{g.tabs.join(" · ")}</p>
           </li>
         ))}
-      </ol>
-      <p class="note">
-        No bank login. Pesa Clarity does not connect to your bank; it reads the
-        SMS your bank already sends you. On iPhone, a Shortcuts automation
-        passes messages in.
+      </ul>
+      <p class="note muted">
+        Also a Household, Savings group, Rental property or Farm.{" "}
+        <a href={withBase("/features/#other-spaces")}>See every Space</a>
       </p>
     </div>
   </section>
@@ -176,27 +222,21 @@ const privacy = [
     </div>
   </section>
 
-  <section id="business" class="section rule" aria-labelledby="business-title">
-    <div class="container two">
-      <div>
-        <h2 id="business-title" class="title">
-          For you, and for your shop.
-        </h2>
-        <p class="lead">
-          Keep your own money in Personal. Add a business space to sell, take
-          cash, M-Pesa or credit, track stock and close the day. Each space
-          keeps its money apart.
-        </p>
-        <a
-          class="button button-secondary"
-          href={withBase("/features/#business")}
-        >
-          Business features
-        </a>
-      </div>
-      <div class="shot business-shot">
-        <Screen screen={screens.sell} />
-      </div>
+  <section class="section rule" aria-labelledby="explore-title">
+    <div class="container">
+      <h2 id="explore-title" class="title">
+        Take your time
+      </h2>
+      <ul class="explore" role="list">
+        {explore.map((e) => (
+          <li>
+            <a class="link-card" href={withBase(e.href)}>
+              <span class="link-card-title">{e.title}</span>
+              <span class="muted">{e.body}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -234,33 +274,17 @@ const privacy = [
     </div>
   </section>
 
-  <section class="section rule" aria-labelledby="open-title">
-    <div class="container">
-      <h2 id="open-title" class="title">
-        Open, so you can check it.
-      </h2>
-      <p class="lead">
-        The app, the message rules and this site are on GitHub. Report a message
-        it reads wrongly, or add your bank.
-      </p>
-      <div class="button-row">
-        <a class="button button-secondary" href={links.appSource}>
-          App source
-        </a>
-        <a class="button button-secondary" href={links.parsers}>
-          Message rules
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="section rule" aria-labelledby="final-title">
     <div class="container final">
       <h2 id="final-title" class="title">
-        Start with today's number.
+        Free. No ads. Open source.
       </h2>
+      <p class="muted">
+        Every feature, for everyone. Read the code for{" "}
+        <a href={links.appSource}>the app</a> and{" "}
+        <a href={links.parsers}>the message rules</a>.
+      </p>
       <PlayButton />
-      <p class="muted">Free. No ads. No bank login.</p>
     </div>
   </section>
 </Base>
@@ -268,22 +292,7 @@ const privacy = [
 <style>
   /* Plain backgrounds and thin rules; red only on the main button. */
   .hero {
-    padding-block: var(--space-7);
-  }
-
-  .hero-inner,
-  .two {
-    display: grid;
-    gap: var(--space-7);
-    align-items: center;
-  }
-
-  @media (min-width: 62rem) {
-    .hero-inner,
-    .two {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: var(--space-8);
-    }
+    padding-block: var(--space-7) var(--space-6);
   }
 
   h1 {
@@ -291,23 +300,49 @@ const privacy = [
     letter-spacing: -0.04em;
     line-height: 1.02;
     margin-bottom: var(--space-5);
+    max-width: 16ch;
+  }
+
+  h1 span {
+    color: var(--color-text-muted);
   }
 
   .lead {
     font-size: var(--text-lg);
     color: var(--color-text-muted);
-    max-width: 34rem;
+    max-width: 38rem;
     margin-bottom: var(--space-6);
   }
 
-  .hero-meta {
+  .pledge {
+    list-style: none;
     margin: var(--space-5) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pledge li {
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-pill);
+    padding: var(--space-1) var(--space-4);
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .hero-meta {
+    margin: var(--space-4) 0 0;
     font-size: var(--text-sm);
   }
 
   /* Links in text, not red: red is kept for the main button. */
   .hero-meta a,
-  .claims a {
+  .claims a,
+  .decide a,
+  .spaces a,
+  .note a,
+  .final a {
     color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -324,98 +359,58 @@ const privacy = [
     margin-bottom: var(--space-6);
   }
 
-  /* An app screen in a plain device frame. */
-  .shot {
-    display: flex;
-    justify-content: center;
-  }
-
-  .shot :global(img) {
-    width: min(100%, 16rem);
-    height: auto;
-    border-radius: 2rem;
-    border: 6px solid var(--color-device);
-  }
-
-  .hero-shot :global(img) {
-    width: min(100%, 14rem);
-    border-radius: 2.25rem;
-    border-width: 8px;
-  }
-
-  @media (min-width: 62rem) {
-    .hero-shot :global(img) {
-      width: min(100%, 19rem);
-      border-radius: 2.75rem;
-    }
-  }
-
-  /* Phones: one row that scrolls sideways and snaps to each screen. */
-  .features {
-    list-style: none;
-    /* Runs to the screen's edges, so the next screen peeks in. */
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) var(--space-4);
-    scroll-padding-inline: var(--gutter);
-    display: flex;
-    gap: var(--space-5);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-  }
-
-  .features li {
-    flex: 0 0 min(75%, 16rem);
-    scroll-snap-align: start;
-  }
-
-  .features:focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 4px;
-  }
-
-  .features .shot {
-    justify-content: flex-start;
-  }
-
-  .features h3 {
-    margin: var(--space-4) 0 var(--space-2);
-  }
-
-  /* Number on the left, words beside it. */
-  .steps li {
+  .ba {
     display: grid;
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    column-gap: var(--space-4);
-    align-items: start;
-    align-content: start;
-  }
-
-  .steps .step-n {
-    grid-row: span 2;
-  }
-
-  .steps h3 {
-    margin: 0.35rem 0 var(--space-2);
-  }
-
-  .features p,
-  .steps p {
-    margin: 0;
+    gap: var(--space-5);
   }
 
   @media (min-width: 48rem) {
-    .features {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      overflow: visible;
-      margin: 0;
-      padding: 0;
+    .ba {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
 
-    .features .shot {
-      justify-content: center;
-    }
+  .ba-side {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    padding: var(--space-5);
+  }
+
+  .ba-side h3 {
+    margin: 0 0 var(--space-4);
+  }
+
+  .ba-side ul {
+    margin: 0;
+    padding-left: 1.2em;
+    color: var(--color-text-muted);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .ba-after dl {
+    margin: 0;
+  }
+
+  .ba-after dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+  }
+
+  .ba-after dl div + div {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .ba-after dl div:last-child {
+    font-weight: 700;
+  }
+
+  .ba-after dd {
+    margin: 0;
+    white-space: nowrap;
   }
 
   .grid-4 {
@@ -438,21 +433,8 @@ const privacy = [
     }
   }
 
-  .step-n {
-    display: inline-grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    border: 1px solid var(--color-border);
-    font-weight: 700;
-  }
-
-  .note {
-    margin: var(--space-6) 0 0;
-    max-width: 44rem;
-  }
-
+  .decide li,
+  .spaces li,
   .claims li {
     display: flex;
     flex-direction: column;
@@ -461,11 +443,24 @@ const privacy = [
     padding-top: var(--space-4);
   }
 
+  .decide h3,
+  .spaces h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .decide p,
+  .spaces p,
   .claims p {
     margin: 0;
+  }
+
+  .decide p,
+  .claims p {
     flex: 1;
   }
 
+  .decide a,
   .claims a {
     display: inline-flex;
     align-items: center;
@@ -474,17 +469,38 @@ const privacy = [
     font-weight: 600;
   }
 
-  /* The top of the Sell screen, cut by a thin rule. */
-  .business-shot {
-    height: clamp(18rem, 14rem + 10vw, 26rem);
-    overflow: hidden;
-    align-items: flex-start;
-    border-bottom: 1px solid var(--color-border);
+  .tabs-line {
+    font-size: var(--text-sm);
+    font-weight: 600;
   }
 
-  .business-shot :global(img) {
-    border-bottom: 0;
-    border-radius: 2rem 2rem 0 0;
+  .note {
+    margin: var(--space-6) 0 0;
+    max-width: 44rem;
+  }
+
+  .explore {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .explore {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .explore .link-card {
+    height: 100%;
+  }
+
+  .link-card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-lg);
   }
 
   /* UN goals: each goal's number on its own colour, as the UN shows it;

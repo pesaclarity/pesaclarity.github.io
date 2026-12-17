@@ -5,7 +5,7 @@ import Search from "../../components/Search.astro";
 import ContactBox from "../../components/ContactBox.astro";
 import { withBase } from "../../lib/paths";
 import { helpTopics } from "../../data/help";
-import { faqs } from "../../data/site";
+import { topFaqs } from "../../data/faq";
 
 const articles = await getCollection("help");
 const count = (topic: string) =>
@@ -75,12 +75,17 @@ const count = (topic: string) =>
         Common questions
       </h2>
       <div class="faq-list">
-        {faqs.map((f, i) => (
+        {topFaqs.map((f, i) => (
           <details class="faq" open={i === 0}>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            {f.a.map((p) => (
+              <p>{p}</p>
+            ))}
           </details>
         ))}
+        <p class="faq-more">
+          <a href={withBase("/faq/")}>All common questions</a>
+        </p>
       </div>
     </div>
   </section>
@@ -174,6 +179,17 @@ const count = (topic: string) =>
 
   .faq[open] summary::after {
     content: "−";
+  }
+
+  .faq-more {
+    margin: var(--space-5) 0 0;
+  }
+
+  .faq-more a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .faq p {

@@ -64,11 +64,16 @@ jobs:
       - uses: peter-evans/create-pull-request@v8
         with:
           branch: content/app-screenshots
-          add-paths: public/screens/*.webp
+          add-paths: |
+            public/screens/*.webp
+            src/data/screens-source.json
           commit-message: "content: app screenshots from ${{ steps.screens.outputs.commit }}"
           title: "content: app screenshots from ${{ steps.screens.outputs.commit }}"
           body: |
             The site's app screens, redrawn by the app's Screenshots workflow from pesaclarity-app at ${{ steps.screens.outputs.commit }} and converted by `tool/app-screens.mjs` (780 × 1688 WebP, `<name>.webp` light and `<name>-dark.webp` dark). ${{ steps.screens.outputs.changed }} files changed.
 
-            Made-up records only. Check the images, and the alt text in `src/data/site.ts` if a screen now shows something different, before merging.
+            Made-up records only. Before merging:
+
+            - Check that ${{ steps.screens.outputs.commit }} is in the version on Google Play (`playBuild` in `src/data/product.ts`). The app's screenshot releases follow `dev` and `main`, which can be ahead of Play, and the site shows only what Play has. If it is ahead, hold this pull request, or draw the screens from the Play tag by hand (README, App screens).
+            - Check the images, and the alt text and captions in `src/data/site.ts` if a screen now shows something different.
           delete-branch: true
