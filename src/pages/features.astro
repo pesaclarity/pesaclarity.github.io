@@ -386,6 +386,26 @@ const control: readonly (Item & { status: "live" | "planned" })[] = [
     color: var(--color-text-muted);
   }
 
+  /* Cards rise into place as they scroll into view, where the browser
+     has scroll timelines and motion is welcome. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .workflow,
+      .guide-visual {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem) scale(0.97);
+    }
+  }
+
   .workflow {
     display: flex;
     flex-direction: column;

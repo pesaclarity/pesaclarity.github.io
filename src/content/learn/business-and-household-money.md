@@ -1,31 +1,28 @@
 ---
 title: Keeping business and household money apart
-description: Use Spaces so a shop's takings are not mistaken for money to spend at home, and pay yourself like an employee. A worked example with made-up figures.
-question: My shop money and my own money are on the same M-Pesa. How do I tell them apart?
+description: Use Spaces so a shop's takings aren't mistaken for money to spend at home, and pay yourself like an employee. A worked example with made-up figures.
+question: My shop money and my own money are on the same M-Pesa, so how do I tell them apart?
 order: 3
 updated: 2026-12-17
 ---
 
-When the shop's takings and your own money sit in one place, a good sales day feels like a pay rise, and stock money gets spent on school shoes. Pesa Clarity keeps them apart with Spaces: one for you, one for the business, and one for the home if you share it.
+When the shop's takings and your own money sit in the same place, a good sales day can feel like a pay rise, and before you know it the stock money has gone on school shoes. Pesa Clarity keeps them apart with Spaces, so you can have one for yourself, one for the business, and one for the home if you share costs with someone.
 
-## Set up the spaces
+## Setting up your spaces
 
-- **Personal**: your own money. It is there when you open the app.
-- **Business**: add one from **Spaces**, and choose what it sells: **Products**, **Services** or **Both**. A shop gets Today, Money, People, Stock and Insights.
-- **Household** (if you like): shared home costs, which you can share with up to 6 people as locked files you send each other.
+- **Personal** is for your own money, and it's ready the first time you open the app.
+- **Business** is one you add from **Spaces**. You choose whether it sells **Products**, **Services** or **Both**, and a shop gets the Today, Money, People, Stock and Insights tabs.
+- **Household** is optional and covers shared home costs. You can share it with up to 6 people by sending each other locked files.
 
-Each space reads the accounts you give it. If the shop has its own M-Pesa line or bank account, give that to the Business space and keep your line in Personal: the app tells two M-Pesa lines on one phone apart.
+Each space reads the accounts you give it. If the shop has its own M-Pesa line or bank account, give that to the Business space and keep your own line in Personal. The app can tell two M-Pesa lines on the same phone apart.
 
-## One M-Pesa for both
+## If you use one M-Pesa for everything
 
-Many people use one line for everything. Then:
+Plenty of people run everything through one line, and that works too. If a payment lands in the wrong space, use **Move to** to send it to the right one and pick its category there. Any money your Personal M-Pesa is holding for the business is kept separate and left out of what's safe for you to spend.
 
-- A payment that landed in the wrong space can be moved with **Move to**, and you choose its category there.
-- Money your Personal M-Pesa holds for the business is kept apart, and is left out of Personal's safe to spend.
+## Baraka's week at the kiosk
 
-## The example: Baraka's kiosk, one week
-
-Baraka sells from a kiosk. In his Business space, the week shows:
+Baraka runs a kiosk, and this is what his Business space shows for the week:
 
 | This week                           | KES        |
 | ----------------------------------- | ---------- |
@@ -36,18 +33,18 @@ Baraka sells from a kiosk. In his Business space, the week shows:
 | Stall rent                          | −4,000     |
 | **What the business made, roughly** | **13,000** |
 
-The KES 3,000 on credit is not cash yet: it shows under **People**, with a **Remind** button for when it is due.
+The KES 3,000 sold on credit isn't cash yet. It shows up under **People**, with a **Remind** button for when it's due.
 
-## Pay yourself
+## Paying himself a salary
 
-On Saturday Baraka pays himself KES 8,000: in the Business space, **Today › More ways to record › Pay yourself**. It moves to Personal as income, as "Salary from my business". The business keeps the rest for next week's stock.
+On Saturday Baraka pays himself KES 8,000. In the Business space he goes to **Today › More ways to record › Pay yourself**, and the money moves to his Personal space as income labelled "Salary from my business". The rest stays with the business for next week's stock.
 
-Now his Personal space shows KES 8,000 in, and its safe-to-spend amount is worked out from that, not from the shop's takings. If the business needs money from him instead, **Put money in** records it the other way.
+His Personal space now shows KES 8,000 coming in, and what's safe for him to spend is worked out from that pay rather than from the shop's takings. If the business ever needs money from him instead, **Put money in** records it the other way round.
 
-## What he sees
+## What he sees each day
 
-- **Business › Today**: sales today by cash, M-Pesa and credit, against a usual day.
-- **Business › Insights**: profit and loss, and reports for a Sacco, a loan or an accountant.
-- **Personal › Home**: what is safe for him to spend, from his own pay.
+- **Business › Today** shows today's sales by cash, M-Pesa and credit, next to a usual day.
+- **Business › Insights** shows profit and loss, plus reports he can take to a Sacco, a lender or an accountant.
+- **Personal › Home** shows what's safe for him to spend from his own pay.
 
-The figures here are made up and rounded; the app works out profit from every sale, cost and stock count.
+The figures in this example are made up and rounded. In the app, profit is worked out from every sale, cost and stock count.

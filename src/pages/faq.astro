@@ -17,7 +17,9 @@ const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
       <p class="eyebrow">Common questions</p>
       <h1 id="page-title">Before you install</h1>
       <p class="lead muted">
-        Answers checked against the Google Play version, {playBuild.version}.
+        Straight answers about privacy, the SMS permission, banks and backups.
+        Everything here is true for the Google Play version ({playBuild.version}
+        ).
       </p>
 
       <nav aria-label="Topics">
@@ -31,7 +33,7 @@ const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
           ))}
           <li>
             <a class="button button-secondary" href="#does-not">
-              What it does not do
+              What it doesn't do
             </a>
           </li>
         </ul>
@@ -68,7 +70,7 @@ const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
         ))}
 
         <section id="does-not" class="group" aria-labelledby="does-not-title">
-          <h2 id="does-not-title">What it does not do</h2>
+          <h2 id="does-not-title">What it doesn't do</h2>
           <ul class="not" role="list">
             {doesNot.map((d) => (
               <li>{d}</li>

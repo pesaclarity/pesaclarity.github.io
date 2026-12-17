@@ -1,16 +1,16 @@
 ---
 title: Balance or safe to spend?
-description: Why the money in your accounts is not the same as the money you can spend today, worked through with made-up figures.
-question: I have KES 38,500 in my accounts. Why does the app say I can spend 1,100?
+description: Why the money in your accounts isn't the same as the money you can spend today, worked through with made-up figures.
+question: I have KES 38,500 in my accounts, so why does the app say I can only spend 1,100?
 order: 1
 updated: 2026-12-17
 ---
 
-Your balance is what your accounts hold. Safe to spend is what you can use today and still have enough for what is coming before your next money. Pesa Clarity shows both, and here is how one becomes the other.
+Your balance tells you what your accounts hold right now. Safe to spend tells you how much of that you can use today and still have enough for everything that's coming before your next money arrives. Pesa Clarity shows you both, and this guide walks through how one turns into the other.
 
-## Step 1: what your accounts hold
+## Start with what your accounts hold
 
-**Balances** (from Profile) shows what each account holds now, from its latest message. Say:
+Open **Balances** from your Profile and you'll see what each account holds, based on its latest message. Say yours look like this:
 
 | Account                  | Holds (KES) |
 | ------------------------ | ----------: |
@@ -20,15 +20,15 @@ Your balance is what your accounts hold. Safe to spend is what you can use today
 | Fuliza owed              |      −1,500 |
 | **On hand, before more** |  **37,000** |
 
-Fuliza you owe is taken off, because it is not yours to spend. Money moved between your own accounts is never counted twice.
+The Fuliza you owe comes off straight away, because that money isn't really yours to spend. If you've moved money between your own accounts, it's only counted once.
 
-## Step 2: what you have already set aside
+## Leave out what you've already put aside
 
-Money kept for goals, and your **Rainy day fund** (in **Week by week**), is left out too. With KES 2,000 in the rainy day fund, you have **KES 35,000** on hand to plan with.
+Money you're keeping for a goal stays out of the picture, and so does your **Rainy day fund**, which lives in **Week by week**. If you have KES 2,000 in the rainy day fund, that leaves you **KES 35,000** to plan with.
 
-## Step 3: what is due before your next money
+## Take off what's due before your next money
 
-Say your next money comes in 12 days, and you have told the app so in **Plan › My plan › Make it last until**. Two bills fall before then:
+Now say your next money arrives in 12 days, and you've told the app so under **Plan › My plan › Make it last until**. Two bills fall due before then, and the app also keeps a small buffer for surprises:
 
 | Coming up                     | KES (in the example) |
 | ----------------------------- | -------------------: |
@@ -38,22 +38,22 @@ Say your next money comes in 12 days, and you have told the app so in **Plan ›
 | KPLC tokens, due on the 8th   |               −1,500 |
 | **Left for day-to-day**       |           **18,000** |
 
-## Step 4: spread over the days
+## Spread it over the days
 
-KES 18,000 over 12 days is **about KES 1,500 a day**. You spent KES 400 at lunch, so **Safe to spend today** says **KES 1,100**, with "About KES 1,500 a day for 12 days" under it.
+KES 18,000 over 12 days works out to **about KES 1,500 a day**. You've already spent KES 400 on lunch, so **Safe to spend today** shows **KES 1,100**, with "About KES 1,500 a day for 12 days" underneath.
 
-Without a date in My plan, the app plans a week at a time, so only bills due in the next week come off.
+If you haven't set a date in My plan, the app plans one week at a time, so only the bills due in the next seven days come off.
 
-Spend less today and tomorrow's amount goes up a little. Add a bill in Plan and it goes down before you spend the rent by mistake.
+The number moves with you. If you spend less today, tomorrow's amount goes up a little, and if you add a bill in Plan, it goes down before you can spend the rent by mistake.
 
-## If you are on a salary with a budget
+## If you're paid a salary and have a budget
 
-If your money comes as one salary and you have set a day-to-day budget in **Plan**, the app works from that budget instead: what is left of it this month, no more than you have on hand, spread over the days left. Bills sit on their own lines in Plan, so plan them there.
+If your money comes in as one monthly salary and you've set a day-to-day budget in **Plan**, the app works from that budget instead. It takes what's left of this month's budget, never more than you actually have on hand, and spreads it over the days that remain. In that case your bills sit on their own lines in Plan, so that's where you keep track of them.
 
-Once the app has seen two weeks of your spending, it also keeps the daily amount near what a usual day costs you, so real figures can differ from these.
+Once the app has seen about two weeks of your spending, it also keeps the daily amount close to what a normal day costs you, so your real numbers may differ a little from the ones here.
 
-## Where to find it
+## Where to find it in the app
 
-- **Home › Safe to spend today**: the number, and the daily amount under it. Tap the eye to hide it.
-- **Profile › Balances**: what each account holds, and **Check all balances** if something does not add up.
-- **Plan › Bills, income and one-offs**: the bills that come off first.
+- **Home › Safe to spend today** shows the number and the daily amount under it. Tap the eye if you'd like to hide it.
+- **Profile › Balances** shows what each account holds, and **Check all balances** helps when something doesn't add up.
+- **Plan › Bills, income and one-offs** is where the bills that come off first live.

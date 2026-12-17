@@ -150,14 +150,14 @@ export const spaceGuides: readonly SpaceGuide[] = [
   {
     id: "personal",
     title: "Personal money",
-    who: "Salary, side gigs, money from family. All of it in one view.",
+    who: "Salary, side gigs and money from family, all in one view.",
     setup: "The Personal space, ready when you open the app.",
     tabs: ["Home", "Activity", "Plan", "Goals", "Insights"],
     status: "live",
     workflows: [
       {
         goal: "Can I spend today?",
-        how: "One number at the top of Home. If your pay is irregular, bills due before your next money come off first.",
+        how: "One number at the top of Home, and if your pay is irregular, bills due before your next money come off it first.",
         where: "Home › Safe to spend today",
         status: "live",
         screen: "home",
@@ -171,21 +171,21 @@ export const spaceGuides: readonly SpaceGuide[] = [
       },
       {
         goal: "Will rent be covered?",
-        how: "Add rent, school fees and other bills once. Tick them off when paid, with the receipt if you like.",
+        how: "Add rent, school fees and other bills once, then tick them off when they're paid and keep the receipt if you like.",
         where: "Plan › Bills, income and one-offs",
         status: "live",
         screen: "planMarkPaid",
       },
       {
         goal: "Why doesn't my balance add up?",
-        how: "Check each balance against the app and find the gap. Check a loan against what the lender says.",
+        how: "Compare each balance with what the app expects to find the gap, and check a loan against what the lender says.",
         where: "Profile › Balances › Check all balances",
         status: "live",
         screen: "personalBalanceCheck",
       },
       {
         goal: "When will I be debt-free?",
-        how: "Your debt-free date and what to pay first. Fuliza counts as a debt. Keep track of who you lent to, too.",
+        how: "See your debt-free date and what to pay off first, with Fuliza counted as a debt, and keep track of who you lent money to.",
         where: "Goals › Debts",
         status: "live",
         screen: "debts",
@@ -206,7 +206,7 @@ export const spaceGuides: readonly SpaceGuide[] = [
       },
       {
         goal: "How much did I spend on food?",
-        how: "Ask in plain words. The answer comes from your records, on your phone.",
+        how: "Ask in plain words and get an answer from your own records, right on your phone.",
         where: "Home › Ask (top right)",
         status: "live",
         screen: "ask",
@@ -230,7 +230,7 @@ export const spaceGuides: readonly SpaceGuide[] = [
       },
       {
         goal: "Ring up a sale",
-        how: "Tap items or type an amount. Take cash, M-Pesa, bank or credit. The M-Pesa SMS matches itself to the sale.",
+        how: "Tap items or type an amount, take cash, M-Pesa, bank or credit, and the M-Pesa SMS matches itself to the sale.",
         where: "Today › + (Sell)",
         status: "live",
         screen: "sell",
@@ -251,14 +251,14 @@ export const spaceGuides: readonly SpaceGuide[] = [
       },
       {
         goal: "Does the drawer match?",
-        how: "Count the cash and see what should be there. Late-night spots can close the day at 2, 4 or 6 am.",
+        how: "Count the cash and see what should be there, even if you close at 2, 4 or 6 am.",
         where: "Today › Close the day",
         status: "live",
         screen: "closeDay",
       },
       {
         goal: "Who still owes me?",
-        how: "Customers who owe you and suppliers you owe. Send a reminder on WhatsApp or SMS.",
+        how: "See which customers owe you and which suppliers you owe, and send a reminder on WhatsApp or SMS.",
         where: "People",
         status: "live",
         screen: "people",
@@ -268,14 +268,14 @@ export const spaceGuides: readonly SpaceGuide[] = [
   {
     id: "service-businesses",
     title: "Service businesses",
-    who: "Salons, repairs, transport, tutoring. Paid by the job or the hour.",
+    who: "Salons, repairs, transport and tutoring, paid by the job or by the hour.",
     setup: "Add a Business space and choose Services.",
     tabs: ["Today", "Clients", "Time", "Invoices", "Insights"],
     status: "live",
     workflows: [
       {
         goal: "What came in today?",
-        how: "Got paid, spent, hours, billed. One tap each.",
+        how: "Record money in, spending, hours and bills with one tap each.",
         where: "Today",
         status: "live",
       },
@@ -294,7 +294,7 @@ export const spaceGuides: readonly SpaceGuide[] = [
       },
       {
         goal: "What tax might I owe?",
-        how: "Estimates of Turnover Tax and income tax, plus tax your clients withheld. Estimates only: check with KRA.",
+        how: "Estimates of Turnover Tax and income tax, plus the tax your clients withheld, to check with KRA.",
         where: "Insights › Tax",
         status: "live",
         screen: "taxObligations",
@@ -312,7 +312,7 @@ export const spaceGuides: readonly SpaceGuide[] = [
     workflows: [
       {
         goal: "Where did my hours go?",
-        how: "A timesheet with a timer. Copy last week. Bill a whole month in one step.",
+        how: "A timesheet with a timer, a button to copy last week, and a whole month billed in one step.",
         where: "Time › Timesheet and invoices",
         status: "live",
         screen: "consultingTimesheet",
@@ -326,7 +326,7 @@ export const spaceGuides: readonly SpaceGuide[] = [
       },
       {
         goal: "Was I paid in full?",
-        how: "Match payments to invoices, record withholding tax, and see the exchange gain or loss.",
+        how: "Match payments to invoices, record withholding tax, and see any gain or loss on the exchange rate.",
         where: "Invoices › Match payments",
         status: "live",
         screen: "consultingSettlement",
@@ -368,10 +368,10 @@ export const otherSpaces: readonly { title: string; body: string }[] = [
 
 /** What the app does not do, said plainly. */
 export const doesNot: readonly string[] = [
-  "It cannot send, move, hold or lend money. It has no permission to send SMS.",
+  "It can't send, move, hold or lend money, and it has no permission to send SMS.",
   "It never asks for your M-Pesa PIN or a bank login.",
-  "It does not read personal chats: only messages from the senders you tick.",
-  "It does not need an account to work.",
-  "It does not show ads or sell data.",
-  "It is not a bank, a lender or a tax adviser. Tax figures are estimates to check with KRA.",
+  "It doesn't read your personal chats, only messages from the senders you pick.",
+  "It doesn't need an account to work.",
+  "It doesn't show ads or sell your data.",
+  "It isn't a bank, a lender or a tax adviser, so treat its tax figures as estimates to check with KRA.",
 ];

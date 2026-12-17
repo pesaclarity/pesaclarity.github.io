@@ -142,7 +142,7 @@ const explore = [
         </h1>
         <p class="lead">
           Pesa Clarity reads your M-Pesa and bank SMS and tells you what you can
-          spend today. No sign-up. No bank login.
+          spend today, with no sign-up and no bank login.
         </p>
         <div class="button-row">
           <PlayButton />
@@ -179,9 +179,12 @@ const explore = [
     <div class="container">
       <div class="section-head">
         <h2 id="demo-title" class="title">
-          One week. Three messages.
+          Watch a week of messages turn into one clear number
         </h2>
-        <p class="lead">Step through and watch what you can spend change.</p>
+        <p class="lead">
+          Step through it and see how each message changes what you can spend
+          today.
+        </p>
       </div>
       <Demo />
     </div>
@@ -193,11 +196,13 @@ const explore = [
         <h2 id="decide-title" class="title">
           What it helps you decide
         </h2>
-        <p class="lead">Real screens from the app on Google Play.</p>
+        <p class="lead">
+          Every screen here is from the version on Google Play.
+        </p>
       </div>
       <ul class="rows" role="list">
         {decisions.map((d, i) => (
-          <li class:list={["row", { flip: i % 2 === 1 }]}>
+          <li class:list={["row", { flip: i % 2 === 1 }]} style={`--i: ${i}`}>
             <div class="row-visual">
               <Phone screen={d.screen} />
             </div>
@@ -223,11 +228,11 @@ const explore = [
     <div class="container">
       <div class="section-head">
         <h2 id="spaces-title" class="title">
-          One app for the house and the hustle.
+          One app for the house and the hustle
         </h2>
         <p class="lead">
-          Keep the shop's money out of the house budget. Each Space has its own
-          accounts and its own tabs.
+          Keep the shop's money out of the house budget, with a separate Space
+          for each that has its own accounts and tabs.
         </p>
       </div>
       <ul class="spaces" role="list">
@@ -252,7 +257,7 @@ const explore = [
     <div class="container">
       <div class="section-head">
         <h2 id="privacy-title" class="title">
-          Your money stays on your phone.
+          Your money stays on your phone
         </h2>
       </div>
       <ul class="claims" role="list">
@@ -292,7 +297,7 @@ const explore = [
       <div class="why-head">
         <div>
           <h2 id="why-title" class="title">
-            Clear money, for everyone.
+            Clear money for everyone
           </h2>
           <p class="lead">
             Pesa Clarity aims to contribute to three of the UN Sustainable
@@ -323,9 +328,9 @@ const explore = [
 
   <section class="final" aria-labelledby="final-title">
     <div class="container final-inner">
-      <h2 id="final-title">Free. No ads. Open source.</h2>
+      <h2 id="final-title">Free, ad-free and open source</h2>
       <p>
-        Every feature, for everyone. Read the code for{" "}
+        Every feature is free for everyone, and you can read the code for{" "}
         <a href={links.appSource}>the app</a> and{" "}
         <a href={links.parsers}>the message rules</a>.
       </p>
@@ -501,39 +506,65 @@ const explore = [
     margin-bottom: var(--space-5);
   }
 
-  /* What it helps you decide: a real screen and a short pitch, alternating. */
+  /* What it helps you decide: one card for each, with a real screen. On a
+     screen tall enough, the cards stick under the header as you scroll and
+     each one slides over the last, a little lower, so they stack up. The
+     page scrolls as normal; nothing is held or moved for you. */
   .rows {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-8);
+    gap: var(--space-6);
+    timeline-scope: --card-1, --card-2, --card-3, --card-4;
   }
 
   .row {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-5);
     align-items: center;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    box-shadow: 0 -12px 40px -24px var(--color-shadow);
+    transform-origin: 50% 0;
   }
 
   .row-visual {
     display: grid;
     justify-items: center;
-    padding: var(--space-6) var(--space-4) 0;
-    border-radius: var(--radius-large);
+    padding: var(--space-5) var(--space-4) 0;
+    border-radius: var(--radius-card);
     background: var(--color-subtle);
     overflow: hidden;
-    max-height: 26rem;
+    max-height: 11.5rem;
   }
 
   .row-visual :global(.phone-frame) {
-    width: min(100%, 16rem);
+    width: min(100%, 13rem);
+  }
+
+  @media (max-width: 52rem) {
+    .row {
+      gap: var(--space-4);
+    }
+
+    .row-copy .row-lead {
+      font-size: var(--text-base);
+      margin-bottom: var(--space-3);
+    }
+
+    .points {
+      font-size: var(--text-sm);
+    }
   }
 
   @media (min-width: 52rem) {
     .row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-8);
+      gap: var(--space-7);
+      padding: var(--space-6);
     }
 
     .row.flip .row-visual {
@@ -541,12 +572,75 @@ const explore = [
     }
 
     .row-visual {
-      max-height: 32rem;
-      padding-top: var(--space-7);
+      max-height: 26rem;
+      padding-top: var(--space-6);
     }
 
     .row-visual :global(.phone-frame) {
-      width: min(100%, 18rem);
+      width: min(100%, 17rem);
+    }
+  }
+
+  @media (min-height: 44rem) {
+    .row {
+      position: sticky;
+      top: calc(5.5rem + var(--i) * 1.25rem);
+    }
+
+    .rows {
+      padding-bottom: var(--space-7);
+    }
+  }
+
+  /* Where scroll timelines exist, a card that is being covered sinks back
+     a little as the next one comes up over it. */
+  @supports (animation-timeline: view()) {
+    @media (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+      .row:nth-child(2) {
+        view-timeline-name: --card-1;
+      }
+
+      .row:nth-child(3) {
+        view-timeline-name: --card-2;
+      }
+
+      .row:nth-child(4) {
+        view-timeline-name: --card-3;
+      }
+
+      .row:nth-child(5) {
+        view-timeline-name: --card-4;
+      }
+
+      .row:nth-child(1) {
+        animation-timeline: --card-1;
+      }
+
+      .row:nth-child(2) {
+        animation-timeline: --card-2;
+      }
+
+      .row:nth-child(3) {
+        animation-timeline: --card-3;
+      }
+
+      .row:nth-child(4) {
+        animation-timeline: --card-4;
+      }
+
+      .row:not(:last-child) {
+        animation-name: sink;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes sink {
+    to {
+      transform: scale(0.94);
+      filter: brightness(0.92);
     }
   }
 
@@ -619,6 +713,24 @@ const explore = [
   @media (min-width: 72rem) {
     .spaces {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .space-card,
+      .claims li {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
     }
   }
 
