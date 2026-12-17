@@ -1,0 +1,115 @@
+---
+import Article from "../../layouts/Article.astro";
+import PlayButton from "../../components/PlayButton.astro";
+import { withBase } from "../../lib/paths";
+import {
+  longDate,
+  minutesToRead,
+  tocOf,
+  withBaseHtml,
+} from "../../lib/content";
+import { links } from "../../data/site";
+import {
+  learnArticles,
+  learnNav,
+  learnUrl,
+  type LearnArticle,
+} from "../../lib/learn";
+
+export async function getStaticPaths() {
+  const articles = await learnArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, articles },
+  }));
+}
+
+interface Props {
+  article: LearnArticle;
+  articles: LearnArticle[];
+}
+
+const { article, articles } = Astro.props;
+const data = article.data;
+const rendered = article.rendered!;
+const at = articles.findIndex((a) => a.id === article.id);
+const near = (a?: LearnArticle) =>
+  a ? { href: learnUrl(a), label: a.data.title } : undefined;
+
+// The lead is the first paragraph; the rest is the body.
+let html = withBaseHtml(rendered.html);
+const firstPara = html.match(/^\s*<p>[\s\S]*?<\/p>/)?.[0] ?? "";
+html = html.slice(firstPara.length);
+
+const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md`;
+---
+
+<Article
+  title={data.title}
+  description={data.description}
+  navTitle="Learn"
+  nav={learnNav(articles, article.id)}
+  crumbs={[{ href: withBase("/learn/"), label: "Learn" }]}
+  toc={tocOf(rendered.metadata?.headings as never)}
+  meta={[`${minutesToRead(article.body ?? "")} minute read`, "Made-up figures"]}
+  prev={near(articles[at - 1])}
+  next={near(articles[at + 1])}
+  crumb="Learn"
+  area="Help"
+>
+  <div slot="lead" class="lead" set:html={firstPara} />
+  <div class="prose-steps" set:html={html} />
+  <Fragment slot="end">
+    <div class="try">
+      <p>
+        Try it with your own messages. The app is free, has no ads and is open
+        source.
+      </p>
+      <PlayButton />
+    </div>
+    <p class="updated">
+      <span>Updated {longDate(data.updated)}</span>
+      <a href={editUrl}>Edit this page on GitHub</a>
+    </p>
+  </Fragment>
+</Article>
+
+<style>
+  .lead :global(p) {
+    margin: 0;
+  }
+
+  .try {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .try p {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .updated {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-6) 0 0;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .updated a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+  }
+</style>

@@ -11,10 +11,10 @@ Personal is the space for your own money, and the one the app starts in. Five ta
 
 ## The five tabs
 
-1. **Home** leads with what is safe to spend today, then what is left this month, bills coming up and your money health score.
+1. **Home** leads with what is safe to spend today, then what is left this month, bills coming up and your financial health.
 2. **Activity** lists every transaction, newest first. Search it, or filter by account and type.
 3. **Plan** splits your money across bills, debts, savings and living, and shows spending by category.
-4. **Goals** holds what you are saving for, and **Debts**: your debt-free date, the payoff order and the Fuliza tracker.
+4. **Goals** holds what you are saving for, and **Debts**: your debt-free date, the payoff order, with Fuliza counted as a debt.
 5. **Insights** shows what changed this month and where your money goes.
 
 ## Profile

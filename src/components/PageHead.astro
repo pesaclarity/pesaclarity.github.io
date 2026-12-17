@@ -1,0 +1,67 @@
+---
+/*
+ * The opening of an inner page: eyebrow (or a breadcrumb back), title and
+ * one line under it. Used on Features, Screens, Learn, FAQ and Help so they
+ * all start the same way. Anything extra (a source line, search) goes in
+ * the slot.
+ */
+interface Props {
+  eyebrow?: string;
+  crumbs?: readonly { href: string; label: string }[];
+  title: string;
+  lead?: string;
+}
+
+const { eyebrow, crumbs, title, lead } = Astro.props;
+---
+
+<section class="page-head" aria-labelledby="page-title">
+  <div class="container">
+    {crumbs ? (
+      <nav aria-label="Breadcrumb" class="page-crumbs">
+        <ol role="list">
+          {crumbs.map((c) => (
+            <li>
+              <a href={c.href}>{c.label}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      eyebrow && <p class="eyebrow">{eyebrow}</p>
+    )}
+    <h1 id="page-title">{title}</h1>
+    {lead && <p class="page-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+
+  .page-crumbs li::after {
+    content: "›";
+    margin-left: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .page-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .page-crumbs a:hover {
+    color: var(--color-text);
+  }
+</style>

@@ -8,7 +8,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(var(--header-h) + var(--subnav-h) + 1rem);
+}
+
+:root:has(.section-nav) {
+  --subnav-h: 3.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -788,25 +792,6 @@ main:focus {
   color: var(--color-text-muted);
 }
 
-/* The top of help, docs, changes and security pages. */
-.page-hero {
-  padding-block: var(--space-7);
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-background);
-}
-
-.page-hero h1 {
-  font-size: var(--text-2xl);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.page-hero .lead {
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
-  max-width: 36rem;
-}
-
 /* Small grey tags, such as a repository name. */
 .tag {
   display: inline-flex;
@@ -883,4 +868,204 @@ main:focus {
 
 .sdg-10 {
   background: var(--color-sdg-10);
+}
+
+/* A page's opening: eyebrow, title and one line under it. The same on
+   Features, Screens, Learn and Questions. */
+.page-head {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) var(--space-6);
+}
+
+.page-head h1 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 20ch;
+  margin-bottom: var(--space-4);
+}
+
+.page-lead {
+  max-width: 40rem;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* A section's title, the same size on every page. */
+.section-title {
+  font-size: var(--text-section);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0 0 var(--space-3);
+  max-width: 22ch;
+}
+
+.section-lead {
+  max-width: 40rem;
+  margin: 0 0 var(--space-7);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/*
+ * Stacked cards (components/FeatureCard.astro in a .stack list). On a screen
+ * tall enough, each card sticks under the header as you scroll and the next
+ * one slides over it, a little lower, so they pile up. Where the browser has
+ * scroll timelines and motion is welcome, a card being covered sinks back a
+ * little. The page always scrolls as normal.
+ */
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  timeline-scope:
+    --stack-2, --stack-3, --stack-4, --stack-5, --stack-6, --stack-7, --stack-8,
+    --stack-9, --stack-10;
+}
+
+.stack > * {
+  transform-origin: 50% 0;
+}
+
+@media (min-height: 44rem) {
+  .stack > * {
+    position: sticky;
+    top: calc(
+      var(--header-h) + var(--subnav-h) + 1rem + min(var(--i, 0), 6) * 0.9rem
+    );
+  }
+
+  .stack {
+    padding-bottom: var(--space-6);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
+    .stack > :nth-child(2) {
+      view-timeline-name: --stack-2;
+    }
+    .stack > :nth-child(3) {
+      view-timeline-name: --stack-3;
+    }
+    .stack > :nth-child(4) {
+      view-timeline-name: --stack-4;
+    }
+    .stack > :nth-child(5) {
+      view-timeline-name: --stack-5;
+    }
+    .stack > :nth-child(6) {
+      view-timeline-name: --stack-6;
+    }
+    .stack > :nth-child(7) {
+      view-timeline-name: --stack-7;
+    }
+    .stack > :nth-child(8) {
+      view-timeline-name: --stack-8;
+    }
+    .stack > :nth-child(9) {
+      view-timeline-name: --stack-9;
+    }
+    .stack > :nth-child(10) {
+      view-timeline-name: --stack-10;
+    }
+    .stack > :nth-child(1) {
+      animation-timeline: --stack-2;
+    }
+    .stack > :nth-child(2) {
+      animation-timeline: --stack-3;
+    }
+    .stack > :nth-child(3) {
+      animation-timeline: --stack-4;
+    }
+    .stack > :nth-child(4) {
+      animation-timeline: --stack-5;
+    }
+    .stack > :nth-child(5) {
+      animation-timeline: --stack-6;
+    }
+    .stack > :nth-child(6) {
+      animation-timeline: --stack-7;
+    }
+    .stack > :nth-child(7) {
+      animation-timeline: --stack-8;
+    }
+    .stack > :nth-child(8) {
+      animation-timeline: --stack-9;
+    }
+    .stack > :nth-child(9) {
+      animation-timeline: --stack-10;
+    }
+
+    .stack > :not(:last-child) {
+      animation-name: stack-sink;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes stack-sink {
+  to {
+    transform: scale(0.94);
+    filter: brightness(0.92);
+  }
+}
+
+/* Cards in a grid rise into place as they scroll into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-in {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+/* A row of links to sibling pages, such as other help topics. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+}
+
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.chips a:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* The page you are on, when the chips are a filter (What's new). */
+.chips a[aria-current="page"] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-background);
 }

@@ -20,7 +20,7 @@ Every backup is locked with your passphrase on your phone before it goes anywher
 Under **Back up to**, switch on one or more places:
 
 - **Phone or SD card** (on iPhone, **Files on this iPhone**): a `.pcbackup` file in a folder you choose. It works offline.
-- **My Google Drive**: your own Drive account. Only in the Google Play build.
+- **My Google Drive**: shows **Your own account · coming soon** in the Google Play build, and is not in the F-Droid build.
 - **Pesa Clarity vault**: encrypted copies on our server. It needs you to sign in, and shows **Available when the vault service opens** until then. The vault keeps your latest 10 backups.
 
 Then tap **Back up now**. The app says **Backed up.**, and the card at the top says when.

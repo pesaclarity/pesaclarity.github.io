@@ -45,11 +45,11 @@ test("a screen with a dark version renders as a light and dark pair", () => {
       stdio: "pipe",
       env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },
     });
-    const html = readFileSync(join(out, "index.html"), "utf8");
+    const html = readFileSync(join(out, "screens", "index.html"), "utf8");
     const all = imgs(html);
     const light = all.filter((i) => i.src === `${base}/screens/home.webp`);
     const dark = all.filter((i) => i.src === `${base}/screens/home-dark.webp`);
-    assert.ok(light.length > 0, "the home screen is on the home page");
+    assert.ok(light.length > 0, "the home screen is in the gallery");
     assert.equal(
       dark.length,
       light.length,
@@ -64,11 +64,10 @@ test("a screen with a dark version renders as a light and dark pair", () => {
       assert.equal(d.height, l.height);
       assert.equal(d.loading, "lazy", "the hidden image is never fetched");
     }
-    // The hero's light screen loads at once, so the first view never
-    // waits (in dark mode that one light file is fetched too).
-    assert.equal(light[0].loading, undefined, "the hero loads at once");
-    // Besides the hero, only the first screen in a sideways row loads at
-    // once, so it never shows blank; the rest stay lazy.
+    // The gallery's first light screen loads at once, so the first view
+    // never waits (in dark mode that light file is fetched too).
+    assert.equal(light[0].loading, undefined, "the first screen loads at once");
+    // Only the first two screens load at once; the rest stay lazy.
     const eager = all.filter(
       (i) => i.cls.includes("screen-light") && i.loading !== "lazy",
     );

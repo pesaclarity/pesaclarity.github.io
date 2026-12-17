@@ -35,4 +35,20 @@ const help = defineCollection({
   }),
 });
 
-export const collections = { docs, help };
+/**
+ * Learn: worked examples tied to the app's own screens, with made-up
+ * figures. The sums follow the Google Play build (data/product.ts).
+ */
+const learn = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/learn" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    order: z.number(),
+    updated: z.coerce.date(),
+    /** The question the example answers, on the Learn page. */
+    question: z.string(),
+  }),
+});
+
+export const collections = { docs, help, learn };

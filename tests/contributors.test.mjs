@@ -70,7 +70,7 @@ test("the contributors page renders everyone, with no address but support's", ()
   const url = new URL("dist/contributors/index.html", root);
   assert.ok(existsSync(url), "dist/contributors/index.html is missing");
   const html = readFileSync(url, "utf8");
-  assert.match(html, /<h1[^>]*>Built in the open\.<\/h1>/);
+  assert.match(html, /<h1[^>]*>Built in the open<\/h1>/);
   for (const c of data.contributors) {
     assert.ok(html.includes(`https://github.com/${c.login}"`), c.login);
   }

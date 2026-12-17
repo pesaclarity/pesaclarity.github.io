@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ClosingBand from "../components/ClosingBand.astro";
 import { withBase } from "../lib/paths";
 import { goals, notEndorsed, problems, sources } from "../data/impact";
 ---
@@ -8,25 +10,20 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
   title="Impact"
   description="The problem Pesa Clarity solves, and the UN Sustainable Development Goals it aims to contribute to."
 >
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <p class="eyebrow">Impact</p>
-      <h1 id="page-title">Clear money, for everyone.</h1>
-      <p class="lead">
-        Pesa Clarity reads your M-Pesa and bank SMS on your phone, privately and
-        for free, and turns them into a plan and simple books.
-      </p>
-    </div>
-  </section>
+  <PageHead
+    eyebrow="Impact"
+    title="Clear money for everyone"
+    lead="Pesa Clarity reads your M-Pesa and bank SMS on your phone, privately and for free, and turns them into a plan and simple books."
+  />
 
-  <section id="problem" class="section" aria-labelledby="problem-title">
+  <section id="problem" class="section first" aria-labelledby="problem-title">
     <div class="container">
-      <h2 id="problem-title" class="label">
-        The problem
+      <h2 id="problem-title" class="section-title">
+        The problem it solves
       </h2>
       <ul class="cards problems" role="list">
         {problems.map((p) => (
-          <li class="card-item">
+          <li class="card-item rise-in">
             <h3>{p.title}</h3>
             <p>{p.body}</p>
           </li>
@@ -38,10 +35,11 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
           them into a daily plan, and for a business, simple books.
         </p>
         <p class="muted">
-          Nothing leaves your phone to do it.{" "}
+          Nothing leaves your phone to do it. See{" "}
           <a href={withBase("/security/#on-your-phone")}>
-            What stays on your phone
+            what stays on your phone
           </a>
+          .
         </p>
       </div>
     </div>
@@ -49,16 +47,16 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
 
   <section id="goals" class="section section-alt" aria-labelledby="goals-title">
     <div class="container">
-      <div class="section-head">
-        <h2 id="goals-title">The goals it aims to serve</h2>
-        <p>
-          Three of the UN Sustainable Development Goals, and the one target in
-          each that the app's features reach.
-        </p>
-      </div>
+      <h2 id="goals-title" class="section-title">
+        The goals it aims to serve
+      </h2>
+      <p class="section-lead">
+        It aims to serve three of the UN Sustainable Development Goals, and in
+        each one the target that the app's features reach.
+      </p>
       <ul class="goals" role="list">
         {goals.map((g) => (
-          <li class="goal">
+          <li class="goal rise-in">
             <div class="goal-head">
               <span class={`sdg sdg-${g.n}`} aria-hidden="true">
                 {g.n}
@@ -84,7 +82,7 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
         ))}
       </ul>
       <div class="honest">
-        <h3>How we say it</h3>
+        <h3>How we talk about it</h3>
         <p>
           Pesa Clarity aims to contribute to these targets. It doesn't claim to
           achieve them, and it has no measured results yet. {notEndorsed}
@@ -94,8 +92,8 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
   </section>
 
   <section id="sources" class="section" aria-labelledby="sources-title">
-    <div class="container split">
-      <h2 id="sources-title" class="label">
+    <div class="container narrow">
+      <h2 id="sources-title" class="section-title">
         Sources
       </h2>
       <ul class="sources" role="list">
@@ -107,11 +105,21 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
       </ul>
     </div>
   </section>
+  <ClosingBand />
 </Base>
 
 <style>
+  .first {
+    border-top: 0;
+    padding-top: var(--space-6);
+  }
+
   .problems {
-    margin-bottom: var(--space-7);
+    margin-block: var(--space-5) var(--space-7);
+  }
+
+  .narrow > * {
+    max-width: 48rem;
   }
 
   .answer {
@@ -126,7 +134,7 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
     display: grid;
     gap: var(--space-4);
     list-style: none;
-    margin: 0;
+    margin: var(--space-5) 0 0;
     padding: 0;
   }
 
@@ -216,7 +224,7 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
 
   .sources {
     list-style: none;
-    margin: 0;
+    margin: var(--space-5) 0 0;
     padding: 0;
   }
 

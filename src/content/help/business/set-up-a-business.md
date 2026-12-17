@@ -22,12 +22,12 @@ If you skip this, Home shows **Set up your business records** until it is done.
 ## What each choice gives you
 
 - **Products**: selling by item, stock and restocking, customers and suppliers, and profit.
-- **Services**: clients, your services and rates, income and costs, and Pay yourself. No stock. The tabs show **Clients** and **Services** in place of People and Stock.
+- **Services**: clients, contracts and rates, hours, invoices, income and costs, and Pay yourself. No stock. The tabs are **Today**, **Clients**, **Time**, **Invoices** and **Insights**. Consultants find the timesheet, engagements and invoice packages under **Time › Timesheet and invoices**.
 - **Both**: everything for products and services, with their profit shown apart.
 
-## The tabs
+## The tabs for products
 
-- **Today** leads with sales today, by how people paid, against a usual day of that weekday. Its quick records are **Bought**, **Got paid**, **Paid** and **Other record**.
+- **Today** leads with sales today, by how people paid, against a usual day of that weekday. Its quick records are **Bought**, **Got paid**, **Paid** and **Close the day**, with more under **More ways to record**. Sell is the red **+** button. (A services business sees **Got paid**, **Spent**, **Log hours** and **Billed**.)
 - **Money** is the cash book: what Cash, M-Pesa and the bank hold, and each day's money in and out.
 - **People** shows what customers owe you and what you owe suppliers.
 - **Stock** lists what you sell, with what is left and what is running low.
@@ -35,7 +35,7 @@ If you skip this, Home shows **Set up your business records** until it is done.
 
 ## Pay yourself
 
-Money you take for yourself is not a cost. On **Today**, tap **Other record**, then **Pay yourself**. It leaves the business and comes into Personal.
+Money you take for yourself is not a cost. On **Today**, tap **More ways to record**, then **Pay yourself**. It leaves the business and comes into Personal.
 
 ## A late night
 

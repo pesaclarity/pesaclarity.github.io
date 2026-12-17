@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ReleaseCard from "./ReleaseCard.astro";
+import PageHead from "./PageHead.astro";
 import { withBase } from "../lib/paths";
 import { products, type ProductRelease } from "../lib/changes";
 import { links } from "../data/site";
@@ -23,7 +24,16 @@ const filters = [
     on: p.id === current,
   })),
 ];
-const title = product ? `What's new in ${product.label}` : "What's new";
+/* How each product reads in a sentence. */
+const named: Record<string, string> = {
+  app: "the app",
+  ml: "the ML models",
+  parsers: "the message parsers",
+  rayo: "rayo",
+  server: "the server",
+};
+const productName = product ? (named[product.id] ?? product.label) : "";
+const title = product ? `What's new in ${productName}` : "What's new";
 ---
 
 <Base
@@ -34,31 +44,27 @@ const title = product ? `What's new in ${product.label}` : "What's new";
       : "Every release of each part of Pesa Clarity, newest first, from each repository's changelog."
   }
 >
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <p class="eyebrow">Changes</p>
-      <h1 id="page-title">{title}</h1>
-      <p class="lead">
-        Every release of each part of Pesa Clarity, newest first, written from
-        each repository's changelog when it ships.
-      </p>
-      <nav aria-label="Products">
-        <ul class="filters" role="list">
-          {filters.map((f) => (
-            <li>
-              <a
-                class:list={["filter", { on: f.on }]}
-                href={f.href}
-                aria-current={f.on ? "page" : undefined}
-              >
-                {f.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
-  </section>
+  <PageHead
+    eyebrow="Changes"
+    title={title}
+    lead={
+      product
+        ? `Every release of ${productName}, newest first, written from its changelog when it ships.`
+        : "Every release of each part of Pesa Clarity, newest first, written from each repository's changelog when it ships."
+    }
+  >
+    <nav aria-label="Products">
+      <ul class="chips filters" role="list">
+        {filters.map((f) => (
+          <li>
+            <a href={f.href} aria-current={f.on ? "page" : undefined}>
+              {f.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </PageHead>
 
   <section class="section releases" aria-label="Releases">
     <div class="container release-list">
@@ -75,38 +81,12 @@ const title = product ? `What's new in ${product.label}` : "What's new";
 
 <style>
   .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-    margin: var(--space-5) 0 0;
-    padding: 0;
-  }
-
-  .filter {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-touch-target);
-    padding-inline: var(--space-4);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    color: var(--color-text);
-    text-decoration: none;
-    font-weight: 500;
-  }
-
-  .filter:hover {
-    border-color: var(--color-text-muted);
-  }
-
-  .filter.on {
-    background: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-background);
+    margin-top: var(--space-6);
   }
 
   .releases {
     border-top: 0;
+    padding-top: var(--space-6);
   }
 
   .release-list {

@@ -101,6 +101,11 @@
   --text-section: clamp(1.9rem, 1.2rem + 2.4vw, 3rem);
   --text-number: clamp(3rem, 2.2rem + 3vw, 4.25rem);
 
+  /* The sticky header, and the section bar under it on pages that have
+     one (set in global.css). Anchors and stacked cards stop below both. */
+  --header-h: 4.5rem;
+  --subnav-h: 0rem;
+
   --width-content: 90rem;
   --width-prose: 42rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);

@@ -1,0 +1,178 @@
+---
+import { withBase } from "../lib/paths";
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionNav from "../components/SectionNav.astro";
+import ClosingBand from "../components/ClosingBand.astro";
+import ContactBox from "../components/ContactBox.astro";
+import { faqGroups } from "../data/faq";
+import { doesNot, playBuild } from "../data/product";
+
+// Shorter names for the section bar, so the topics fit on one row.
+const short: Record<string, string> = {
+  imports: "Importing",
+  providers: "Banks and phones",
+  "backup-and-export": "Backup",
+};
+
+const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
+---
+
+<Base
+  title="Common questions"
+  description="Practical answers about Pesa Clarity: importing your money, the SMS permission, privacy, supported banks and phones, backup and export, and what the app does not do."
+>
+  <PageHead
+    eyebrow="Common questions"
+    title="Before you install"
+    lead={`Straight answers about privacy, the SMS permission, banks and backups. Everything here is true for the Google Play version (${playBuild.version}).`}
+  />
+  <SectionNav
+    label="Topics"
+    items={[
+      ...faqGroups.map((g) => ({ id: g.id, label: short[g.id] ?? g.title })),
+      { id: "does-not", label: "What it doesn't do" },
+    ]}
+  />
+  <section class="section faq-body" aria-label="Questions and answers">
+    <div class="container faq-page">
+      <div
+        data-pagefind-body
+        data-pagefind-meta="crumb:Common questions"
+        data-pagefind-filter="area:Help"
+      >
+        {faqGroups.map((g) => (
+          <section id={g.id} class="group" aria-labelledby={`${g.id}-title`}>
+            <h2 id={`${g.id}-title`}>{g.title}</h2>
+            {g.items.map((f) => (
+              <details id={f.id}>
+                <summary>{f.q}</summary>
+                <div class="answer">
+                  {f.a.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                  {f.links && (
+                    <ul class="more" role="list">
+                      {f.links.map((l) => (
+                        <li>
+                          <a href={href(l.href)}>{l.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </details>
+            ))}
+          </section>
+        ))}
+
+        <section id="does-not" class="group" aria-labelledby="does-not-title">
+          <h2 id="does-not-title">What it doesn't do</h2>
+          <ul class="not" role="list">
+            {doesNot.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <ContactBox />
+    </div>
+  </section>
+  <ClosingBand />
+</Base>
+
+<style>
+  .faq-page > * {
+    max-width: 48rem;
+  }
+
+  .faq-body {
+    padding-top: var(--space-6);
+  }
+
+  .group {
+    margin-top: var(--space-7);
+    scroll-margin-top: var(--space-6);
+  }
+
+  .group:first-child {
+    margin-top: 0;
+  }
+
+  .group h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  details {
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: var(--space-6);
+  }
+
+  details:last-of-type {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--size-touch-target);
+    padding: var(--space-3) 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  .answer {
+    padding-bottom: var(--space-4);
+  }
+
+  .answer p {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .more {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .not {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

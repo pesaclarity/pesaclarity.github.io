@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { withBase } from "../lib/paths";
 import { links } from "../data/site";
 
@@ -25,32 +27,32 @@ const cantSee = [
 const threats = [
   {
     when: "If your phone is lost",
-    title: "Locked records",
-    body: "The database is encrypted, its key held by the phone's secure hardware. With app lock on, its key is released only after you unlock the app. Without app lock, it is released when the app opens.",
+    title: "Your records stay locked",
+    body: "The database is encrypted and its key is held by the phone's secure hardware. With app lock on, the key is released only after you unlock the app. Without app lock, it is released when the app opens.",
   },
   {
     when: "If our server is breached",
-    title: "Nothing to read",
-    body: "It holds sign-ins and backups it cannot open. No transactions.",
+    title: "There is nothing to read",
+    body: "It holds sign-ins and backups it cannot open, and never a transaction.",
   },
   {
     when: "If someone fakes a notice",
-    title: "Signed answers",
+    title: "The app checks the signature",
     body: "The update check's answer is signed, so the app shows only notices that really come from us.",
   },
   {
     when: "If a fake app uploads",
-    title: "Checked uploads",
+    title: "The vault checks the app",
     body: "The vault checks with Google or Apple that each backup comes from the genuine app.",
   },
   {
     when: "If someone studies the models",
-    title: "Private learning",
+    title: "Your updates stay private",
     body: "Updates are clipped and noised on your phone, and combined with others' before we see them.",
   },
   {
     when: "If you don't trust us",
-    title: "Check the code",
+    title: "You can check the code",
     body: "Everything is open source, and the F-Droid build can be rebuilt from source to compare.",
   },
 ];
@@ -65,29 +67,34 @@ const threats = [
     data-pagefind-meta="crumb:Security"
     data-pagefind-filter="area:Help"
   >
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container">
-        <p class="eyebrow">Security</p>
-        <h1 id="page-title">Your money stays yours.</h1>
-        <p class="lead">
-          Pesa Clarity works out your budget on your phone. Our server does a
-          few narrow jobs and never sees a transaction. Here is what that means,
-          and how to check it.
-        </p>
-        <div class="button-row">
-          <a class="button button-primary" href="#report">
-            Report a vulnerability
-          </a>
-          <a class="button button-secondary" href="#verify">
-            Verify the app
-          </a>
-        </div>
+    <PageHead
+      eyebrow="Security"
+      title="Your money stays yours"
+      lead="Pesa Clarity works out your budget on your phone. Our server does a few narrow jobs and never sees a transaction. Here is what that means, and how you can check it."
+    >
+      <div class="button-row head-actions">
+        <a class="button button-primary" href="#report">
+          Report a vulnerability
+        </a>
+        <a class="button button-secondary" href="#verify">
+          Verify the app
+        </a>
       </div>
-    </section>
+    </PageHead>
+    <SectionNav
+      label="Security topics"
+      items={[
+        { id: "on-your-phone", label: "On your phone" },
+        { id: "server", label: "Our server" },
+        { id: "threats", label: "Threat model" },
+        { id: "report", label: "Report a vulnerability" },
+        { id: "verify", label: "Verify the app" },
+      ]}
+    />
 
     <section id="on-your-phone" class="section" aria-labelledby="phone-title">
-      <div class="container split">
-        <h2 id="phone-title" class="label">
+      <div class="container narrow">
+        <h2 id="phone-title" class="section-title">
           What stays on your phone
         </h2>
         <div>
@@ -128,7 +135,7 @@ const threats = [
       aria-labelledby="server-title"
     >
       <div class="container">
-        <h2 id="server-title" class="label">
+        <h2 id="server-title" class="section-title">
           What our server can and can't see
         </h2>
         <div class="see">
@@ -170,12 +177,12 @@ const threats = [
 
     <section id="threats" class="section" aria-labelledby="threats-title">
       <div class="container">
-        <h2 id="threats-title" class="label">
-          Threat model, in short
+        <h2 id="threats-title" class="section-title">
+          The threat model, in short
         </h2>
         <ul class="cards cards-3" role="list">
           {threats.map((t) => (
-            <li class="card-item threat">
+            <li class="card-item threat rise-in">
               <p class="eyebrow">{t.when}</p>
               <h3>{t.title}</h3>
               <p>{t.body}</p>
@@ -198,19 +205,19 @@ const threats = [
       class="section section-alt"
       aria-labelledby="report-title"
     >
-      <div class="container split">
-        <h2 id="report-title" class="label">
+      <div class="container narrow">
+        <h2 id="report-title" class="section-title">
           Report a vulnerability
         </h2>
         <div>
           <p class="statement">
-            Report privately on GitHub: open the affected repository, then
-            Security › Report a vulnerability.
+            Report it privately on GitHub. Open the affected repository, then go
+            to Security › Report a vulnerability.
           </p>
           <p class="muted">
-            Please don't open a public issue. We acknowledge within 3 working
-            days, ask for 90 days or until a fix ships before disclosure, and
-            credit reporters who want credit.
+            Please don't open a public issue. We reply within 3 working days. We
+            ask you to wait 90 days, or until a fix ships, before you disclose
+            it, and we credit reporters who want credit.
           </p>
           <div class="button-row">
             <a class="button button-primary" href={links.security}>
@@ -222,8 +229,8 @@ const threats = [
     </section>
 
     <section id="verify" class="section" aria-labelledby="verify-title">
-      <div class="container split">
-        <h2 id="verify-title" class="label">
+      <div class="container narrow">
+        <h2 id="verify-title" class="section-title">
           Verify the app
         </h2>
         <div>
@@ -260,7 +267,15 @@ apksigcopier compare pesaclarity-foss.apk --unsigned my-build.apk</code></pre>
 </Base>
 
 <style>
-  .page-hero .button-row {
+  .head-actions {
+    margin-top: var(--space-6);
+  }
+
+  .narrow > * {
+    max-width: 48rem;
+  }
+
+  .section-title + * {
     margin-top: var(--space-5);
   }
 

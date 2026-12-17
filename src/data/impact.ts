@@ -28,7 +28,7 @@ export const problems: readonly Problem[] = [
   },
   {
     title: "Without giving your data away",
-    body: "No bank logins, no ads, no account needed, and your data is never sold. Every feature is free for everyone.",
+    body: "You don't need a bank login or an account, there are no ads, and your data is never sold. Every feature is free for everyone.",
   },
 ];
 
@@ -71,7 +71,7 @@ export const goals: readonly Goal[] = [
     how: "Gives micro and small businesses proper books in plain words, with receipts, invoices, tax estimates and reports they can take to a Sacco, a bank or an accountant.",
     features:
       "Business space, Sell, Proper books, Receipts and invoices, Tax estimates",
-    href: withBase("/features/#business"),
+    href: withBase("/features/#product-sellers"),
   },
   {
     n: 10,

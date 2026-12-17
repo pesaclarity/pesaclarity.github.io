@@ -21,51 +21,56 @@ import { withBase } from "../lib/paths";
       </button>
     </div>
 
-    <section class="an-view an-narrow" data-view-choose>
-      <h1 class="an-title" tabindex="-1">
-        See where your money went
-      </h1>
-      <p class="an-lead">
-        Open an M-Pesa or KCB statement PDF and see your spending by category,
-        your top payees and what you paid in fees.
-      </p>
-      <div class="an-card an-drop" data-drop>
-        <p class="an-drop-text" aria-hidden="true">
-          Drop a statement PDF here
+    <section class="an-view an-choose" data-view-choose>
+      <div class="an-intro">
+        <p class="eyebrow">Statement analyser</p>
+        <h1 class="an-page-title" tabindex="-1">
+          See where your money went
+        </h1>
+        <p class="page-lead">
+          Open an M-Pesa or KCB statement PDF and see your spending by category,
+          your top payees and what you paid in fees.
         </p>
-        <label class="button button-primary an-wide an-pick">
-          Choose a PDF
-          <input
-            class="visually-hidden"
-            type="file"
-            accept="application/pdf,.pdf"
-            data-file
-          />
-        </label>
-        <p class="an-error" role="alert" data-choose-error></p>
-      </div>
-      <div class="an-card an-privacy">
-        <svg
-          class="an-lock"
-          viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          aria-hidden="true"
-        >
-          <rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect>
-          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
-          <circle cx="12" cy="15.5" r="1.2"></circle>
-        </svg>
-        <p>
-          Your statement stays on this device. It is read here, in this page;
-          nothing is uploaded or kept. Once the page has loaded it works with
-          the internet off.
+        <p class="an-hint an-get">
+          Get your M-Pesa statement from the M-PESA app or by dialling *334#. It
+          comes by email with a password. You can open one statement at a time.
         </p>
       </div>
-      <p class="an-hint">
-        Get your M-Pesa statement from the M-PESA app, or by dialling *334#. It
-        comes by email with a password. One statement at a time.
-      </p>
+      <div class="an-start">
+        <div class="an-card an-drop" data-drop>
+          <p class="an-drop-text" aria-hidden="true">
+            Drop a statement PDF here
+          </p>
+          <label class="button button-primary an-wide an-pick">
+            Choose a PDF
+            <input
+              class="visually-hidden"
+              type="file"
+              accept="application/pdf,.pdf"
+              data-file
+            />
+          </label>
+          <p class="an-error" role="alert" data-choose-error></p>
+        </div>
+        <div class="an-card an-privacy">
+          <svg
+            class="an-lock"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+          >
+            <rect x="4.5" y="10.5" width="15" height="10" rx="2"></rect>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path>
+            <circle cx="12" cy="15.5" r="1.2"></circle>
+          </svg>
+          <p>
+            Your statement stays on this device. It is read right here in this
+            page, and nothing is uploaded or kept. Once the page has loaded, it
+            works with the internet off.
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="an-view an-narrow" data-view-password hidden>
@@ -177,9 +182,36 @@ import { withBase } from "../lib/paths";
     max-width: 34rem;
     margin-inline: auto;
   }
+  /* The first view opens like every other page (see .page-head). */
+  .an-choose {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: clamp(1rem, 0.5rem + 2vw, 2.5rem) 0;
+  }
+  @media (min-width: 52rem) {
+    .an-choose {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+  .an-page-title {
+    font-size: var(--text-2xl);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    max-width: 20ch;
+    margin: 0 0 var(--space-4);
+  }
+  .an-page-title:focus {
+    outline: none;
+  }
+  .an-hint.an-get {
+    margin-top: var(--space-5);
+    max-width: 36rem;
+  }
   .an-title {
     font-size: var(--text-xl);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     line-height: 1.15;
     margin: 0 0 var(--space-3);
   }

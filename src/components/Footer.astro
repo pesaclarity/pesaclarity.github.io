@@ -9,6 +9,7 @@ const groups = [
     title: "App",
     links: [
       { href: withBase("/features/"), label: "Features" },
+      { href: withBase("/screens/"), label: "Screens" },
       { href: withBase("/analyse/"), label: "Statement analyser" },
       { href: links.play, label: "Google Play" },
       { href: withBase("/install/"), label: "Install" },
@@ -21,6 +22,8 @@ const groups = [
     title: "Support",
     links: [
       { href: withBase("/help/"), label: "Help" },
+      { href: withBase("/faq/"), label: "Common questions" },
+      { href: withBase("/learn/"), label: "Learn" },
       { href: withBase("/help/getting-started/"), label: "Getting started" },
       { href: supportMail("Pesa Clarity help"), label: "Support" },
       { href: links.appIssues, label: "Issues" },
@@ -51,8 +54,8 @@ const groups = [
     <div class="footer-brand">
       <Mark size={28} />
       <p>
-        Pesa Clarity is an independent, open-source project. It is an early
-        release: on Google Play for Android now, with iPhone in testing.
+        Pesa Clarity is free, ad-free and open source. It's an independent
+        project, on Google Play now and in testing on iPhone.
       </p>
     </div>
     <nav class="footer-groups" aria-label="Footer">

@@ -1,6 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import PlayButton from "../components/PlayButton.astro";
+import ContactBox from "../components/ContactBox.astro";
+import PageHead from "../components/PageHead.astro";
+import SectionNav from "../components/SectionNav.astro";
 import { withBase } from "../lib/paths";
 import {
   apks,
@@ -22,187 +25,98 @@ const changes = release?.changes ?? [];
   title="Install"
   description="How to install Pesa Clarity from Google Play, or the F-Droid build from its file, and let it read your M-Pesa and bank messages."
 >
-  <article class="container install-page">
-    <div class="prose">
-      <p class="eyebrow">Install</p>
-      <h1>Install</h1>
-      <p class="muted">
-        On Android, get Pesa Clarity from Google Play. Play installs it and
-        keeps it up to date, so there is nothing more to do there.
-      </p>
-      <div class="play">
-        <PlayButton />
-      </div>
+  <PageHead
+    eyebrow="Install"
+    title="Get Pesa Clarity on your phone"
+    lead="On Android, get it from Google Play. Play installs it and keeps it up to date, so there is nothing more to do."
+  >
+    <div class="play">
+      <PlayButton />
+    </div>
+  </PageHead>
+  <SectionNav
+    label="Install steps"
+    items={[
+      { id: "messages", label: "Messages" },
+      { id: "iphone", label: "iPhone" },
+      { id: "updating", label: "Updating" },
+      ...(changes.length > 0 && release
+        ? [{ id: "whats-new", label: "What's new" }]
+        : []),
+    ]}
+  />
 
-      <h2 id="download">The F-Droid build</h2>
-      <p>
-        The F-Droid build has no Google services. It is not on F-Droid yet, so
-        you install it from a file. It takes a few minutes, once. On your phone,
-        tap the file for your phone. Most phones take the first one.
-      </p>
-      {release && (
-        <p class="muted" data-version={release.version}>
-          Version {release.version}
-          {releaseDay ? `, ${releaseDay}` : ""}.
-          {downloads.testBuild ? " Test build, updated often." : ""}
+  <section class="section install-body" aria-label="How to install">
+    <div class="container install-page">
+      <section id="messages" class="group" aria-labelledby="messages-title">
+        <h2 id="messages-title">Let it read your messages</h2>
+        <p>
+          Open Pesa Clarity, pick your accounts and tap{" "}
+          <strong>Allow access to messages</strong>. If Android asks, choose{" "}
+          <strong>Allow</strong>.
         </p>
-      )}
-      <ul class="apks" role="list">
-        {apks.map((apk) => (
-          <li>
-            <a class="apk" href={apk.href}>
-              <span class="apk-label">{apk.label}</span>
-              <span class="apk-body">{apk.body}</span>
-              {sizeOf(apk.file) && (
-                <span class="apk-size number">{sizeOf(apk.file)}</span>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p>
-        Older or Android Go phone? Take the one for older phones.{" "}
-        <a href={links.releases}>All releases</a> are on GitHub.
-      </p>
-      <p class="muted testers">
-        Testing a build before it reaches Play?{" "}
-        <a href={downloads.testerApk}>APK for testers</a>
-      </p>
+        <p>
+          Pesa Clarity reads messages only from the accounts you pick, and only
+          on your phone.
+        </p>
+      </section>
+      <section id="iphone" class="group" aria-labelledby="iphone-title">
+        <h2 id="iphone-title">On iPhone</h2>
+        <p>
+          Pesa Clarity isn't on the App Store yet, because publishing there
+          costs money that <a href={withBase("/sponsor/")}>sponsorship</a> pays
+          for. iPhones only install apps signed by Apple or by you, so you can
+          sign a test build with your own Apple ID for free. It then works for 7
+          days at a time. Installing with SideStore or AltStore works again on
+          the newest test build.
+        </p>
+        <div class="prose-steps">
+          <ol>
+            <li>
+              Set up <a href={iphoneTools.sideStore}>SideStore</a> on the iPhone
+              by following its guide. You need a computer once, to pair the
+              phone. <a href={iphoneTools.altStore}>AltStore</a> works too, with
+              a computer on the same Wi-Fi.
+            </li>
+            <li>
+              In SideStore open <strong>Sources</strong>, tap <strong>+</strong>{" "}
+              and add <code>{downloads.iosSource}</code>. When Pesa Clarity
+              shows up, tap <strong>Get</strong> and sign in with your Apple ID.
+              If you don't see the source, download the{" "}
+              <a href={downloads.ios}>iPhone test build</a> in Safari and open
+              it from <strong>My Apps</strong> › <strong>+</strong>.
+            </li>
+            <li>
+              Open Pesa Clarity. iPhones never let apps read SMS, so tap{" "}
+              <strong>Connect your messages</strong> and set up the Shortcuts
+              automation it shows. Older months come from a statement import.
+            </li>
+          </ol>
+        </div>
+        <p>
+          The app needs signing again every 7 days. SideStore does it for you
+          over Wi-Fi. With AltStore, keep its computer on the same Wi-Fi with
+          AltServer running. Signing again keeps your data. Sign-in is off on
+          these builds. If you have a Mac, you can{" "}
+          <a href={iphoneTools.xcodeSteps}>install it with Xcode</a> instead.
+        </p>
+      </section>
 
-      <h2>Allow the install</h2>
-      <ol>
-        <li>Open the downloaded file, from the notification or from Files.</li>
-        <li>
-          If Android says it can't install apps from this source, tap{" "}
-          <strong>Settings</strong>, switch on{" "}
-          <strong>Allow from this source</strong>, then go back.
-        </li>
-        <li>
-          Tap <strong>Install</strong>.
-        </li>
-        <li>
-          If Play Protect shows a warning, tap <strong>More details</strong>,
-          then <strong>Install anyway</strong>. The app is new, so Google does
-          not know it yet; its code is open for anyone to check on{" "}
-          <a href={links.star}>GitHub</a>.
-        </li>
-      </ol>
-
-      <h2>Let it read your messages</h2>
-      <p>
-        Open Pesa Clarity, pick your accounts and tap{" "}
-        <strong>Allow access to messages</strong>. If Android asks, choose{" "}
-        <strong>Allow</strong>.
-      </p>
-      <p>
-        An app from Google Play does not need the steps below. On Android 13 and
-        newer, an app installed from a file may not be allowed to read SMS until
-        you say so. If nothing happens, or SMS says{" "}
-        <strong>Restricted setting</strong>:
-      </p>
-      <ol>
-        <li>
-          Open <strong>Settings</strong>, then <strong>Apps</strong>, then{" "}
-          <strong>Pesa Clarity</strong>.
-        </li>
-        <li>
-          Tap <strong>⋮</strong> at the top right, then{" "}
-          <strong>Allow restricted settings</strong>, and confirm with your PIN
-          or fingerprint. On some phones the ⋮ menu is at the bottom of App
-          info.
-        </li>
-        <li>
-          Open <strong>Permissions</strong>, then <strong>SMS</strong>, and
-          choose <strong>Allow</strong>.
-        </li>
-        <li>
-          Back in the app, tap <strong>I have allowed it</strong>, then scan
-          your messages.
-        </li>
-      </ol>
-      <h3 id="xiaomi">Xiaomi, Redmi and POCO phones</h3>
-      <p>
-        On these phones there is often no{" "}
-        <strong>Allow restricted settings</strong> option, and SMS shows{" "}
-        <strong>App was denied access</strong>. Get the app from Google Play,
-        or, for the F-Droid build, install through Obtainium, a free,
-        open-source app store that takes the app straight from our releases.
-        Apps it installs are not restricted, and it keeps Pesa Clarity up to
-        date.
-      </p>
-      <ol>
-        <li>Uninstall Pesa Clarity if you already installed it from a file.</li>
-        <li>
-          Download <a href={links.obtainium}>Obtainium</a> (the file ending{" "}
-          <code>arm64-v8a-release.apk</code>) and install it.
-        </li>
-        <li>
-          In Obtainium tap <strong>Add app</strong>, paste{" "}
-          <code>{links.appSource}</code>, switch on{" "}
-          <strong>Include prereleases</strong> and tap <strong>Add</strong>.
-        </li>
-        <li>
-          Install <code>{apks[0].file}</code> when it offers the files, then
-          open Pesa Clarity and allow SMS.
-        </li>
-      </ol>
-      <p>
-        Pesa Clarity reads messages only from the accounts you pick, and only on
-        your phone.
-      </p>
-
-      <h2 id="iphone">On iPhone</h2>
-      <p>
-        Pesa Clarity is not on the App Store yet (publishing there costs money,
-        which <a href={withBase("/sponsor/")}>sponsorship</a> pays for), and
-        iPhones only install apps signed by Apple or by you. You can sign a test
-        build with your own Apple ID, for free. It then works for 7 days at a
-        time. Installing with SideStore or AltStore works again on the newest
-        test build.
-      </p>
-      <ol>
-        <li>
-          Set up <a href={iphoneTools.sideStore}>SideStore</a> on the iPhone,
-          following its guide. You need a computer once, to pair the phone.
-          <a href={iphoneTools.altStore}>AltStore</a> works too, with a computer
-          on the same Wi-Fi.
-        </li>
-        <li>
-          In SideStore open <strong>Sources</strong>, tap <strong>+</strong>
-          and add <code>{downloads.iosSource}</code>. Pesa Clarity shows up; tap{" "}
-          <strong>Get</strong> and sign in with your Apple ID. No source?
-          Download the <a href={downloads.ios}>iPhone test build</a> in Safari
-          and open it from <strong>My Apps</strong> › <strong>+</strong>.
-        </li>
-        <li>
-          Open Pesa Clarity. iPhones never let apps read SMS, so tap{" "}
-          <strong>Connect your messages</strong> and set up the Shortcuts
-          automation it shows. Older months come from a statement import.
-        </li>
-      </ol>
-      <p>
-        Every 7 days the app needs signing again. SideStore does it for you over
-        Wi-Fi; with AltStore, keep its computer on the same Wi-Fi with AltServer
-        running. Signing again keeps your data. Sign-in is off on these builds.
-        Have a Mac? You can{" "}
-        <a href={iphoneTools.xcodeSteps}>install it with Xcode</a> instead.
-      </p>
-
-      <h2>Updating</h2>
-      <p>From Google Play, the app updates through Play, like any other app.</p>
-      <p>
-        For the F-Droid build, download the newest file the same way and install
-        it over the app you have. Your data stays. Uninstalling first deletes
-        it, and you would need to allow messages again.
-      </p>
-      <p>
-        On iPhone, SideStore shows <strong>Update</strong> when a new test build
-        is out, if you added the source. Otherwise download the newest file and
-        open it the same way. Either keeps your data.
-      </p>
+      <section id="updating" class="group" aria-labelledby="updating-title">
+        <h2 id="updating-title">Updating</h2>
+        <p>
+          From Google Play, the app updates through Play like any other app, and
+          your data stays.
+        </p>
+        <p>
+          On iPhone, SideStore shows <strong>Update</strong> when a new test
+          build is out, if you added the source. Otherwise, download the newest
+          file and open it the same way. Either way keeps your data.
+        </p>
+      </section>
 
       {changes.length > 0 && release && (
-        <section id="whats-new" aria-labelledby="whats-new-title">
+        <section id="whats-new" class="group" aria-labelledby="whats-new-title">
           <h2 id="whats-new-title">{whatsNew.title(release.version)}</h2>
           <ul class="changes">
             {changes.map((change) => (
@@ -215,31 +129,240 @@ const changes = release?.changes ?? [];
         </section>
       )}
 
-      <h2>Still stuck?</h2>
-      <p>
-        <a href={links.appIssues}>Tell us what your phone shows</a>, with its
-        model and Android version, and we will help.
-      </p>
+      <div class="stuck">
+        <ContactBox
+          title="Still stuck?"
+          body="Tell us what your phone shows, with its model and Android version, and we will help."
+        />
+        <p class="muted">
+          You can also <a href={links.appIssues}>open an issue on GitHub</a>.
+        </p>
+      </div>
+      <details class="fold">
+        <summary>Install without Google Play</summary>
+        <div class="fold-body">
+          <p>
+            The F-Droid build has no Google services. It isn't on F-Droid yet,
+            so you install it from a file, which takes a few minutes and only
+            has to be done once. Most people should use Google Play instead.
+          </p>
+          <section id="download" class="sub" aria-labelledby="download-title">
+            <h3 id="download-title">Download the file</h3>
+            {release && (
+              <p class="muted" data-version={release.version}>
+                Version {release.version}
+                {releaseDay ? `, ${releaseDay}` : ""}.
+                {downloads.testBuild
+                  ? " This is a test build, updated often."
+                  : ""}
+              </p>
+            )}
+            <ul class="apks" role="list">
+              {apks.map((apk) => (
+                <li>
+                  <a class="apk" href={apk.href}>
+                    <span class="apk-label">{apk.label}</span>
+                    <span class="apk-body">{apk.body}</span>
+                    {sizeOf(apk.file) && (
+                      <span class="apk-size number">{sizeOf(apk.file)}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>
+              On an older or Android Go phone, take the one for older phones.
+              Every release is on <a href={links.releases}>GitHub</a>.
+            </p>
+            <p class="muted">
+              If you test builds before they reach Play, use the{" "}
+              <a href={downloads.testerApk}>APK for testers</a>.
+            </p>
+          </section>
+          <section id="allow" class="sub" aria-labelledby="allow-title">
+            <h3 id="allow-title">Allow the install</h3>
+            <div class="prose-steps">
+              <ol>
+                <li>
+                  Open the downloaded file, from the notification or from Files.
+                </li>
+                <li>
+                  If Android says it can't install apps from this source, tap{" "}
+                  <strong>Settings</strong>, switch on{" "}
+                  <strong>Allow from this source</strong>, then go back.
+                </li>
+                <li>
+                  Tap <strong>Install</strong>.
+                </li>
+                <li>
+                  If Play Protect shows a warning, tap{" "}
+                  <strong>More details</strong>, then{" "}
+                  <strong>Install anyway</strong>. Google doesn't know the app
+                  yet because it is new, but its code is open for anyone to
+                  check on <a href={links.star}>GitHub</a>.
+                </li>
+              </ol>
+            </div>
+          </section>
+          <section class="sub" aria-labelledby="restricted-title">
+            <h3 id="restricted-title">If it can't read your messages</h3>
+            <p>
+              On Android 13 and newer, an app installed from a file may not be
+              allowed to read SMS until you say so. If nothing happens, or SMS
+              says <strong>Restricted setting</strong>, do this:
+            </p>
+            <div class="prose-steps">
+              <ol>
+                <li>
+                  Open <strong>Settings</strong>, then <strong>Apps</strong>,
+                  then <strong>Pesa Clarity</strong>.
+                </li>
+                <li>
+                  Tap <strong>⋮</strong> at the top right, then{" "}
+                  <strong>Allow restricted settings</strong>, and confirm with
+                  your PIN or fingerprint. On some phones the ⋮ menu is at the
+                  bottom of App info.
+                </li>
+                <li>
+                  Open <strong>Permissions</strong>, then <strong>SMS</strong>,
+                  and choose <strong>Allow</strong>.
+                </li>
+                <li>
+                  Back in the app, tap <strong>I have allowed it</strong>, then
+                  scan your messages.
+                </li>
+              </ol>
+            </div>
+            <h4 id="xiaomi">Xiaomi, Redmi and POCO phones</h4>
+            <p>
+              These phones often have no{" "}
+              <strong>Allow restricted settings</strong> option, and SMS shows{" "}
+              <strong>App was denied access</strong>. Get the app from Google
+              Play, or install the F-Droid build through Obtainium, a free,
+              open-source app store that takes the app straight from our
+              releases. Apps it installs aren't restricted, and it keeps Pesa
+              Clarity up to date.
+            </p>
+            <div class="prose-steps">
+              <ol>
+                <li>
+                  Uninstall Pesa Clarity if you already installed it from a
+                  file.
+                </li>
+                <li>
+                  Download <a href={links.obtainium}>Obtainium</a> (the file
+                  ending <code>arm64-v8a-release.apk</code>) and install it.
+                </li>
+                <li>
+                  In Obtainium tap <strong>Add app</strong>, paste{" "}
+                  <code>{links.appSource}</code>, switch on{" "}
+                  <strong>Include prereleases</strong> and tap{" "}
+                  <strong>Add</strong>.
+                </li>
+                <li>
+                  Install <code>{apks[0].file}</code> when it offers the files,
+                  then open Pesa Clarity and allow SMS.
+                </li>
+              </ol>
+            </div>
+          </section>
+          <section class="sub" aria-labelledby="fold-update-title">
+            <h3 id="fold-update-title">Updating the F-Droid build</h3>
+            <p>
+              For the F-Droid build, download the newest file the same way and
+              install it over the app you have, and your data stays.
+              Uninstalling first deletes your data, and you would need to allow
+              messages again.
+            </p>
+          </section>
+        </div>
+      </details>
     </div>
-  </article>
+  </section>
 </Base>
 
 <style>
-  .install-page {
-    padding-block: var(--space-7) var(--space-8);
-  }
-
-  h2 {
+  .play {
     margin-top: var(--space-6);
   }
 
-  .play {
-    margin-block: var(--space-4) var(--space-5);
+  .install-body {
+    border-top: 0;
+    padding-top: var(--space-6);
   }
 
-  ol li,
+  .install-page > * {
+    max-width: 48rem;
+  }
+
+  .group {
+    margin-top: var(--space-8);
+  }
+
+  .group:first-child {
+    margin-top: 0;
+  }
+
+  .group h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .group h3 {
+    margin-top: var(--space-6);
+  }
+
+  .prose-steps {
+    margin-block: var(--space-4);
+  }
+
+  /* Long addresses (the Obtainium and SideStore sources) wrap on phones. */
+  .prose-steps li {
+    min-width: 0;
+  }
+
+  .install-page code {
+    overflow-wrap: anywhere;
+  }
+
   .changes li {
     margin-block: var(--space-2);
+  }
+
+  .stuck {
+    margin-top: var(--space-8);
+  }
+
+  /* The file install, folded away at the bottom for the few who need it. */
+  .fold {
+    margin-top: var(--space-7);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .fold summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+    padding-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .fold-body {
+    padding-top: var(--space-4);
+  }
+
+  .sub {
+    margin-top: var(--space-6);
+  }
+
+  .sub h3 {
+    font-size: var(--text-lg);
+  }
+
+  .sub h4 {
+    margin-top: var(--space-5);
   }
 
   .apks {
