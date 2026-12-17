@@ -13,42 +13,42 @@ export const helpTopics: readonly HelpTopic[] = [
   {
     id: "getting-started",
     title: "Getting started",
-    body: "Setting up, which download to pick, finding your way and currencies.",
+    body: "How to set it up, which download to pick, how to find your way around and how currencies work.",
   },
   {
     id: "reading-messages",
     title: "Reading your messages",
-    body: "Which messages it reads, iPhone, statements and Messages to check.",
+    body: "Which messages the app reads, how it works on iPhone, importing statements and the messages it asks you to check.",
   },
   {
     id: "ask",
     title: "Ask",
-    body: "Questions about your money, answered on your phone.",
+    body: "Ask a question about your money and get the answer worked out on your phone.",
   },
   {
     id: "spaces",
     title: "Spaces",
-    body: "Personal, business, household and more, each kept apart.",
+    body: "Keep personal, business, household and other money apart, each in its own Space.",
   },
   {
     id: "business",
     title: "Business",
-    body: "Selling, stock, people who owe you and closing the day.",
+    body: "Record sales, keep track of stock and people who owe you, and close the day.",
   },
   {
     id: "backups",
     title: "Backups and restore",
-    body: "Backups only you can open, and moving to a new phone.",
+    body: "Make backups only you can open, and move everything to a new phone.",
   },
   {
     id: "privacy-controls",
     title: "Privacy controls",
-    body: "App lock, Help improve the app, Firefly III and deleting your data.",
+    body: "Lock the app, choose whether to help improve it, connect Firefly III and delete your data.",
   },
   {
     id: "wrong-amount",
     title: "Fixing a wrong amount",
-    body: "When an amount, payee or balance looks wrong.",
+    body: "What to do when an amount, a payee or a balance looks wrong.",
   },
 ];
 

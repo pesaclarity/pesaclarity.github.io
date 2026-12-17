@@ -199,7 +199,7 @@ const tree = `<ul class="nav-tree">${nav
   @media (min-width: 62rem) {
     .article-nav {
       position: sticky;
-      top: 6rem;
+      top: calc(var(--header-h) + var(--space-5));
       align-self: start;
       max-height: calc(100vh - 7rem);
       overflow-y: auto;
@@ -330,12 +330,19 @@ const tree = `<ul class="nav-tree">${nav
     align-items: center;
     min-height: var(--size-touch-target);
     color: var(--color-text-muted);
+    font-weight: 600;
   }
 
+  .crumbs a:hover {
+    color: var(--color-text);
+  }
+
+  /* The same title as every other inner page (see .page-head). */
   h1 {
     font-size: var(--text-2xl);
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    margin-bottom: var(--space-4);
   }
 
   .article :global(.lead) {
@@ -402,7 +409,7 @@ const tree = `<ul class="nav-tree">${nav
     .article-toc {
       display: block;
       position: sticky;
-      top: 6rem;
+      top: calc(var(--header-h) + var(--space-5));
       align-self: start;
       max-height: calc(100vh - 7rem);
       overflow-y: auto;

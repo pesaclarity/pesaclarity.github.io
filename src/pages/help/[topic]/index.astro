@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
 import ContactBox from "../../../components/ContactBox.astro";
 import { withBase } from "../../../lib/paths";
 import { helpTopics, type HelpTopic } from "../../../data/help";
@@ -20,61 +21,66 @@ const { topic } = Astro.props;
 const articles = (await helpArticles()).filter(
   (a) => partsOf(a).topic === topic.id,
 );
+const others = helpTopics.filter((t) => t.id !== topic.id);
 ---
 
 <Base title={`${topic.title} · Help`} description={topic.body}>
-  <section class="page-hero" aria-labelledby="page-title">
-    <div class="container">
-      <nav aria-label="Breadcrumb" class="crumbs">
-        <a href={withBase("/help/")}>Help</a>
-      </nav>
-      <h1 id="page-title">{topic.title}</h1>
-      <p class="lead">{topic.body}</p>
-    </div>
-  </section>
+  <PageHead
+    crumbs={[{ href: withBase("/help/"), label: "Help" }]}
+    title={topic.title}
+    lead={topic.body}
+  />
 
   <section class="section topic" aria-labelledby="articles-title">
     <div class="container">
       <h2 id="articles-title" class="visually-hidden">
-        Articles
+        Guides
       </h2>
       {articles.length > 0 ? (
         <ul class="article-list" role="list">
           {articles.map((a) => (
-            <li>
+            <li class="rise-in">
               <a class="link-card" href={articleUrl(a)}>
                 <h3>{a.data.title}</h3>
                 <p>{a.data.description}</p>
+                <span class="link-card-foot">Read the guide →</span>
               </a>
             </li>
           ))}
         </ul>
       ) : (
         <p class="empty">
-          Articles for this topic are on their way. Until then, the{" "}
+          Guides for this topic are on their way. Until then, the{" "}
           <a href={withBase("/help/#common-questions")}>common questions</a> may
-          answer yours, or write to us.
+          answer yours, or you can write to us.
         </p>
       )}
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="others-title">
+    <div class="container">
+      <h2 id="others-title" class="section-title">
+        Other topics
+      </h2>
+      <ul class="chips" role="list">
+        {others.map((t) => (
+          <li>
+            <a href={withBase(`/help/${t.id}/`)}>{t.title}</a>
+          </li>
+        ))}
+      </ul>
       <div class="contact">
-        <ContactBox title="Still stuck? Contact us" level={2} />
+        <ContactBox title="Still stuck? Write to us" level={2} />
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .crumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-touch-target);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
   .topic {
     border-top: 0;
-    padding-block-start: var(--space-7);
+    padding-top: var(--space-6);
   }
 
   .article-list {
@@ -92,9 +98,38 @@ const articles = (await helpArticles()).filter(
 
   .empty {
     font-size: var(--text-lg);
+    max-width: 40rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+  }
+
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    text-decoration: none;
+  }
+
+  .chips a:hover {
+    border-color: var(--color-text-muted);
   }
 
   .contact {
     margin-top: var(--space-7);
+    max-width: 48rem;
   }
 </style>

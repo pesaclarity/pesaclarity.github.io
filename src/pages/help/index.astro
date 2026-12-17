@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
 import Search from "../../components/Search.astro";
 import ContactBox from "../../components/ContactBox.astro";
 import { withBase } from "../../lib/paths";
@@ -16,43 +17,40 @@ const count = (topic: string) =>
   title="Help"
   description="Plain answers about Pesa Clarity, from setting it up to fixing an amount."
 >
-  <section class="page-hero help-hero" aria-labelledby="page-title">
-    <div class="container center">
-      <p class="eyebrow">Help</p>
-      <h1 id="page-title">How can we help?</h1>
-      <p class="lead">
-        Plain answers about the app, from setting it up to fixing an amount.
+  <PageHead
+    eyebrow="Help"
+    title="How can we help?"
+    lead="Search the guides or pick a topic below. Each guide follows the app's own screens and buttons, from setting up to fixing an amount that looks wrong."
+  >
+    <div class="head-search">
+      <Search
+        id="help-search"
+        label="Search help"
+        placeholder='Search help, for example "wrong amount"'
+      />
+      <p class="search-note muted">
+        Search runs in your browser, so nothing you type leaves this page.
       </p>
-      <div class="hero-search">
-        <Search
-          id="help-search"
-          label="Search help"
-          placeholder='Search help, for example "wrong amount"'
-        />
-        <p class="search-note muted">
-          Search runs in your browser. Nothing you type leaves this page.
-        </p>
-      </div>
     </div>
-  </section>
+  </PageHead>
 
   <section class="section topics" aria-labelledby="topics-title">
     <div class="container">
-      <h2 id="topics-title" class="label">
-        Topics
+      <h2 id="topics-title" class="section-title">
+        Browse by topic
       </h2>
-      <ul class="cards cards-4" role="list">
+      <ul class="topic-grid" role="list">
         {helpTopics.map((t) => {
           const n = count(t.id);
           return (
-            <li>
+            <li class="rise-in">
               <a class="link-card" href={withBase(`/help/${t.id}/`)}>
                 <h3>{t.title}</h3>
                 <p>{t.body}</p>
                 <span class:list={["link-card-foot", { soon: n === 0 }]}>
                   {n === 0
                     ? "Articles coming"
-                    : `${n} ${n === 1 ? "article" : "articles"}`}
+                    : `${n} ${n === 1 ? "guide" : "guides"} →`}
                 </span>
               </a>
             </li>
@@ -70,34 +68,39 @@ const count = (topic: string) =>
     data-pagefind-meta="crumb:Help"
     data-pagefind-filter="area:Help"
   >
-    <div class="container split">
-      <h2 id="faq-title" class="label" data-pagefind-meta="title">
+    <div class="container narrow">
+      <h2 id="faq-title" class="section-title" data-pagefind-meta="title">
         Common questions
       </h2>
+      <p class="section-lead">
+        The questions people ask most. The FAQ has the rest.
+      </p>
       <div class="faq-list">
         {topFaqs.map((f, i) => (
-          <details class="faq" open={i === 0}>
+          <details open={i === 0}>
             <summary>{f.q}</summary>
-            {f.a.map((p) => (
-              <p>{p}</p>
-            ))}
+            <div class="answer">
+              {f.a.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
           </details>
         ))}
-        <p class="faq-more">
-          <a href={withBase("/faq/")}>All common questions</a>
-        </p>
       </div>
+      <p class="faq-more">
+        <a href={withBase("/faq/")}>See every question in the FAQ</a>
+      </p>
     </div>
   </section>
 
   <section id="contact" class="section" aria-labelledby="contact-title">
-    <div class="container">
+    <div class="container narrow">
       <h2 id="contact-title" class="visually-hidden">
         Contact us
       </h2>
       <ContactBox
-        title="Still stuck? Contact us"
-        body="Write to us and someone who builds the app will answer. Never send a real message or your PIN."
+        title="Still stuck? Write to us"
+        body="Someone who builds the app will answer. Please never send a real message, a statement or your PIN."
         showAddress
       />
     </div>
@@ -105,17 +108,9 @@ const count = (topic: string) =>
 </Base>
 
 <style>
-  .center {
-    text-align: center;
-  }
-
-  .center .lead {
-    margin-inline: auto;
-  }
-
-  .hero-search {
+  .head-search {
     max-width: 40rem;
-    margin: var(--space-6) auto 0;
+    margin-top: var(--space-6);
   }
 
   .search-note {
@@ -130,10 +125,20 @@ const count = (topic: string) =>
 
   .topics {
     border-top: 0;
+    padding-top: var(--space-6);
   }
 
-  .topics li {
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-4);
     list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+  }
+
+  .topic-grid .link-card {
+    padding: var(--space-5);
   }
 
   .soon {
@@ -141,44 +146,56 @@ const count = (topic: string) =>
     font-weight: 500;
   }
 
+  .narrow > * {
+    max-width: 48rem;
+  }
+
   .faq-list {
-    display: grid;
-    gap: var(--space-3);
+    margin-top: var(--space-5);
   }
 
-  .faq {
-    border-radius: var(--radius-card);
-    background: var(--color-background);
-    border: 1px solid var(--color-border);
+  details {
+    border-top: 1px solid var(--color-border);
   }
 
-  .faq summary {
+  details:last-of-type {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  summary {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: var(--space-4);
-    min-height: 3.5rem;
-    padding: var(--space-3) var(--space-5);
+    min-height: var(--size-touch-target);
+    padding: var(--space-3) 0;
     font-weight: 600;
     cursor: pointer;
     list-style: none;
   }
 
-  .faq summary::-webkit-details-marker {
+  summary::-webkit-details-marker {
     display: none;
   }
 
-  .faq summary::after {
+  summary::after {
     content: "+";
-    flex: none;
     font-size: 1.4rem;
-    font-weight: 400;
     line-height: 1;
-    color: var(--color-brand-link);
+    color: var(--color-text-muted);
   }
 
-  .faq[open] summary::after {
+  details[open] summary::after {
     content: "−";
+  }
+
+  .answer {
+    padding-bottom: var(--space-4);
+  }
+
+  .answer p {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-muted);
   }
 
   .faq-more {
@@ -186,15 +203,12 @@ const count = (topic: string) =>
   }
 
   .faq-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch-target);
     color: var(--color-text);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 0.2em;
-  }
-
-  .faq p {
-    margin: 0;
-    padding: 0 var(--space-5) var(--space-5);
-    color: var(--color-text-muted);
   }
 </style>
