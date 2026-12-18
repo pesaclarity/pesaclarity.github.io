@@ -34,7 +34,8 @@ const Wrap = link ? "a" : "span";
       height="844"
       alt={s.alt}
       loading={eager ? undefined : "lazy"}
-      decoding="async"
+      fetchpriority={eager ? "high" : undefined}
+      decoding={eager ? undefined : "async"}
     />
     {dark && (
       <img
