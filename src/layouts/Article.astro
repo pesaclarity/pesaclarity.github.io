@@ -80,7 +80,7 @@ const tree = `<ul class="nav-tree">${nav
 <Base title={title} description={description}>
   <slot name="bar" />
   <div class="wrap article-grid">
-    <aside class="article-nav">
+    <div class="article-nav">
       {/* Phones get a list that opens; wide screens a list that is always
           open. Only one shows, so only one is in the accessibility tree. */}
       <details class="nav-fold">
@@ -95,7 +95,7 @@ const tree = `<ul class="nav-tree">${nav
         </h2>
         <Fragment set:html={tree} />
       </nav>
-    </aside>
+    </div>
 
     <article
       class="article"
@@ -161,12 +161,12 @@ const tree = `<ul class="nav-tree">${nav
     </article>
 
     {toc.length > 0 && (
-      <aside class="article-toc">
+      <div class="article-toc">
         <nav aria-labelledby="toc-title">
           <h2 id="toc-title">On this page</h2>
           <Fragment set:html={tocList} />
         </nav>
-      </aside>
+      </div>
     )}
   </div>
 </Base>
