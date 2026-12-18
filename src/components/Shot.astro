@@ -1,0 +1,59 @@
+---
+/*
+ * One app screen as a figure, with the dark screenshot next to it when there
+ * is one (global.css shows the one that matches the theme). Lazy unless it is
+ * in the first view. `link` wraps the image in a link to the full-size file.
+ */
+import { withBase } from "../lib/paths";
+import { darkScreen } from "../lib/screens";
+import { screens, type ScreenKey } from "../data/site";
+
+interface Props {
+  screen: ScreenKey;
+  caption?: string;
+  /** A bold name before the caption, as on the Screens page. */
+  name?: string;
+  eager?: boolean;
+  link?: boolean;
+  id?: string;
+}
+
+const { screen, caption, name, eager = false, link = false, id } = Astro.props;
+const s = screens[screen];
+const dark = darkScreen(s.file);
+const src = (f: string) => withBase(`/screens/${f}.webp`);
+const Wrap = link ? "a" : "span";
+---
+
+<figure class="screen-frame" id={id}>
+  <Wrap class="screen-image" href={link ? src(s.file) : undefined}>
+    <img
+      class:list={[{ "screen-light": dark }]}
+      src={src(s.file)}
+      width="390"
+      height="844"
+      alt={s.alt}
+      loading={eager ? undefined : "lazy"}
+      decoding="async"
+    />
+    {dark && (
+      <img
+        class="screen-dark"
+        src={src(dark)}
+        width="390"
+        height="844"
+        alt={s.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+    {link && <span class="visually-hidden">(opens the full-size image)</span>}
+  </Wrap>
+  {(caption || name) && (
+    <figcaption>
+      {name && <strong class="screen-name">{name}</strong>}
+      {caption}
+      <slot />
+    </figcaption>
+  )}
+</figure>

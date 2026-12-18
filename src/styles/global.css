@@ -1728,8 +1728,14 @@ details.ruled-details[open] > summary::after {
 }
 
 .screen-row > .screen-frame {
-  flex: 1 1 12.5rem;
+  flex: 1 1 9rem;
   max-width: 300px;
+}
+
+@media (max-width: 30rem) {
+  .screen-row {
+    gap: var(--space-5) var(--space-4);
+  }
 }
 
 .gallery {
@@ -1854,4 +1860,19 @@ a.ruled-title {
 
 .rule-top {
   border-top: 1px solid var(--color-rule);
+}
+
+.screen-image {
+  display: block;
+  color: inherit;
+}
+
+a.screen-image:hover img {
+  border-color: var(--color-rule-strong);
+}
+
+.screen-name {
+  display: block;
+  font-weight: 600;
+  color: var(--color-text);
 }

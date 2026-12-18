@@ -1,181 +1,138 @@
 ---
 /*
- * Every app screen the site has, captioned with what it helps you decide
- * and grouped by Space. Drawn by the app's own screenshot tests with
+ * Screens (design/screens-batch-2.md, 24): every app screen the site has,
+ * grouped by kind of money. Drawn by the app's own screenshot tests with
  * made-up records (README, App screens); the version that drew them is in
- * src/data/screens-source.json. No script: each screen is a figure with an
- * id, so the demo and Features can link straight to one.
+ * src/data/screens-source.json. No script: each screen has an id, so the
+ * demo and other pages can link straight to one. The first row loads at
+ * once and the rest as you scroll.
  */
 import Base from "../layouts/Base.astro";
-import StatusBadge from "../components/StatusBadge.astro";
 import PageHead from "../components/PageHead.astro";
-import SectionNav from "../components/SectionNav.astro";
-import ClosingBand from "../components/ClosingBand.astro";
+import Shot from "../components/Shot.astro";
+import NextStep from "../components/NextStep.astro";
 import { withBase } from "../lib/paths";
-import { darkScreen } from "../lib/screens";
-import { gallery, screens, type Screen } from "../data/site";
+import { gallery, links, screens } from "../data/site";
 import { playBuild } from "../data/product";
 import source from "../data/screens-source.json";
 
-const all = screens as Record<string, Screen>;
 const commitUrl = `https://github.com/pesaclarity/pesaclarity-app/commit/${source.commit}`;
 const count = gallery.reduce((n, g) => n + g.screens.length, 0);
+const version = source.label.replace(/^v/, "");
+
+// The "What it does" page for each group.
+const pageFor: Record<string, { href: string; label: string } | undefined> = {
+  personal: { href: "/features/personal/", label: "Personal money" },
+  "product-sellers": { href: "/features/retail/", label: "For your shop" },
+  "service-businesses": {
+    href: "/features/services/",
+    label: "For your services",
+  },
+  consulting: { href: "/features/services/", label: "For your services" },
+  everywhere: { href: "/features/spaces/", label: "Other spaces" },
+};
 ---
 
 <Base
   title="Screens"
-  description="Every Pesa Clarity screen, captioned with what it helps you decide, for personal money, product sellers, service businesses and consulting. Made-up records only."
+  description="Every Pesa Clarity screen, captioned with what it helps you decide, for personal money, shops, service businesses and consulting. Made-up records only."
 >
   <PageHead
-    eyebrow="Screens"
+    crumbs={[{ href: withBase("/features/"), label: "What it does" }]}
     title="Look around the app"
     lead={`${count} screens, drawn by the app itself with made-up records. Tap any screen to see it full size.`}
   >
-    <p class="source muted">
-      Drawn from{" "}
-      {source.label ? `version ${source.label.replace(/^v/, "")}, ` : ""}
+    <p class="caption source">
+      Drawn from version {version},{" "}
       <a href={commitUrl}>commit {source.commit.slice(0, 7)}</a>. Google Play
       has version {playBuild.version}.
     </p>
+    <nav aria-label="Screens by kind of money">
+      <ul class="section-links">
+        {gallery.map((g) => (
+          <li>
+            <a href={`#${g.id}`}>{g.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </PageHead>
-  <SectionNav
-    label="Screens by Space"
-    items={gallery.map((g) => ({ id: g.id, label: g.title }))}
-  />
 
   {gallery.map((g, gi) => (
     <section
       id={g.id}
-      class:list={["section", { "section-alt": gi % 2 === 0 }]}
+      class:list={["page-section", "screens-group", { band: gi % 2 === 0 }]}
       aria-labelledby={`${g.id}-title`}
     >
-      <div class="container">
-        <h2 id={`${g.id}-title`} class="section-title">
-          {g.title}
-        </h2>
-        <p class="section-lead">{g.lead}</p>
-        <ul class="shots" role="list">
-          {g.screens.map((key, i) => {
-            const s = all[key];
-            const dark = darkScreen(s.file);
-            // The first two screens are in the first view: they load at once.
-            const first = gi === 0 && i < 2;
-            return (
-              <li id={key}>
-                <figure>
-                  <a
-                    class="shot-link"
-                    href={withBase(`/screens/${s.file}.webp`)}
-                  >
-                    <img
-                      class:list={[{ "screen-light": dark }]}
-                      src={withBase(`/screens/${s.file}.webp`)}
-                      width="390"
-                      height="844"
-                      alt={s.alt}
-                      loading={first ? undefined : "lazy"}
-                      decoding="async"
-                    />
-                    {dark && (
-                      <img
-                        class="screen-dark"
-                        src={withBase(`/screens/${dark}.webp`)}
-                        width="390"
-                        height="844"
-                        alt={s.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
-                    <span class="visually-hidden">
-                      (opens the full-size image)
-                    </span>
-                  </a>
-                  <figcaption>
-                    <span class="shot-name">{s.name}</span>
-                    <span class="shot-caption">{s.caption}</span>
-                    <StatusBadge status={s.status ?? "live"} />
-                  </figcaption>
-                </figure>
-              </li>
-            );
-          })}
+      <div class="wrap">
+        <div class="group-head">
+          <h2 id={`${g.id}-title`}>{g.title}</h2>
+          <p>{g.lead}</p>
+          {pageFor[g.id] && (
+            <p class="small">
+              <a href={withBase(pageFor[g.id]!.href)}>
+                What it does: {pageFor[g.id]!.label}
+              </a>
+            </p>
+          )}
+        </div>
+        <ul class="gallery" role="list">
+          {g.screens.map((key, i) => (
+            <li id={key}>
+              <Shot
+                screen={key}
+                name={screens[key].name}
+                caption={screens[key].caption}
+                eager={gi === 0 && i < 2}
+                link
+              />
+            </li>
+          ))}
         </ul>
       </div>
     </section>
   ))}
-  <ClosingBand />
+
+  <NextStep
+    title="See it with your own messages"
+    text="It's free on Google Play, with no ads and no account needed."
+    href={links.play}
+    label="Get it on Google Play"
+    primary
+  />
 </Base>
 
 <style>
   .source {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
+    margin: var(--space-3) 0 0;
   }
 
   .source a {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    color: inherit;
   }
 
-  .shots {
+  .group-head {
+    max-width: var(--width-prose);
+    margin-bottom: var(--space-6);
+  }
+
+  .group-head p {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .gallery {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: var(--space-6) var(--space-5);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   }
 
-  @media (max-width: 30rem) {
-    .shots {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-5) var(--space-3);
-    }
+  .gallery li {
+    scroll-margin-top: calc(var(--header-h) + var(--space-4));
   }
 
-  .shots li {
-    scroll-margin-top: var(--space-6);
-  }
-
-  figure {
-    margin: 0;
-  }
-
-  .shot-link {
-    display: block;
-    border-radius: 1.6rem;
-  }
-
-  .shot-link img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 1.6rem;
-    border: 5px solid var(--color-device);
-    box-shadow: 0 24px 48px -28px var(--color-shadow);
-  }
-
-  :target .shot-link img {
+  .gallery li:target img {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
-  }
-
-  figcaption {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-1);
-    margin-top: var(--space-3);
-  }
-
-  .shot-name {
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
-
-  .shot-caption {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
   }
 </style>
