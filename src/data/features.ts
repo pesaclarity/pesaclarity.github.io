@@ -47,11 +47,11 @@ export const featurePages: readonly FeaturePage[] = [
       screen: "home",
       caption: "Home, with Safe to spend at the top. Sample figures.",
     },
-    rowsTitle: "Eight questions it answers",
+    rowsTitle: "Eleven questions it answers",
     rows: [
       {
         title: "Can I spend today?",
-        body: "One number at the top of Home. If your pay is irregular, bills due before your next money come off it first.",
+        body: "One number at the top of Home. If your pay is irregular, bills due before your next money come off it first. Tap Calculation to see the sum behind it, line by line.",
         where: "Home › Safe to spend today",
         label: "live",
       },
@@ -74,6 +74,12 @@ export const featurePages: readonly FeaturePage[] = [
         label: "live",
       },
       {
+        title: "Does a number look wrong?",
+        body: "Report a total, balance or category that looks off. The report stays on your phone, and Home keeps it in view until you mark it resolved.",
+        where: "Home › Financial health › Report issue",
+        label: "live",
+      },
+      {
         title: "When will I be debt-free?",
         body: "Your Debt-free by date and what to pay off first, with Fuliza counted as a debt. You can keep track of who you lent money to as well.",
         where: "Goals › Debts",
@@ -87,8 +93,20 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "What changed this month?",
-        body: "Spending by category, what changed since last month, and your Financial Health Index.",
+        body: "Spending by category, what changed since last month, fees and Fuliza charges as financial costs, and your Financial Health Index.",
         where: "Insights",
+        label: "live",
+      },
+      {
+        title: "Where is money slipping away?",
+        body: "The same charge twice within minutes, many small withdrawals, Fuliza most months. Each comes with the payments behind it, and only the ones you confirm count as leakage.",
+        where: "Insights › Leakage › Review",
+        label: "live",
+      },
+      {
+        title: "How much goes on needs?",
+        body: "Mark each category as basic needs, secondary needs or luxuries, and Insights splits your spending that way.",
+        where: "Settings › Space settings › Spending priorities",
         label: "live",
       },
       {
@@ -105,6 +123,10 @@ export const featurePages: readonly FeaturePage[] = [
         caption: "Plan: tick a bill off when it's paid.",
       },
       { screen: "debts", caption: "Debts: your Debt-free by date." },
+      {
+        screen: "issueSheet",
+        caption: "Report a number that looks wrong. It stays on your phone.",
+      },
     ],
     next: {
       title: "Balance or safe to spend?",
@@ -348,12 +370,17 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "Insights",
-        body: "Spending by category, what changed since last month, and how long your money will last.",
+        body: "Spending by category, what changed since last month, how long your money will last, and what fees and Fuliza cost you.",
         label: "live",
       },
       {
         title: "Your week",
         body: "A short weekly check-in, including days you spent nothing.",
+        label: "live",
+      },
+      {
+        title: "Leakage review",
+        body: "Rules flag possible leaks, such as a charge paid twice. You see the evidence and confirm or dismiss each one. Nothing counts until you confirm it.",
         label: "live",
       },
       {
@@ -368,7 +395,7 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "Financial Health Index",
-        body: "A score from how you spend, save, borrow and plan, with bands for Coping and Healthy. Its thresholds are early and will be tuned.",
+        body: "A score from how you spend, save, borrow and plan, with bands for Coping and Healthy, under Financial health in Insights. Confirmed leakage counts against it. Its thresholds are early and will be tuned.",
         label: "live",
       },
       {

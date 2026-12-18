@@ -15,6 +15,8 @@ Each account's balance comes from its messages. When the balance one message rep
 
 Both open **Balance check**. It says how many things there are to fix, and lists the accounts that already match.
 
+Home only judges each account on its latest message. Older differences are listed apart, under **Lineage gaps**, and don't change today's balance.
+
 ## Fix it
 
 1. Each gap shows its likely reason, such as **Counted twice**, **Might be in the wrong account** or **Unexplained difference**.
@@ -30,3 +32,13 @@ If a message is still waiting in **Messages to check**, the gap may be that mess
 A correction is not income or spending, so it never changes your plan, insights or tax.
 
 Until you add what is missing or add a correction, the gap is kept as not yet sorted, so the balance still matches the message.
+
+## Report a number that looks wrong
+
+In the Personal space, if a total, balance or category looks wrong and you can't find why, report it.
+
+1. On **Home**, under **Financial health**, tap **Report** next to **Report issue**. Or tap **Calculation** on the Safe to spend card, then **Report issue**.
+2. Choose what looks wrong, such as **Money out** or **Account balance**, and the account.
+3. Add what you expected and a note if you like, then tap **Report**.
+
+The report stays on your phone. Home shows **Open issues** until you tap **Resolved**. **Verified** means the app has since reconciled the account from its messages.

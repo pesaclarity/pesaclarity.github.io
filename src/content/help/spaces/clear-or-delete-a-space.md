@@ -1,7 +1,7 @@
 ---
 title: "Clear or delete a space"
 description: "Clear a space's records and keep its settings, or delete the space. Either way you can keep a locked copy for 30 days."
-order: 3
+order: 4
 updated: 2026-12-18
 appVersion: 0.7.0
 ---
