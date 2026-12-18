@@ -1,0 +1,328 @@
+---
+/*
+ * What it does (design/screens-batch-1.md, 2): routes to the page for each
+ * kind of money, the banks and wallets it reads, what works in every space,
+ * what it doesn't do, and what each label means. The old section anchors
+ * (#personal, #product-sellers, #service-businesses, #consulting,
+ * #other-spaces, #shared, #currencies, #control, #works-with) still land on
+ * the matching row.
+ */
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import StatusLabel from "../../components/StatusLabel.astro";
+import NextStep from "../../components/NextStep.astro";
+import { withBase } from "../../lib/paths";
+import { featurePages, type FeatureLabel } from "../../data/features";
+import {
+  coverageLabel,
+  doesNot,
+  playBuild,
+  providers,
+} from "../../data/product";
+import { links } from "../../data/site";
+
+// Old anchors on this page, kept on the row that replaced each section.
+const anchors: Record<string, readonly string[]> = {
+  personal: ["personal"],
+  retail: ["product-sellers"],
+  services: ["service-businesses", "consulting"],
+  spaces: ["other-spaces"],
+  intelligence: ["intelligence"],
+};
+
+// What works the same in every space.
+const everywhere: readonly {
+  id?: string;
+  title: string;
+  body: string;
+  href?: string;
+  label: FeatureLabel;
+}[] = [
+  {
+    id: "currencies",
+    title: "Many currencies",
+    body: "Pick the currency you count in. Each payment keeps the currency its message shows, with your base amount under it, and two accounts at one bank, such as KES and USD, stay apart.",
+    href: "/help/getting-started/currencies/",
+    label: "live",
+  },
+  {
+    id: "shared",
+    title: "Share a space",
+    body: "Run a household or savings group together. Changes travel as encrypted files you send each other, with no server in the middle.",
+    href: "/features/spaces/#sharing",
+    label: "live",
+  },
+  {
+    id: "control",
+    title: "App lock",
+    body: "A PIN or your fingerprint, a time to lock after, and balances hidden on open.",
+    href: "/help/privacy-controls/app-lock/",
+    label: "live",
+  },
+  {
+    title: "Encrypted backups",
+    body: "Back up to a .pcbackup file in a folder you choose, and restore it on a new phone. Only you can open it.",
+    href: "/help/backups/set-up-backups/",
+    label: "live",
+  },
+  {
+    title: "Back up to Google Drive",
+    body: "The app shows it as coming soon.",
+    label: "planned",
+  },
+  {
+    title: "Export",
+    body: "Your transactions as CSV, Excel or PDF, from Activity.",
+    label: "live",
+  },
+  {
+    title: "Send to Firefly III",
+    body: "Off unless you set it up. Transactions go from your phone to the Firefly III server you run.",
+    href: "/help/privacy-controls/send-to-firefly-iii/",
+    label: "live",
+  },
+  {
+    title: "Delete all your data",
+    body: "From Spaces, at any time, or clear one space, all of it or a date range.",
+    href: "/help/privacy-controls/delete-all-your-data/",
+    label: "live",
+  },
+  {
+    title: "Your look",
+    body: "Light or dark, and underlined or boxed text fields, in Settings › Appearance. A business can also put its own cover and colours on reports.",
+    label: "live",
+  },
+];
+
+const labels: readonly { status: FeatureLabel; body: string }[] = [
+  { status: "live", body: "In the version you get from Google Play today." },
+  {
+    status: "testing",
+    body: "In test builds on GitHub, not yet on Google Play.",
+  },
+  {
+    status: "planned",
+    body: "Being built, or shown in the app as coming soon.",
+  },
+  { status: "android", body: "Works on Android phones, not iPhone." },
+  {
+    status: "estimate",
+    body: "A figure to check with someone else, such as KRA.",
+  },
+];
+---
+
+<Base
+  title="What it does"
+  description="What Pesa Clarity does for personal money, shops, service businesses, households and savings groups, with each feature marked as on Google Play, in testing or planned."
+>
+  <PageHead
+    title="What Pesa Clarity does"
+    lead="It answers everyday money questions from the messages already on your phone. Choose the kind of money you manage to see what it does for you."
+  >
+    <ul class="ruled ruled-question routes">
+      {featurePages.map((p) => {
+        const [first, ...more] = anchors[p.slug];
+        return (
+          <li class="ruled-link" id={first}>
+            {more.map((id) => (
+              <span id={id} />
+            ))}
+            <a href={withBase(`/features/${p.slug}/`)}>
+              <span class="ruled-title">{p.name}</span>
+              <span class="ruled-detail">{p.summary}</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="caption routes-note">
+      Everything is in the Google Play version ({playBuild.version}) unless it's
+      marked otherwise.
+    </p>
+  </PageHead>
+
+  <section
+    id="works-with"
+    class="page-section band"
+    aria-labelledby="works-title"
+  >
+    <div class="wrap">
+      <h2 id="works-title">Banks and wallets</h2>
+      <p class="lead">
+        You pick the ones you use, and only their messages are read. If a
+        message is worded in a way the app hasn't seen, it goes to Messages to
+        check, and once you confirm it the app reads that wording on its own.
+      </p>
+      <div class="table-scroll">
+        <table class="ruled-table stacked">
+          <caption class="visually-hidden">
+            What the app reads from each bank and wallet
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              <th scope="col">What it reads on its own</th>
+              <th scope="col">How much</th>
+            </tr>
+          </thead>
+          <tbody>
+            {providers.map((p) => (
+              <tr>
+                <th scope="row">
+                  {p.name}
+                  <span class="kind">{p.kind}</span>
+                </th>
+                <td data-label="What it reads">
+                  {p.reads}
+                  {p.note && <span class="kind">{p.note}</span>}
+                </td>
+                <td data-label="How much">
+                  {p.status === "live" ? (
+                    coverageLabel[p.coverage]
+                  ) : (
+                    <StatusLabel status={p.status} />
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="after-table">
+        <p>
+          In the Google Play version you can also import M-Pesa statement PDFs
+          to fill in past months, and bank statements are planned. The{" "}
+          <a href={withBase("/analyse/")}>statement analyser</a> on this site
+          reads KCB statements too, in your browser, and uploads nothing.
+        </p>
+        <p>
+          If your bank is missing, you can{" "}
+          <a href={links.parsers}>add its message rules</a> or send us made-up
+          examples of its messages.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="everywhere-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="everywhere-title">In every space</h2>
+        <p>
+          Each space keeps its own encrypted records. These work the same in all
+          of them, and you choose what leaves your phone.
+        </p>
+        <p>
+          <a href={withBase("/privacy/")}>What leaves your phone</a>
+        </p>
+      </div>
+      <ul class="ruled">
+        {everywhere.map((e) => (
+          <li id={e.id}>
+            {e.href ? (
+              <a class="ruled-title" href={withBase(e.href)}>
+                {e.title}
+              </a>
+            ) : (
+              <span class="ruled-title">{e.title}</span>
+            )}
+            <span class="ruled-detail">{e.body}</span>
+            {e.label !== "live" && (
+              <span class="ruled-end">
+                <StatusLabel status={e.label} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="not-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="not-title">What it doesn't do</h2>
+        <p>Saying what the app can't do matters as much as what it can.</p>
+      </div>
+      <ul class="ruled">
+        {doesNot.map((d) => (
+          <li>
+            <span class="ruled-title plain">{d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="labels" class="page-section" aria-labelledby="labels-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="labels-title">How we label each feature</h2>
+        <p>
+          Every feature on these pages carries one of these labels, so you know
+          what you'll get today.
+        </p>
+        <p>
+          <a href={withBase("/screens/")}>See every screen</a>
+        </p>
+      </div>
+      <ul class="ruled">
+        {labels.map((l) => (
+          <li>
+            <span class="ruled-title">
+              <StatusLabel status={l.status} />
+            </span>
+            <span class="ruled-detail">{l.body}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <NextStep
+    title="Start with your own money"
+    text="Most people start with Personal money, then add a space for a shop or a group."
+    href={links.play}
+    label="Get it on Google Play"
+    primary
+  />
+</Base>
+
+<style>
+  .routes {
+    margin-top: var(--space-7);
+  }
+
+  .routes li {
+    scroll-margin-top: calc(var(--header-h) + var(--space-4));
+  }
+
+  .routes-note {
+    margin-top: var(--space-4);
+  }
+
+  .kind {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .after-table {
+    max-width: var(--width-prose);
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .after-table a {
+    color: var(--color-text);
+  }
+
+  .plain {
+    font-weight: 400;
+  }
+</style>

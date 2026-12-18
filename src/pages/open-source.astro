@@ -1,0 +1,136 @@
+---
+/*
+ * Open source (design/screens-batch-2.md, 16): the parts of Pesa Clarity in
+ * plain words, for people who don't write code. Each licence comes from the
+ * repository list in the developer docs (src/content/docs/app/repositories.md)
+ * and the app's README; change them together.
+ */
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/paths";
+import { links } from "../data/site";
+
+const parts = [
+  {
+    name: "The app",
+    repo: links.appSource,
+    text: "The Flutter app for Android and iPhone: personal money, spaces, the business side, backups and the review inbox.",
+    licence: "AGPL-3.0",
+  },
+  {
+    name: "ujumbe, the message readers",
+    repo: links.parsers,
+    text: "One parser pack per bank or wallet, each with made-up sample messages. Adding your bank starts here.",
+    licence: "Apache-2.0",
+  },
+  {
+    name: "rayo, the engine",
+    repo: `${links.github}/rayo`,
+    text: "Runs the app's models on the phone, in plain C, with no Google code.",
+    licence: "AGPL-3.0, with a linking exception",
+  },
+  {
+    name: "akili, the models",
+    repo: `${links.github}/pesaclarity-ml`,
+    text: "The categoriser, the message reader and Ask's reader and writer, with their privacy limits.",
+    licence: "AGPL-3.0; the app's weights CC BY-SA 4.0",
+  },
+  {
+    name: "ngome, the server",
+    repo: `${links.github}/pesaclarity-backend`,
+    text: "Sign-in, the encrypted backup vault and the signed update check.",
+    licence: "AGPL-3.0",
+  },
+  {
+    name: "This website",
+    repo: links.webSource,
+    text: "A static site with no analytics and no cookies.",
+    licence: "AGPL-3.0; text CC BY 4.0",
+  },
+];
+---
+
+<Base
+  title="Open source"
+  description="Every part of Pesa Clarity is open source: the app, the message readers, the on-phone engine, the models, the server and this website."
+>
+  <section class="page-section" aria-labelledby="page-title">
+    <div class="wrap layout-statement">
+      <div>
+        <h1 id="page-title">Built in the open, from the phone up</h1>
+        <p class="lead">
+          Every part of Pesa Clarity is open source: the app, the readers for
+          each bank's messages, the engine that runs its models on the phone,
+          the models themselves, the server and this website.
+        </p>
+        <div class="actions">
+          <a class="btn btn-secondary" href={withBase("/docs/")}>
+            Read the docs
+          </a>
+          <a href={withBase("/contributors/")}>Who builds it</a>
+        </div>
+      </div>
+      <p class="small muted">
+        An app that reads your money messages should be one anyone can check.
+        The name and logo aren't covered by the code's licence, so forks must
+        use a different name and logo, and a copy can't pose as Pesa Clarity.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="parts-title">
+    <div class="wrap">
+      <h2 id="parts-title">How the parts fit</h2>
+      <ul class="ruled">
+        {parts.map((p) => (
+          <li>
+            <a class="ruled-title" href={p.repo}>
+              {p.name}
+            </a>
+            <span class="ruled-detail">{p.text}</span>
+            <span class="ruled-end small muted">{p.licence}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="help-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="help-title">Ways to help</h2>
+        <p>You don't need to write code to help.</p>
+      </div>
+      <ul class="ruled">
+        <li class="ruled-link">
+          <a href={withBase("/docs/parser-packs/write-a-parser-pack/")}>
+            <span class="ruled-title">Add your bank</span>
+            <span class="ruled-detail">
+              Write a parser pack with made-up sample messages
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+        <li class="ruled-link">
+          <a href={links.appIssues}>
+            <span class="ruled-title">Report a bug</span>
+            <span class="ruled-detail">Or a message the app reads wrongly</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+        <li class="ruled-link">
+          <a href={withBase("/docs/contribute/contributing/")}>
+            <span class="ruled-title">Fix something</span>
+            <span class="ruled-detail">Start with the contributing guide</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

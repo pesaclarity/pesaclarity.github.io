@@ -70,148 +70,152 @@ const nav = [
 
   <ol class="demo-steps" role="list">
     {steps.map((s, i) => (
-      <li
-        id={`demo-${s.id}`}
-        class="demo-step"
-        data-demo-step
-        data-safe={s.safe ?? ""}
-        aria-labelledby={`demo-title-${s.id}`}
-      >
-        <div class="device" aria-hidden="true">
-          <div class:list={["screen", { lock: s.view === "messages" }]}>
-            <div class="status-bar">
-              <span>9:41</span>
-              <span class="status-icons">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
+      <li class="demo-step" data-demo-step data-safe={s.safe ?? ""}>
+        <div
+          id={`demo-${s.id}`}
+          class="demo-panel"
+          data-demo-panel
+          aria-labelledby={`demo-title-${s.id}`}
+        >
+          <div class="device" aria-hidden="true">
+            <div class:list={["screen", { lock: s.view === "messages" }]}>
+              <div class="status-bar">
+                <span>9:41</span>
+                <span class="status-icons">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              </div>
 
-            {s.view === "messages" ? (
-              <>
-                <p class="lock-time">9:41</p>
-                <p class="lock-date">Friday 18 December</p>
-                <div class="notifs">
-                  {s.messages?.map((m) => (
-                    <div class="notif">
-                      <span class:list={["notif-icon", { calendar: m.note }]}>
-                        {m.note ? "21" : initials(m.from).slice(0, 1)}
-                      </span>
-                      <div class="notif-text">
-                        <p class="notif-head">
-                          <b>{m.from}</b>
-                          <span>{m.note ? "Reminder" : "now"}</span>
-                        </p>
-                        <p>{m.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <>
-                <div class="app-top">
-                  <span class="chip">Personal ▾</span>
-                </div>
-                <p class="app-title">Home</p>
-                <div class="safe">
-                  <p class="safe-label">Safe to spend today</p>
-                  <p class="safe-amount">KES {s.safe}</p>
-                  <p class="safe-line">{s.perDay}</p>
-                </div>
-
-                <dl class="card summary">
-                  <div>
-                    <dt>In this week</dt>
-                    <dd class="in">{s.week?.in}</dd>
-                  </div>
-                  <div>
-                    <dt>Out this week</dt>
-                    <dd>{s.week?.out}</dd>
-                  </div>
-                  <div>
-                    <dt>Set aside</dt>
-                    <dd>{s.week?.aside}</dd>
-                  </div>
-                </dl>
-
-                {s.bill && (
-                  <div class="block">
-                    <p class="block-head">Coming up</p>
-                    <div class="card">
-                      <div class:list={["row", { "row-new": s.bill.isNew }]}>
-                        <span class="avatar cal">21</span>
-                        <span class="row-text">
-                          <span class="row-name">{s.bill.name}</span>
-                          <span class="row-detail">{s.bill.due}</span>
+              {s.view === "messages" ? (
+                <>
+                  <p class="lock-time">9:41</p>
+                  <p class="lock-date">Friday 18 December</p>
+                  <div class="notifs">
+                    {s.messages?.map((m) => (
+                      <div class="notif">
+                        <span class:list={["notif-icon", { calendar: m.note }]}>
+                          {m.note ? "21" : initials(m.from).slice(0, 1)}
                         </span>
-                        <span class="row-amount">{s.bill.amount}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                <div class="block">
-                  <p class="block-head">Today</p>
-                  <div class="card">
-                    {s.rows?.map((r) => (
-                      <div class:list={["row", { "row-new": r.isNew }]}>
-                        <span class="avatar">{initials(r.name)}</span>
-                        <span class="row-text">
-                          <span class="row-name">{r.name}</span>
-                          <span class="row-detail">{r.detail}</span>
-                        </span>
-                        <span class:list={["row-amount", { in: r.in }]}>
-                          {r.amount}
-                        </span>
+                        <div class="notif-text">
+                          <p class="notif-head">
+                            <b>{m.from}</b>
+                            <span>{m.note ? "Reminder" : "now"}</span>
+                          </p>
+                          <p>{m.body}</p>
+                        </div>
                       </div>
                     ))}
                   </div>
-                </div>
+                </>
+              ) : (
+                <>
+                  <div class="app-top">
+                    <span class="chip">Personal ▾</span>
+                  </div>
+                  <p class="app-title">Home</p>
+                  <div class="safe">
+                    <p class="safe-label">Safe to spend today</p>
+                    <p class="safe-amount">KES {s.safe}</p>
+                    <p class="safe-line">{s.perDay}</p>
+                  </div>
 
-                <div class="tab-bar">
-                  {nav.map((n, k) => (
-                    <span class:list={["tab-item", { on: k === 0 }]}>
-                      <svg viewBox="0 0 20 20" width="16" height="16">
-                        <path d={n.d} />
-                      </svg>
-                      {n.label}
-                    </span>
-                  ))}
-                  <span class="fab">+</span>
-                </div>
-              </>
+                  <dl class="card summary">
+                    <div>
+                      <dt>In this week</dt>
+                      <dd class="in">{s.week?.in}</dd>
+                    </div>
+                    <div>
+                      <dt>Out this week</dt>
+                      <dd>{s.week?.out}</dd>
+                    </div>
+                    <div>
+                      <dt>Set aside</dt>
+                      <dd>{s.week?.aside}</dd>
+                    </div>
+                  </dl>
+
+                  {s.bill && (
+                    <div class="block">
+                      <p class="block-head">Coming up</p>
+                      <div class="card">
+                        <div class:list={["row", { "row-new": s.bill.isNew }]}>
+                          <span class="avatar cal">21</span>
+                          <span class="row-text">
+                            <span class="row-name">{s.bill.name}</span>
+                            <span class="row-detail">{s.bill.due}</span>
+                          </span>
+                          <span class="row-amount">{s.bill.amount}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div class="block">
+                    <p class="block-head">Today</p>
+                    <div class="card">
+                      {s.rows?.map((r) => (
+                        <div class:list={["row", { "row-new": r.isNew }]}>
+                          <span class="avatar">{initials(r.name)}</span>
+                          <span class="row-text">
+                            <span class="row-name">{r.name}</span>
+                            <span class="row-detail">{r.detail}</span>
+                          </span>
+                          <span class:list={["row-amount", { in: r.in }]}>
+                            {r.amount}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="tab-bar">
+                    {nav.map((n, k) => (
+                      <span class:list={["tab-item", { on: k === 0 }]}>
+                        <svg viewBox="0 0 20 20" width="16" height="16">
+                          <path d={n.d} />
+                        </svg>
+                        {n.label}
+                      </span>
+                    ))}
+                    <span class="fab">+</span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          <div class="demo-copy">
+            <p class="step-count">
+              Step {i + 1} of {total}
+            </p>
+            <h3 id={`demo-title-${s.id}`}>{s.title}</h3>
+            <p class="step-body">{s.body}</p>
+            <div class="stat">
+              <p class="stat-label">Safe to spend today</p>
+              <p class="stat-row">
+                <span class:list={["stat-value", { unknown: !s.safe }]}>
+                  {s.safe ? `KES ${s.safe}` : "Not clear yet"}
+                </span>
+                {s.change !== 0 && (
+                  <span class:list={["delta", s.change > 0 ? "up" : "down"]}>
+                    {s.change > 0 ? "+" : "−"}
+                    {fmt(Math.abs(s.change))}
+                  </span>
+                )}
+              </p>
+            </div>
+            {s.screen && (
+              <a
+                class="real-screen"
+                href={withBase(`/screens/#${s.screen.key}`)}
+              >
+                See the real {s.screen.name} screen{" "}
+                <span aria-hidden="true">→</span>
+              </a>
             )}
           </div>
-        </div>
-
-        <div class="demo-copy">
-          <p class="step-count">
-            Step {i + 1} of {total}
-          </p>
-          <h3 id={`demo-title-${s.id}`}>{s.title}</h3>
-          <p class="step-body">{s.body}</p>
-          <div class="stat">
-            <p class="stat-label">Safe to spend today</p>
-            <p class="stat-row">
-              <span class:list={["stat-value", { unknown: !s.safe }]}>
-                {s.safe ? `KES ${s.safe}` : "Not clear yet"}
-              </span>
-              {s.change !== 0 && (
-                <span class:list={["delta", s.change > 0 ? "up" : "down"]}>
-                  {s.change > 0 ? "+" : "−"}
-                  {fmt(Math.abs(s.change))}
-                </span>
-              )}
-            </p>
-          </div>
-          {s.screen && (
-            <a class="real-screen" href={withBase(`/screens/#${s.screen.key}`)}>
-              See the real {s.screen.name} screen{" "}
-              <span aria-hidden="true">→</span>
-            </a>
-          )}
         </div>
       </li>
     ))}
@@ -295,14 +299,14 @@ const nav = [
     gap: var(--space-8);
   }
 
-  .demo-step {
+  .demo-panel {
     display: grid;
     gap: var(--space-6);
     align-items: center;
   }
 
   @media (min-width: 52rem) {
-    .demo-step {
+    .demo-panel {
       grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
       gap: var(--space-8);
     }

@@ -33,16 +33,23 @@ npm run dev       # http://localhost:4321
 public/              favicon, touch icon, Open Graph image, logo SVGs (from pesaclarity/docs)
 public/screens/      app screens, 780 × 1688 WebP (<name>-dark.webp for dark mode), listed in src/data/site.ts
 src/styles/tokens.css  every design token (colours light and dark, type, radii, sizes)
-src/styles/global.css  base styles and shared classes
-src/data/site.ts     links, the support address, feature lists, screens and FAQ
+src/styles/global.css  base styles and the shared classes of the design (design/visual-system.md)
+src/data/product.ts  playBuild (the version on Google Play), the banks and wallets read, what the app does not do
+src/data/features.ts the five "What it does" pages: rows, labels, screens
+src/data/site.ts     links, downloads, the support address and the screens
+src/data/faq.ts      the FAQ; src/data/network.ts: everything the app sends, for Privacy
 src/data/help.ts     help topics; src/data/docs.ts: docs sections
 src/content/help/    help articles, Markdown, one folder per topic
+src/content/learn/   Learn guides, Markdown, with author, checked version and sources
 src/content/docs/    developer docs, copied from the other repositories (do not edit here)
 src/data/changes/    each product's CHANGELOG.md, copied the same way
 src/data/sources.lock.json  the commit each repository was copied from, and file hashes
-src/components/      header, footer, theme switch, search, logo mark
+src/components/      header, footer, theme switch, search, logo mark, and the page parts: PageHead, Shot,
+                     StatusLabel, Notice, NextStep, LeadFigure, SourceNote, Demo
 src/layouts/         Base.astro (page shell: meta, fonts, skip link); Article.astro (help and docs pages)
-src/pages/           index, features, install, help/, docs/, changes/, security, sponsor, privacy, terms, 404, robots.txt
+src/pages/           index, features/ (overview and [slug]), screens, install, privacy, security, faq, help/, learn/,
+                     analyse, docs/, changes/, open-source, about, impact, sponsor, contributors, terms, 404, robots.txt
+design/              the redesign's plans and specs (not built into the site)
 tests/               checks on the built output, the copied sources and the changelog reader
 tool/sources.json    what tool/sync-sources.mjs copies, and from where
 tool/app-screens.*   turns the app's screenshots into public/screens/ (below)
@@ -54,7 +61,7 @@ Design follows [BRAND.md](https://github.com/pesaclarity/docs/blob/main/BRAND.md
 
 `SITE_URL` sets the absolute URL used for canonical links, Open Graph and the sitemap. The domain is not decided yet, so it defaults to `https://pesaclarity.github.io`. See `.env.example`.
 
-Android download buttons point to the app's [Google Play listing](https://play.google.com/store/apps/details?id=com.pesaclarity.app) (`links.play` and `downloads.android` in `src/data/site.ts`) and show the official "Get it on Google Play" badge, kept in `public/brand/google-play-badge.svg` (`src/components/PlayBadge.astro`). Play users install and update the app only from Play. The F-Droid build, the iPhone test build and a small "APK for testers" link on the install page point to GitHub Releases. They use the `test-build` pre-release until the first full release; set `APP_RELEASE_TAG` at build time to a tag such as `v0.2.0`, or `latest`, to change that. When it builds, the site reads that release from the GitHub API and shows its version and date under the buttons (`src/data/release.mjs`); with no network it shows none. The app's APK workflow triggers a rebuild (`repository_dispatch` of type `app-build`) after each build it publishes.
+Android download buttons point to the app's [Google Play listing](https://play.google.com/store/apps/details?id=com.pesaclarity.app) (`links.play` and `downloads.android` in `src/data/site.ts`) and read "Get it on Google Play" as a plain button in the site's own style. Play users install and update the app only from Play. The F-Droid build, the iPhone test build and a small "APK for testers" link on the install page point to GitHub Releases. They use the `test-build` pre-release until the first full release; set `APP_RELEASE_TAG` at build time to a tag such as `v0.2.0`, or `latest`, to change that. When it builds, the site reads that release from the GitHub API and shows its version and date under the buttons (`src/data/release.mjs`); with no network it shows none. The app's APK workflow triggers a rebuild (`repository_dispatch` of type `app-build`) after each build it publishes.
 
 ## App screens
 
@@ -65,9 +72,9 @@ The screens in `public/screens/` come from the app itself. The app's `Screenshot
 **Show only what Google Play has.** The screenshot releases follow the app's `dev` and `main` branches, which can be ahead of the version on Play (`playBuild` in `src/data/product.ts`). Before merging a screens pull request, check that its commit is in the Play version. When it is not, draw the screens from the Play tag instead (Flutter at the version in the app's `tool/check.env`):
 
 ```sh
-git -C pesaclarity-app worktree add ../app-play v0.5.26   # the Play version's tag
+git -C pesaclarity-app worktree add ../app-play v0.7.0   # the Play version's tag
 (cd app-play && flutter pub get && dart run build_runner build --delete-conflicting-outputs && tool/screenshots.sh /tmp/app-screens)
-node tool/app-screens.mjs /tmp/app-screens --label v0.5.26
+node tool/app-screens.mjs /tmp/app-screens --label v0.7.0
 ```
 
 `tool/app-screens.mjs` records the commit (and the label) in `src/data/screens-source.json`, and the Screens page says which version drew them.
@@ -83,7 +90,21 @@ The workflow uses its own `GITHUB_TOKEN`, so Settings › Actions › General mu
 
 ## Help articles
 
-Help articles are Markdown in `src/content/help/<topic>/<article>.md`, with `title`, `description`, `order` and `updated` in the front matter (and optionally an app `screen` from `src/data/site.ts`). Write them from the app's own screens, using the button and screen names the app shows (check them in `pesaclarity-app`'s `lib/`), and only made-up records. The topics are in `src/data/help.ts`. The support address is `support` in `src/data/site.ts`, the only place it is written.
+Help articles are Markdown in `src/content/help/<topic>/<article>.md`, with `title`, `description`, `order` and `updated` in the front matter, optionally an app `screen` from `src/data/site.ts`, and `appVersion` once every step has been checked against that version of the app. The article then says "Checked against version …", and warns when Google Play has moved on. Leave `appVersion` out rather than guess. Write them from the app's own screens, using the button and screen names the app shows (check them in `pesaclarity-app`'s `lib/`), and only made-up records. The topics are in `src/data/help.ts`. The support address is `support` in `src/data/site.ts`, the only place it is written.
+
+## Learn guides
+
+Guides are Markdown in `src/content/learn/<slug>.md`. Besides `title`, `question`, `description` and `updated`, each names its `author` (default "The Pesa Clarity team"), the `appVersion` its sums were checked against, its `sources` (label and link) and a `sourceNote`. The page shows who wrote it, when it was checked, which version and where its figures come from. Every figure is made up and every sum must add up: check them by hand when you change one.
+
+## When Google Play gets a new version
+
+The site describes only what is on Google Play, never what is on `main` or in a test build.
+
+1. Read the version and date from the [Play listing](https://play.google.com/store/apps/details?id=com.pesaclarity.app) and set `playBuild` in `src/data/product.ts`.
+2. Check each claim against the app at that tag (`git -C pesaclarity-app show vX.Y.Z:<path>`): the rows and labels in `src/data/features.ts`, `providers` and `doesNot` in `src/data/product.ts`, `src/data/network.ts`, and the screen names in help articles. A feature in a test build is labelled `testing`, not `live`.
+3. Pin the app's docs and release notes to the tag: `npm run sync -- --pin pesaclarity-app=<commit>`. The release notes page says when its notes are behind Play.
+4. Redraw the screens from the tag (above) when they changed.
+5. Raise `appVersion` only on articles and guides you checked end to end.
 
 ## Docs and release notes
 
@@ -110,7 +131,8 @@ The build is plain static files in `dist/` served from the site root, so any sta
 
 - **Netlify:** import the repository; `netlify.toml` sets the build, Node 24 and security headers, and Netlify's `URL` is used as the site address unless `SITE_URL` is set.
 - **Cloudflare Pages:** build command `npm run build`, output directory `dist`, environment variables `NODE_VERSION=24` and `SITE_URL=<your domain>`.
-- **GitHub Pages (used now):** `.github/workflows/pages.yml` builds and deploys on every push to `main`. It sets `SITE_URL` and `BASE_PATH` from the Pages settings, so the site works at `https://pesaclarity.github.io` (this repository is the organisation's Pages site, served from the root) and moves to a custom domain without code changes. Needs the repository public and Settings > Pages > Source set to "GitHub Actions".
+- **GitHub Pages (used now):** `.github/workflows/pages.yml` builds and deploys on every push to `main`. It sets `SITE_URL` and `BASE_PATH` from the Pages settings, so the site works at `https://pesaclarity.github.io` (this repository is the organisation's Pages site, served from the root) and moves to a custom domain without code changes. Needs the repository public and Settings > Pages > Source set to "GitHub Actions". GitHub Pages ignores `netlify.toml`, so the security headers there, the Content-Security-Policy included, are not sent; the site loads nothing from other servers either way.
+- **Rolling back:** revert the merge commit on `main` and push; the Pages workflow deploys the previous site in a few minutes. To put back a past deploy at once, open that run in Actions › Deploy to GitHub Pages and choose Re-run all jobs; it builds and deploys the same commit again. The next push to `main` replaces it.
 
 Most hosts serve `404.html` for missing paths automatically.
 

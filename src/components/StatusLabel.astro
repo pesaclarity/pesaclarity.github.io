@@ -1,0 +1,22 @@
+---
+/*
+ * Whether a feature is on Google Play, in testing or planned, or another
+ * label in words (Android only, Estimate). The mark is decoration; the word
+ * carries the meaning.
+ */
+import { statusLabel, type Status } from "../data/product";
+
+type Extra = "android" | "estimate";
+interface Props {
+  status: Status | Extra;
+}
+
+const { status } = Astro.props;
+const words: Record<Status | Extra, string> = {
+  ...statusLabel,
+  android: "Android only",
+  estimate: "Estimate",
+};
+---
+
+<span class:list={["status", `status-${status}`]}>{words[status]}</span>

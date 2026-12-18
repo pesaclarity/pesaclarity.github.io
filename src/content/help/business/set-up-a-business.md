@@ -2,7 +2,7 @@
 title: "Set up a business space"
 description: "A business space has its own tabs for selling, cash, customers and stock. Tell it what you sell and what the business has today, and the records start right."
 order: 1
-updated: 2026-11-19
+updated: 2026-12-18
 screen: today
 screenCaption: "Today in a business space, with sales by how people paid. All records are made up."
 ---
@@ -22,7 +22,7 @@ If you skip this, Home shows **Set up your business records** until it is done.
 ## What each choice gives you
 
 - **Products**: selling by item, stock and restocking, customers and suppliers, and profit.
-- **Services**: clients, contracts and rates, hours, invoices, income and costs, and Pay yourself. No stock. The tabs are **Today**, **Clients**, **Time**, **Invoices** and **Insights**. Consultants find the timesheet, engagements and invoice packages under **Time › Timesheet and invoices**.
+- **Services**: clients, contracts and rates, hours, invoices, income and costs, and Pay yourself. No stock. The tabs are **Home**, **Clients**, **Work**, **Invoices** and **More**. Consultants find the timesheet, engagements and invoice packages under **Work › Timesheet and invoices**.
 - **Both**: everything for products and services, with their profit shown apart.
 
 ## The tabs for products
@@ -39,4 +39,4 @@ Money you take for yourself is not a cost. On **Today**, tap **More ways to reco
 
 ## A late night
 
-If you are open past midnight, set **Profile › Day ends at** to 2, 4 or 6 am. Sales today and **Close the day** then run to that hour.
+If you are open past midnight, set **Settings › Business day** to 2, 4 or 6 am. Sales today and **Close the day** then run to that hour.

@@ -9,7 +9,7 @@ import { withBase } from "../lib/paths";
   strictCsp
 >
   <div
-    class="container analyser"
+    class="wrap analyser"
     data-analyser
     data-worker={withBase("/analyser/worker.mjs")}
     data-install={withBase("/install/")}
@@ -23,17 +23,27 @@ import { withBase } from "../lib/paths";
 
     <section class="an-view an-choose" data-view-choose>
       <div class="an-intro">
-        <p class="eyebrow">Statement analyser</p>
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol>
+            <li>
+              <a href={withBase("/learn/")}>Learn</a>
+            </li>
+          </ol>
+        </nav>
         <h1 class="an-page-title" tabindex="-1">
           See where your money went
         </h1>
-        <p class="page-lead">
+        <p class="lead">
           Open an M-Pesa or KCB statement PDF and see your spending by category,
           your top payees and what you paid in fees.
         </p>
         <p class="an-hint an-get">
           Get your M-Pesa statement from the M-PESA app or by dialling *334#. It
           comes by email with a password. You can open one statement at a time.
+        </p>
+        <p class="an-hint">
+          The app itself imports M-Pesa statements only. KCB statements can be
+          read here, but not yet in the app.
         </p>
       </div>
       <div class="an-start">
@@ -196,9 +206,7 @@ import { withBase } from "../lib/paths";
     }
   }
   .an-page-title {
-    font-size: var(--text-2xl);
-    letter-spacing: -0.04em;
-    line-height: 1.02;
+    font-size: var(--text-h1);
     max-width: 20ch;
     margin: 0 0 var(--space-4);
   }
@@ -224,10 +232,8 @@ import { withBase } from "../lib/paths";
     margin: 0 0 var(--space-5);
   }
   .an-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-rule-strong);
+    padding: var(--space-4) 0;
     margin-bottom: var(--space-4);
   }
   .an-wide {
@@ -235,8 +241,9 @@ import { withBase } from "../lib/paths";
   }
   .an-drop {
     text-align: center;
-    padding-block: var(--space-6);
-    border-style: dashed;
+    padding: var(--space-6) var(--space-5);
+    border: 1px dashed var(--color-control);
+    border-radius: var(--radius-media);
   }
   .an-drop[data-over] {
     border-color: var(--color-brand);

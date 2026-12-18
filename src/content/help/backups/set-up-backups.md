@@ -2,14 +2,15 @@
 title: "Set up encrypted backups"
 description: "Every backup is locked with your passphrase on your phone before it goes anywhere. Save your recovery key, choose where backups go, and back up."
 order: 1
-updated: 2026-11-19
+updated: 2026-12-18
+appVersion: 0.7.0
 ---
 
 Every backup is locked with your passphrase on your phone before it goes anywhere, so only you can open it. Choose a passphrase, save your recovery key, then choose where backups go.
 
 ## Set up backups
 
-1. On **Home**, tap **Profile** at the top right, then **Backup and restore**.
+1. On **Home**, tap **Settings** at the top right, then **Backup and restore**.
 2. Tap **Set up**.
 3. Type a passphrase of at least 8 characters. A short sentence works well. Type it again and tap **Continue**.
 4. The app shows your recovery key. It opens your backups if you forget your passphrase, and it is shown only now. Tap **Save as PDF**, **Print** or **Share as text** to keep a copy somewhere safe.

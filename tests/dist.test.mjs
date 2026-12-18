@@ -111,33 +111,19 @@ for (const { name, html } of pages) {
     assert.equal(inline.length, 1, "one inline script, the theme switch");
     assert.equal(inline[0][1], "", "the theme script has no attributes");
     assert.match(inline[0][2], /data-theme-switch/);
-    // Any other script is the search, the docs' controls, the home demo or
-    // the section bar,
-    // files of this site, each on the pages that use it.
+    // Any other script is the search, the docs' controls, the analyser or
+    // the home demo: files of this site, each on the pages that use it.
     for (const [, attrs, body] of scripts.filter((s) => /\ssrc=/.test(s[1]))) {
       assert.match(
         attrs,
         new RegExp(
-          `src="${base}/_astro/(Search|DocBody|analyse|Demo|SectionNav)[^"]+\\.js"`,
+          `src="${base}/_astro/(Search|DocBody|analyse|Demo)[^"]+\\.js"`,
         ),
       );
       assert.equal(body.trim(), "");
       if (/DocBody/.test(attrs)) assert.match(name, /^docs\/[^/]+\/[^/]+\//);
       else if (/analyse/.test(attrs)) assert.equal(name, "analyse/index.html");
       else if (/Demo/.test(attrs)) assert.equal(name, "index.html");
-      else if (/SectionNav/.test(attrs))
-        assert.ok(
-          [
-            "features/index.html",
-            "screens/index.html",
-            "faq/index.html",
-            "install/index.html",
-            "security/index.html",
-            "privacy/index.html",
-            "terms/index.html",
-          ].includes(name),
-          name,
-        );
       else assert.match(html, /data-search-input/);
     }
     assert.doesNotMatch(html, /\son[a-z]+="/i);
@@ -397,8 +383,11 @@ test("Android downloads go to Google Play, with the Play button", () => {
 
 test("home: the promise, with Android links only to Google Play", () => {
   const home = pages.find((p) => p.name === "index.html").html;
-  assert.match(home, /<h1[^>]*>\s*See where your money goes\./);
-  assert.match(home, /class="play-store/, "the Play button");
+  assert.match(home, /<h1[^>]*>\s*Know what you can spend today/);
+  assert.ok(
+    home.includes(`href="${playListing}">Get it on Google Play<`),
+    "the Play button",
+  );
   // Every link to an app download on the home page goes to the Play listing.
   for (const [, href] of home.matchAll(/href="([^"]+)"/g)) {
     assert.doesNotMatch(href, /\.apk$|\/releases\/download\//, href);
@@ -471,25 +460,36 @@ test("Impact: linked from home and every footer, with honest goals", () => {
     const footer = html.match(/<footer\b[\s\S]*<\/footer>/)?.[0] ?? "";
     assert.ok(footer.includes(link), `${name}: the footer links to it`);
   }
-  assert.match(home, /id="why"/, "the home page has the goals section");
-  for (const html of [impact.html, home]) {
+  for (const html of [impact.html]) {
     assert.match(html, /not endorsed by or affiliated with the United Nations/);
     assert.match(html, /aims to contribute to/);
     assert.doesNotMatch(html, /\bachieves\b/);
   }
-  // The home page names each goal with its number and target.
-  for (const [n, target] of [
-    [1, "1.4"],
-    [8, "8.3"],
-    [10, "10.2"],
-  ]) {
-    assert.match(home, new RegExp(`class="sdg sdg-${n}\\b`), `goal ${n}`);
-    assert.ok(home.includes(`Target ${target}`), `target ${target}`);
+  assert.doesNotMatch(home, /\bachieves\b/);
+  // The Impact page names each goal by its target, in words, not colour.
+  for (const target of ["1.4", "8.3", "10.2"]) {
+    assert.ok(impact.html.includes(`Target ${target}`), `target ${target}`);
   }
   for (const n of [1, 8, 10]) {
     assert.ok(
       impact.html.includes(`href="https://sdgs.un.org/goals/goal${n}"`),
       `goal ${n} cites its page on sdgs.un.org`,
     );
+  }
+});
+
+test("every Learn guide names who wrote it, when it was checked and its sources", () => {
+  const guides = pages.filter((p) =>
+    /^learn\/[^/]+\/index\.html$/.test(p.name),
+  );
+  assert.ok(guides.length >= 3, "the guides are built");
+  for (const { name, html } of guides) {
+    assert.match(html, />By [^<]+</, `${name}: the author`);
+    assert.match(
+      html,
+      />Checked \d{1,2} [A-Z][a-z]+ \d{4}</,
+      `${name}: the date`,
+    );
+    assert.match(html, /id="sources-title"/, `${name}: the sources`);
   }
 });

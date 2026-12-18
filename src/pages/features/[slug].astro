@@ -1,0 +1,197 @@
+---
+/*
+ * One "What it does" page (design/screens-batch-1.md, 3 to 7): the question
+ * the page answers, a screen, ruled rows of what the app does with where to
+ * find it and a label, more screens, and one next step. Copy and evidence
+ * are in src/data/features.ts.
+ */
+import Base from "../../layouts/Base.astro";
+import Shot from "../../components/Shot.astro";
+import StatusLabel from "../../components/StatusLabel.astro";
+import Notice from "../../components/Notice.astro";
+import NextStep from "../../components/NextStep.astro";
+import { withBase } from "../../lib/paths";
+import { featurePages, type FeaturePage } from "../../data/features";
+import source from "../../data/screens-source.json";
+
+export function getStaticPaths() {
+  return featurePages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: FeaturePage;
+}
+
+const { page } = Astro.props;
+const version = source.label.replace(/^v/, "");
+---
+
+<Base title={page.name} description={page.description}>
+  <section class="page-section feature-head" aria-labelledby="page-title">
+    <div class="wrap layout-statement">
+      <div>
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol>
+            <li>
+              <a href={withBase("/features/")}>What it does</a>
+            </li>
+          </ol>
+        </nav>
+        <h1 id="page-title">{page.title}</h1>
+        <p class="lead">{page.lead}</p>
+        {page.tabs && (
+          <p class="small muted">Its tabs are {page.tabs.join(", ")}.</p>
+        )}
+      </div>
+      <Shot screen={page.hero.screen} caption={page.hero.caption} eager />
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="rows-title">
+    <div class="wrap">
+      <h2 id="rows-title">{page.rowsTitle}</h2>
+      <ul class="ruled feature-rows">
+        {page.rows.map((r) => (
+          <li>
+            <span class="ruled-title">{r.title}</span>
+            <span class="ruled-detail">{r.body}</span>
+            {r.where && (
+              <span class="ruled-where">
+                <span class="visually-hidden">In the app: </span>
+                {r.where}
+              </span>
+            )}
+            <span class="ruled-end">
+              <StatusLabel status={r.label} />
+            </span>
+          </li>
+        ))}
+      </ul>
+      {page.slug === "retail" && (
+        <Notice kind="check">
+          <p>
+            Receipts from the app aren't eTIMS tax invoices, and its tax figures
+            are estimates. Check them with KRA before you file.
+          </p>
+        </Notice>
+      )}
+      {page.slug === "spaces" && (
+        <Notice>
+          <p>
+            These spaces use the same tabs as Personal money, with their own
+            categories and summary on Home. There's no tenant list, member
+            register or crop record.
+          </p>
+        </Notice>
+      )}
+    </div>
+  </section>
+
+  {page.shots && (
+    <section class="page-section" aria-label="More screens">
+      <div class="wrap">
+        <div class="screen-row">
+          {page.shots.map((s) => (
+            <Shot screen={s.screen} caption={s.caption} />
+          ))}
+        </div>
+        <p class="caption shots-note">
+          Screens from version {version} with sample figures.{" "}
+          <a href={withBase("/screens/")}>See every screen</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  {page.slug === "spaces" && (
+    <section id="sharing" class="page-section" aria-labelledby="sharing-title">
+      <div class="wrap layout-pair">
+        <div>
+          <h2 id="sharing-title">How sharing works</h2>
+          <p>
+            A household or savings group space can be shared without a server in
+            the middle. Changes travel as encrypted files that members send each
+            other, and each phone keeps its own encrypted copy.
+          </p>
+          <p class="small muted">
+            Members can see the shared space and keep copies. Removing someone
+            stops future updates, but can't erase what's already on their phone.
+          </p>
+        </div>
+        <ol class="steps">
+          <li>
+            The owner invites a member with a QR code or a file, and both check
+            the same safety words.
+          </li>
+          <li>
+            Each member gets a role: owner, treasurer, member or viewer. A
+            savings group can ask for approval before a contribution counts.
+          </li>
+          <li>
+            When someone records something, they send the update file to the
+            others, through any app they already share files with.
+          </li>
+          <li>
+            If two people change the same thing, the later change wins and the
+            other is kept in history.
+          </li>
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {page.slug === "intelligence" && (
+    <section class="page-section" aria-labelledby="cloud-title">
+      <div class="wrap layout-pair">
+        <div>
+          <h2 id="cloud-title">No cloud AI, by design</h2>
+          <p>
+            Your questions, the answers and the records they come from never
+            leave your phone. The models run on rayo, an engine we wrote to run
+            them on phones without Google's libraries, and the code for both is
+            open.
+          </p>
+          <p>
+            <a href={withBase("/docs/ml/")}>How the models are built</a>
+          </p>
+        </div>
+        <Shot screen="insights" caption="Insights: what changed this month." />
+      </div>
+    </section>
+  )}
+
+  <NextStep
+    title={page.next.title}
+    text={page.next.text}
+    href={withBase(page.next.href)}
+    label={page.next.label}
+  />
+</Base>
+
+<style>
+  .feature-head .lead {
+    margin-bottom: var(--space-3);
+  }
+
+  .ruled-where {
+    grid-column: 1;
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+  }
+
+  .feature-rows {
+    margin-top: var(--space-5);
+  }
+
+  .band :global(.notice) {
+    margin-top: var(--space-6);
+  }
+
+  .shots-note {
+    margin-top: var(--space-4);
+  }
+</style>

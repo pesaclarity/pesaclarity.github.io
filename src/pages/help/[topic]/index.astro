@@ -1,8 +1,8 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import PageHead from "../../../components/PageHead.astro";
-import ContactBox from "../../../components/ContactBox.astro";
 import { withBase } from "../../../lib/paths";
+import { links, supportMail } from "../../../data/site";
 import { helpTopics, type HelpTopic } from "../../../data/help";
 import { articleUrl, helpArticles, partsOf } from "../../../lib/help";
 
@@ -31,78 +31,53 @@ const others = helpTopics.filter((t) => t.id !== topic.id);
     lead={topic.body}
   />
 
-  <section class="section topic" aria-labelledby="articles-title">
-    <div class="container">
+  <section class="page-section tight-top" aria-labelledby="articles-title">
+    <div class="wrap">
       <h2 id="articles-title" class="visually-hidden">
-        Guides
+        Articles
       </h2>
-      {articles.length > 0 ? (
-        <ul class="article-list" role="list">
-          {articles.map((a) => (
-            <li class="rise-in">
-              <a class="link-card" href={articleUrl(a)}>
-                <h3>{a.data.title}</h3>
-                <p>{a.data.description}</p>
-                <span class="link-card-foot">Read the guide →</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="empty">
-          Guides for this topic are on their way. Until then, the{" "}
-          <a href={withBase("/help/#common-questions")}>common questions</a> may
-          answer yours, or you can write to us.
-        </p>
-      )}
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-labelledby="others-title">
-    <div class="container">
-      <h2 id="others-title" class="section-title">
-        Other topics
-      </h2>
-      <ul class="chips" role="list">
-        {others.map((t) => (
-          <li>
-            <a href={withBase(`/help/${t.id}/`)}>{t.title}</a>
+      <ul class="ruled articles">
+        {articles.map((a) => (
+          <li class="ruled-link">
+            <a href={articleUrl(a)}>
+              <span class="ruled-title">{a.data.title}</span>
+              <span class="ruled-detail">{a.data.description}</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
           </li>
         ))}
       </ul>
-      <div class="contact">
-        <ContactBox title="Still stuck? Write to us" level={2} />
+    </div>
+  </section>
+
+  <section class="page-section rule-top" aria-labelledby="others-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="others-title">Other topics</h2>
+        <ul class="section-links">
+          {others.map((t) => (
+            <li>
+              <a href={withBase(`/help/${t.id}/`)}>{t.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Still stuck?</h2>
+        <p>
+          <a href={supportMail(`Help: ${topic.title}`)}>Write to us</a> and
+          someone who builds the app answers, or{" "}
+          <a href={links.appIssues}>report a problem on GitHub</a>.
+        </p>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .topic {
-    border-top: 0;
-    padding-top: var(--space-6);
-  }
-
-  .article-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: var(--space-4);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .article-list .link-card {
-    padding: var(--space-5);
-  }
-
-  .empty {
-    font-size: var(--text-lg);
-    max-width: 40rem;
-  }
-
-  .contact {
-    margin-top: var(--space-7);
-    max-width: 48rem;
+  .articles {
+    max-width: var(--width-wide-prose);
   }
 </style>

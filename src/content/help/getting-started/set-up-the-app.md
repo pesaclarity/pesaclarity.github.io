@@ -2,9 +2,10 @@
 title: "Set up the app"
 description: "Setup takes a few minutes: choose your currency, say how money comes to you, tick your accounts and let the app read their messages."
 order: 1
-updated: 2026-11-19
+updated: 2026-12-18
 screen: home
 screenCaption: "Home once setup is done. All records are made up."
+appVersion: 0.7.0
 ---
 
 Setup takes a few minutes. You choose your currency, say how money usually comes to you, tick your accounts and let the app read their messages. You need no account to start.
@@ -28,10 +29,10 @@ From each message the app keeps the amount, date, fee and who you paid, then del
 
 ## Change your answers later
 
-Each answer can be changed in **Profile**, the round button at the top right of Home:
+Each answer can be changed in **Settings**, the round button at the top right of Home:
 
-- **Base currency** for the currency you count in.
-- **How money comes in** for how money comes to you.
-- **My accounts** for which banks and wallets are read.
+- **Currency** for the currency you count in.
+- **Income sources** for how money comes to you.
+- **Accounts** for which banks and wallets are read.
 
 If Android says the SMS setting is restricted, or you use a Xiaomi, Redmi or POCO phone, see [Install](/install/) page.

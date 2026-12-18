@@ -1,5 +1,7 @@
 ---
 import { withBase } from "../lib/paths";
+import StatusLabel from "./StatusLabel.astro";
+import { playBuild } from "../data/product";
 import {
   changeCount,
   changeHtml,
@@ -31,6 +33,21 @@ const pageUrl = withBase(`/changes/${release.product.id}/#${release.anchor}`);
 // release-please links each version to a comparison; hand-written
 // changelogs do not, and keep their own capitals.
 const capital = release.compare !== null;
+// For the app: whether this release is the one on Google Play, or newer.
+const newer = (a: string, b: string) => {
+  const x = a.split(".").map(Number);
+  const y = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return false;
+};
+const onPlay =
+  release.product.id === "app" && release.version !== null
+    ? release.version === playBuild.version
+      ? "live"
+      : newer(release.version, playBuild.version)
+        ? "testing"
+        : undefined
+    : undefined;
 const groupTitle = (t: string) =>
   t || (unreleased ? "Coming" : "First release");
 ---
@@ -41,7 +58,7 @@ const groupTitle = (t: string) =>
   aria-labelledby={`${release.product.id}-${release.anchor}`}
 >
   <div class="release-head">
-    <span class="tag">{release.product.label}</span>
+    <span class="label-text product">{release.product.label}</span>
     <h2 class="number" id={`${release.product.id}-${release.anchor}`}>
       <span class="visually-hidden">{release.product.label}</span>
       {unreleased ? "Next" : release.version}
@@ -49,6 +66,7 @@ const groupTitle = (t: string) =>
     <p class="muted">
       {unreleased ? "Not released yet" : (day ?? "Not tagged on GitHub")}
     </p>
+    {onPlay && <StatusLabel status={onPlay} />}
   </div>
   <div class="release-body">
     {shown.map((g) => (
@@ -92,10 +110,8 @@ const groupTitle = (t: string) =>
   .release {
     display: grid;
     gap: var(--space-4) var(--space-6);
-    padding: var(--space-6);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-large);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-rule);
   }
 
   @media (min-width: 52rem) {
@@ -105,8 +121,17 @@ const groupTitle = (t: string) =>
   }
 
   .release-head h2 {
-    font-size: var(--text-xl);
-    margin: var(--space-3) 0 var(--space-1);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    margin: var(--space-1) 0 var(--space-1);
+  }
+
+  .product {
+    color: var(--color-text-muted);
+  }
+
+  .release-head :global(.status) {
+    margin-top: var(--space-2);
   }
 
   .release-head p {

@@ -1,7 +1,11 @@
 ---
+/*
+ * Learn (design/screens-batch-2.md): each guide as the question it
+ * answers, the statement analyser for people who haven't installed, and
+ * how the guides are written.
+ */
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
-import ClosingBand from "../../components/ClosingBand.astro";
 import { withBase } from "../../lib/paths";
 import { learnArticles, learnUrl } from "../../lib/learn";
 
@@ -13,83 +17,57 @@ const articles = await learnArticles();
   description="Worked examples with made-up figures: balance or safe to spend, setting aside money for bills, and keeping business and household money apart, each tied to the Pesa Clarity screens that do it."
 >
   <PageHead
-    eyebrow="Learn"
     title="Money, worked through"
-    lead="Each guide walks through a real situation with made-up numbers and shows you where to find it in the app. Read them before you install, or whenever a number in the app surprises you."
-  />
-  <section class="section learn-body" aria-label="Guides">
-    <div class="container">
-      <ul class="learn-list" role="list">
-        {articles.map((a, i) => (
-          <li>
-            <a class="link-card" href={learnUrl(a)}>
-              <span class="n number" aria-hidden="true">
-                {i + 1}
-              </span>
-              <span class="q">“{a.data.question}”</span>
-              <span class="t">{a.data.title}</span>
-              <span class="muted">{a.data.description}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="more muted">
-        Looking for steps in the app? See <a href={withBase("/help/")}>Help</a>.
-        Questions about privacy, banks or phones? See{" "}
-        <a href={withBase("/faq/")}>common questions</a>.
-      </p>
+    lead="Each guide works through a real situation with made-up figures, and shows where to find it in the app. Read them before you install, or whenever a number in the app surprises you."
+  >
+    <ul class="ruled ruled-question guides">
+      {articles.map((a) => (
+        <li class="ruled-link">
+          <a href={learnUrl(a)}>
+            <span class="ruled-title">{a.data.question}</span>
+            <span class="ruled-detail">{a.data.title}</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </PageHead>
+
+  <section class="page-section rule-top" aria-label="More ways to learn">
+    <div class="wrap layout-pair">
+      <div>
+        <h2>See where your money went, without installing</h2>
+        <p>
+          Open an M-Pesa or KCB statement in your browser and see money in and
+          out, spending by category, top payees and fees. Nothing is uploaded.
+        </p>
+        <p>
+          <a class="btn btn-secondary" href={withBase("/analyse/")}>
+            Open the statement analyser
+          </a>
+        </p>
+      </div>
+      <div>
+        <h2>How these guides are written</h2>
+        <p>
+          Every guide names who wrote it, the sources for any fee, rate or rule,
+          and when it was last checked. The figures are made up.
+        </p>
+        <p class="small muted">
+          Looking for steps in the app? See{" "}
+          <a href={withBase("/help/")}>Help</a>. Questions about privacy, banks
+          or phones? See the <a href={withBase("/faq/")}>common questions</a>.
+        </p>
+      </div>
     </div>
   </section>
-  <ClosingBand />
 </Base>
 
 <style>
-  .learn-body {
-    padding-top: var(--space-6);
-  }
-
-  .learn-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  @media (min-width: 62rem) {
-    .learn-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .n {
-    display: inline-grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    border: 1px solid var(--color-text-muted);
-    font-weight: 700;
-  }
-
-  .q {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
-  }
-
-  .t {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--text-xl);
-  }
-
-  .more {
+  .guides {
     margin-top: var(--space-7);
-  }
-
-  .more a {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    max-width: var(--width-wide-prose);
   }
 </style>

@@ -1,0 +1,48 @@
+---
+/* What a guide rests on: its sources, or a note that it uses none. */
+interface Props {
+  sources: readonly { label: string; href?: string }[];
+  note?: string;
+}
+
+const { sources, note } = Astro.props;
+---
+
+<aside class="source-note" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  {note && <p>{note}</p>}
+  {sources.length > 0 && (
+    <ul>
+      {sources.map((s) => (
+        <li>{s.href ? <a href={s.href}>{s.label}</a> : s.label}</li>
+      ))}
+    </ul>
+  )}
+</aside>
+
+<style>
+  .source-note {
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .source-note h2 {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 var(--space-2);
+  }
+
+  .source-note p,
+  .source-note ul {
+    margin: 0;
+  }
+
+  .source-note ul {
+    padding-left: 1.1em;
+  }
+</style>

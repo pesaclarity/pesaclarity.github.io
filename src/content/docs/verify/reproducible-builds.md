@@ -5,8 +5,8 @@ section: "verify"
 order: 40
 repo: "pesaclarity-app"
 path: "docs/reproducible-builds.md"
-commit: "588b52d48e380f6f9c3dea847fa229726383a6e6"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/588b52d48e380f6f9c3dea847fa229726383a6e6/docs/reproducible-builds.md"
+commit: "17c19afdf8b52fa573323221501953f43f7956f5"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/17c19afdf8b52fa573323221501953f43f7956f5/docs/reproducible-builds.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/docs/reproducible-builds.md"
 ---
 The spec asks that anyone can confirm a published APK matches this source. F-Droid can then ship our signed APK after rebuilding it and comparing. This page lists what that needs and what currently stands in the way.

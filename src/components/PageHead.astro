@@ -1,25 +1,27 @@
 ---
 /*
- * The opening of an inner page: eyebrow (or a breadcrumb back), title and
- * one line under it. Used on Features, Screens, Learn, FAQ and Help so they
- * all start the same way. Anything extra (a source line, search) goes in
- * the slot.
+ * The opening of an inner page: breadcrumbs, the title and one sentence
+ * under it (design/visual-system.md). Anything extra, such as actions, a
+ * meta line or search, goes in the slot.
  */
 interface Props {
+  /** Retired with direction A; kept so older callers still build. */
   eyebrow?: string;
   crumbs?: readonly { href: string; label: string }[];
   title: string;
   lead?: string;
+  /** "prose" narrows the head to the reading column. */
+  width?: "content" | "prose";
 }
 
-const { eyebrow, crumbs, title, lead } = Astro.props;
+const { crumbs, title, lead, width = "content" } = Astro.props;
 ---
 
 <section class="page-head" aria-labelledby="page-title">
-  <div class="container">
-    {crumbs ? (
-      <nav aria-label="Breadcrumb" class="page-crumbs">
-        <ol role="list">
+  <div class:list={["wrap", { "wrap-prose": width === "prose" }]}>
+    {crumbs && crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol>
           {crumbs.map((c) => (
             <li>
               <a href={c.href}>{c.label}</a>
@@ -27,41 +29,27 @@ const { eyebrow, crumbs, title, lead } = Astro.props;
           ))}
         </ol>
       </nav>
-    ) : (
-      eyebrow && <p class="eyebrow">{eyebrow}</p>
     )}
     <h1 id="page-title">{title}</h1>
-    {lead && <p class="page-lead">{lead}</p>}
+    {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
 </section>
 
 <style>
-  .page-crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-2);
-    list-style: none;
-    margin: 0 0 var(--space-2);
-    padding: 0;
-    font-size: var(--text-sm);
+  .page-head {
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
-  .page-crumbs li::after {
-    content: "›";
-    margin-left: var(--space-2);
-    color: var(--color-text-muted);
+  .page-head h1 {
+    margin-bottom: var(--space-4);
   }
 
-  .page-crumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-touch-target);
-    color: var(--color-text-muted);
-    font-weight: 600;
+  .page-head .lead {
+    margin-bottom: 0;
   }
 
-  .page-crumbs a:hover {
-    color: var(--color-text);
+  .page-head :global(.meta) {
+    margin: var(--space-4) 0 0;
   }
 </style>

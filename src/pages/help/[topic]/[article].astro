@@ -1,6 +1,5 @@
 ---
 import Article from "../../../layouts/Article.astro";
-import ContactBox from "../../../components/ContactBox.astro";
 import { withBase } from "../../../lib/paths";
 import { darkScreen } from "../../../lib/screens";
 import {
@@ -10,7 +9,8 @@ import {
   withBaseHtml,
 } from "../../../lib/content";
 import { helpTopic } from "../../../data/help";
-import { links, screens, type Screen } from "../../../data/site";
+import { links, screens, supportMail, type Screen } from "../../../data/site";
+import { playBuild } from "../../../data/product";
 import {
   articleUrl,
   helpArticles,
@@ -63,6 +63,7 @@ if (screen) {
   html = html.replace("</ol>", `</ol>${figure}`);
 }
 
+const checked = data.appVersion;
 const editUrl = `${links.webSource}/edit/main/src/content/help/${article.id}.md`;
 ---
 
@@ -94,11 +95,25 @@ const editUrl = `${links.webSource}/edit/main/src/content/help/${article.id}.md`
     <h2 id="still-stuck" class="stuck">
       Still stuck?
     </h2>
-    <ContactBox />
-    <p class="updated">
-      <span>Updated {longDate(data.updated)}</span>
-      <a href={editUrl}>Edit this page on GitHub</a>
+    <p>
+      <a href={supportMail(`Help: ${data.title}`)}>Write to us</a> and someone
+      who builds the app answers, or{" "}
+      <a href={links.appIssues}>report a problem on GitHub</a>. Please never
+      send a real message, a statement or your PIN.
     </p>
+    <p class="updated">
+      <span>
+        {checked && `Checked against version ${checked} · `}Updated{" "}
+        {longDate(data.updated)}
+      </span>
+      <a href={editUrl}>Something wrong on this page?</a>
+    </p>
+    {checked && checked !== playBuild.version && (
+      <p class="caption">
+        Google Play has version {playBuild.version}, so some screens may have
+        changed.
+      </p>
+    )}
   </Fragment>
 </Article>
 
@@ -108,7 +123,7 @@ const editUrl = `${links.webSource}/edit/main/src/content/help/${article.id}.md`
   }
 
   .stuck {
-    font-size: var(--text-xl);
+    font-size: 1.25rem;
   }
 
   .updated {
@@ -118,7 +133,7 @@ const editUrl = `${links.webSource}/edit/main/src/content/help/${article.id}.md`
     gap: var(--space-2) var(--space-4);
     margin: var(--space-6) 0 0;
     padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-rule);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }

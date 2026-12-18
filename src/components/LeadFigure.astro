@@ -1,0 +1,26 @@
+---
+/*
+ * The page's one figure, with a label and a caption. Red only when it is the
+ * page's single lead figure and not money out (visual-system.md).
+ */
+interface Props {
+  label: string;
+  value: string;
+  caption?: string;
+  neutral?: boolean;
+}
+
+const { label, value, caption, neutral = false } = Astro.props;
+---
+
+<div class="lead-figure">
+  <p class="label-text">{label}</p>
+  <p class:list={["lead-figure-value", { neutral }]}>{value}</p>
+  {caption && <p class="caption">{caption}</p>}
+</div>
+
+<style>
+  .lead-figure p {
+    margin: 0;
+  }
+</style>

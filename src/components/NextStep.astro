@@ -1,0 +1,28 @@
+---
+/* One chosen next action at the end of a page, on a band. */
+interface Props {
+  title: string;
+  text?: string;
+  href: string;
+  label: string;
+  /** The main red button, for installing. Other next steps are secondary. */
+  primary?: boolean;
+}
+
+const { title, text, href, label, primary = false } = Astro.props;
+---
+
+<section class="next-step" aria-labelledby="next-step-title">
+  <div class="wrap">
+    <div>
+      <h2 id="next-step-title">{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <a
+      class:list={["btn", primary ? "btn-primary" : "btn-secondary"]}
+      href={href}
+    >
+      {label}
+    </a>
+  </div>
+</section>

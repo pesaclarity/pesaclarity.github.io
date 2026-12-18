@@ -2,7 +2,7 @@
  * The home page demo: one made-up week of money, in five steps.
  *
  * The figures follow the app's own sum for someone without a steady salary
- * (pesaclarity-app v0.5.26, domain/budget/until_next_money.dart): what is on
+ * (pesaclarity-app v0.7.0, domain/budget/until_next_money.dart): what is on
  * hand, less a 10% buffer and any bills due before the next money, spread
  * over the days until then; less what was spent today. The app also weighs
  * your usual spending once it knows it, so real figures differ.

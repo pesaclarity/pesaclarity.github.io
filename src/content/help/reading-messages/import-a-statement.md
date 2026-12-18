@@ -2,7 +2,8 @@
 title: "Bring in past months from a statement"
 description: "A statement adds the months from before you installed the app. It is read on your phone, and transactions already read from SMS are counted once."
 order: 4
-updated: 2026-11-19
+updated: 2026-12-18
+appVersion: 0.7.0
 ---
 
 A statement adds your history from before you installed Pesa Clarity. The PDF is read on your phone and stays there. For now the app reads M-Pesa statements; bank statements are coming.
@@ -10,7 +11,7 @@ A statement adds your history from before you installed Pesa Clarity. The PDF is
 ## Import a statement
 
 1. Save your full M-Pesa statement as a PDF, as Safaricom sent it, from the M-Pesa app.
-2. On **Home**, tap **Profile** at the top right, then **Import a statement**.
+2. On **Home**, tap **Settings** at the top right, then **Import statement**.
 3. Tap **Choose a PDF** and pick one or more statements.
 4. If the statement has a password, type it once. It opens the file and is then forgotten.
 5. The app reads the statement and shows what it added. It says **Statement imported** when it is done.

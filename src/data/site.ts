@@ -1,6 +1,6 @@
 /** Site-wide names, links and copy that more than one page uses. */
 
-import { fetchAppRelease, formatSize } from "./release.mjs";
+import { fetchAppRelease } from "./release.mjs";
 import type { Status } from "./product";
 
 const org = "https://github.com/pesaclarity";
@@ -111,14 +111,6 @@ export interface Apk {
   file: string;
 }
 
-/** The official "Get it on Google Play" badge, kept in this repo. */
-export const playBadge = {
-  src: "/brand/google-play-badge.svg",
-  alt: "Get it on Google Play",
-  width: 155,
-  height: 60,
-} as const;
-
 /** Every APK outside Google Play, in plain words: the F-Droid build. */
 export const apks: readonly Apk[] = [
   {
@@ -135,14 +127,6 @@ export const apks: readonly Apk[] = [
   },
 ];
 
-/** Headings for what's new in the build the buttons offer. */
-export const whatsNew = {
-  title: (version: string) => `What's new in ${version}`,
-  /** How many changes the home page shows. */
-  homeCount: 3,
-  more: "See all that's new",
-} as const;
-
 /**
  * The release the buttons offer, read once when the site is built: its
  * version, date, sizes and what's new. Null when the build has no network.
@@ -151,114 +135,11 @@ export const appRelease = await fetchAppRelease(releaseTag, {
   token: import.meta.env.GITHUB_TOKEN,
 });
 
-/**
- * The newest full release on GitHub. This can be ahead of Google Play: for
- * the version Play has, use `playBuild` in product.ts.
- */
-export const playRelease =
-  releaseTag === "latest"
-    ? appRelease
-    : await fetchAppRelease("latest", { token: import.meta.env.GITHUB_TOKEN });
-
-/** The newest test build, for testers. */
-export const testRelease =
-  releaseTag === "test-build"
-    ? appRelease
-    : await fetchAppRelease("test-build", {
-        token: import.meta.env.GITHUB_TOKEN,
-      });
-
-/** `19.4 MB`, the file most phones take; null when the size is unknown. */
-export const mainApkSize: string | null = formatSize(
-  appRelease?.sizes[apkFiles.android] ?? NaN,
-);
-
 /** A card: a short title and one line under it. */
 export interface Item {
   title: string;
   body: string;
 }
-
-/** How big the Android download is, from the release, else in words. */
-export const downloadSize = mainApkSize
-  ? `${mainApkSize} on most phones`
-  : "A small download";
-
-/** Sharing a household or savings group space with its members. No server. */
-export const sharedSpaces: Highlight = {
-  title: "Share a space",
-  lead: "Run a household or a savings group together. Each phone keeps its own copy, and changes travel as locked files you send each other. There is no server in the middle.",
-  items: [
-    {
-      title: "Locked files, not a cloud",
-      body: "Changes go in an encrypted .pcshare file you send any way you like: WhatsApp, Bluetooth or email. Only members can open it.",
-    },
-    {
-      title: "Join in two steps",
-      body: "Scan a QR code or open an invite file, then check the safety words match on both phones before anything is shared.",
-    },
-    {
-      title: "Roles",
-      body: "Each member has a role, and Who can change what shows what each role may do.",
-    },
-    {
-      title: "Approvals on the approver's phone",
-      body: "Changes that need a yes are signed on the approver's own phone, so nobody can approve for someone else.",
-    },
-  ],
-};
-
-/** How the app and its documents look. */
-export const lookFeatures: readonly Item[] = [
-  {
-    title: "Light or dark",
-    body: "Follow your phone, or always light or dark.",
-  },
-  { title: "Text fields", body: "Underlined or boxed, across the app." },
-  {
-    title: "Reports and documents",
-    body: "Choose the cover, colour, charts, wording and branding.",
-  },
-];
-
-/** A titled group of items, with a line under the title. */
-export interface Highlight {
-  title: string;
-  lead: string;
-  items: readonly Item[];
-}
-
-/** Money in more than one currency, in every space. */
-export const currencies: Highlight = {
-  title: "Many currencies",
-  lead: "For your own money and a business alike.",
-  items: [
-    {
-      title: "Your base currency",
-      body: "Pick the currency you count in. The app suggests your phone's.",
-    },
-    {
-      title: "Each amount as it was paid",
-      body: "Every payment keeps the currency its message shows, with your base amount under it.",
-    },
-    {
-      title: "Accounts kept apart",
-      body: "Two accounts at one bank, such as KES and USD at Equity, stay apart by account number.",
-    },
-    {
-      title: "Totals in one currency",
-      body: "Totals add everything up in your base currency, at the rate of each day.",
-    },
-    {
-      title: "The rate you got",
-      body: "Use the rate you were given for a payment in place of the day's rate.",
-    },
-    {
-      title: "Currency converter",
-      body: "Convert any amount between two currencies, at a rate you set or the last one the app has.",
-    },
-  ],
-};
 
 /** A screen from the app, as an image in public/screens/. */
 export interface Screen {
@@ -553,7 +434,7 @@ export const gallery: readonly {
   {
     id: "consulting",
     title: "Consulting",
-    lead: "Inside a services business under Time › Timesheet and invoices, where you track hours and clients, build invoice packs and match payments in other currencies.",
+    lead: "Inside a services business, where you track hours and clients, build invoice packs and match payments in other currencies.",
     screens: [
       "consultingTimesheet",
       "consultingHome",

@@ -7,7 +7,7 @@ import { withBase } from "../lib/paths";
 ---
 
 <div class="docs-bar">
-  <div class="container docs-bar-inner">
+  <div class="wrap docs-bar-inner">
     <a class="docs-home" href={withBase("/docs/")}>
       Docs
     </a>
@@ -25,8 +25,8 @@ import { withBase } from "../lib/paths";
 
 <style>
   .docs-bar {
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-band);
   }
 
   .docs-bar-inner {
@@ -41,8 +41,8 @@ import { withBase } from "../lib/paths";
     align-items: center;
     min-height: var(--size-touch-target);
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-lg);
+    font-weight: 600;
+    font-size: var(--text-base);
     color: var(--color-text);
     text-decoration: none;
   }

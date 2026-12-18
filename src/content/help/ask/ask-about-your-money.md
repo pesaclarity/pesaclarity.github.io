@@ -2,16 +2,17 @@
 title: "Ask about your money"
 description: "Ask answers questions about your money in your own words, such as how much you spent on food last month. It runs on your phone and sends nothing anywhere."
 order: 1
-updated: 2026-11-19
+updated: 2026-12-18
 screen: ask
 screenCaption: "Ask, answering how much was spent on food last month, with suggestions for what to ask next. All records are made up."
+appVersion: 0.7.0
 ---
 
 Ask answers questions about your money in your own words, such as "How much did I spend on food last month?". Small models inside the app read your question and word the answer, on your phone. Every number comes from your own records.
 
 ## Ask a question
 
-1. Tap **Ask about your money**, the bar above the tabs. When you scroll Home, the bar slides away and the Ask button beside Profile takes its place.
+1. Tap **Ask about your money**, the bar above the tabs. When you scroll Home, the bar slides away and the Ask button beside Settings takes its place.
 2. Type your question, such as **How much came in this week?**, and tap **Ask**. To start, you can also tap one of the questions under **TRY ASKING**.
 3. The answer shows with its figures. Where it can, it offers a next step, such as **See the payments**.
 4. To narrow it down, type a follow-up, such as "and only Naivas?". The follow-up changes only what it names; what you are asking about shows above the box under **Asking about**.

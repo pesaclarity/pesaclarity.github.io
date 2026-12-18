@@ -5,8 +5,8 @@ section: "app"
 order: 2
 repo: "pesaclarity-app"
 path: "docs/specs/0001-auto-categorise.md"
-commit: "588b52d48e380f6f9c3dea847fa229726383a6e6"
-source: "https://github.com/pesaclarity/pesaclarity-app/blob/588b52d48e380f6f9c3dea847fa229726383a6e6/docs/specs/0001-auto-categorise.md"
+commit: "17c19afdf8b52fa573323221501953f43f7956f5"
+source: "https://github.com/pesaclarity/pesaclarity-app/blob/17c19afdf8b52fa573323221501953f43f7956f5/docs/specs/0001-auto-categorise.md"
 edit: "https://github.com/pesaclarity/pesaclarity-app/edit/main/docs/specs/0001-auto-categorise.md"
 ---
 **Status:** Implemented

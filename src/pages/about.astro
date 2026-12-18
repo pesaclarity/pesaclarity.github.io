@@ -1,0 +1,132 @@
+---
+/*
+ * About and contact (design/screens-batch-2.md, 18). How the site names the
+ * publisher and the data protection officer waits for the owner's decision
+ * (design/README.md, decision 11), so this page names neither yet.
+ */
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/paths";
+import { links, supportMail } from "../data/site";
+---
+
+<Base
+  title="About"
+  description="Pesa Clarity is an independent, open-source project that helps people in Kenya see their money clearly, without giving their data away. How to get in touch."
+>
+  <section class="page-section" aria-labelledby="page-title">
+    <div class="wrap layout-statement">
+      <div>
+        <h1 id="page-title">About Pesa Clarity</h1>
+        <p class="lead">
+          Pesa Clarity is an independent, open-source project that helps people
+          in Kenya see their money clearly, without giving their data away.
+        </p>
+        <p>
+          In Kenya, money moves through M-Pesa and bank SMS. Each message says
+          what just happened. Together they don't say where the month went,
+          what's due, or how long the money will last. Pesa Clarity reads those
+          messages on the phone and turns them into a daily plan, and for a
+          business, simple books.
+        </p>
+      </div>
+      <div>
+        <h2 class="h3">How it's run</h2>
+        <p class="small">
+          It's free, with no ads and no investors, and it never sells data. The
+          code is open for anyone to check, and gifts from people who find it
+          useful pay for the rest.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="page-section band"
+    id="contact"
+    aria-labelledby="contact-title"
+  >
+    <div class="wrap">
+      <h2 id="contact-title">Get in touch</h2>
+      <ul class="ruled">
+        <li class="ruled-link">
+          <a href={supportMail("Pesa Clarity help")}>
+            <span class="ruled-title">Help with the app</span>
+            <span class="ruled-detail">
+              Something wrong, or a question? Write to us and a person answers.
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+        <li class="ruled-link">
+          <a href={links.appIssues}>
+            <span class="ruled-title">Report a problem</span>
+            <span class="ruled-detail">
+              A bug, a bank it reads wrongly, or an idea, as a public issue on
+              GitHub.
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+        <li class="ruled-link">
+          <a href={withBase("/security/#report")}>
+            <span class="ruled-title">Report a security problem</span>
+            <span class="ruled-detail">
+              Privately, never as a public issue.
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+        <li class="ruled-link">
+          <a href={withBase("/open-source/")}>
+            <span class="ruled-title">Help build it</span>
+            <span class="ruled-detail">
+              Code, a parser for your bank, or a fix to this site.
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      </ul>
+      <p class="small muted">
+        Problems with this website go to the{" "}
+        <a href={`${links.webSource}/issues`}>website issues</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section" aria-label="More about the project">
+    <div class="wrap layout-pair">
+      <ul class="ruled">
+        <li class="ruled-link">
+          <a href={withBase("/impact/")}>
+            <span class="ruled-title">Impact</span>
+            <span class="ruled-detail">
+              The problem it solves, and the goals it aims to serve
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      </ul>
+      <ul class="ruled">
+        <li class="ruled-link">
+          <a href={withBase("/sponsor/")}>
+            <span class="ruled-title">Support the project</span>
+            <span class="ruled-detail">What gifts pay for</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

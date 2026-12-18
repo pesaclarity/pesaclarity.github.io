@@ -1,8 +1,8 @@
 ---
 title: "Find your way around Personal"
-description: "Personal is your own money. Five tabs hold it: Home, Activity, Plan, Goals and Insights, with Profile at the top of Home."
+description: "Personal is your own money. Five tabs hold it: Home, Activity, Plan, Goals and Insights, with Settings at the top of Home."
 order: 3
-updated: 2026-11-19
+updated: 2026-12-18
 screen: insights
 screenCaption: "Insights. Tap any figure to see the payments behind it. All records are made up."
 ---
@@ -17,9 +17,9 @@ Personal is the space for your own money, and the one the app starts in. Five ta
 4. **Goals** holds what you are saving for, and **Debts**: your debt-free date, the payoff order, with Fuliza counted as a debt.
 5. **Insights** shows what changed this month and where your money goes.
 
-## Profile
+## Settings
 
-**Profile** is the round button at the top right of Home. It holds your accounts and balances, base currency, time zone, look, backups, privacy and app lock.
+**Settings** is the round button at the top right of Home. It holds your accounts and balances, currency, time zone, appearance, backups, privacy and app lock.
 
 ## Safe to spend today
 
@@ -28,7 +28,7 @@ The figure on Home is what you can spend today and still cover your bills.
 - With a salary and a plan, it comes from your monthly plan.
 - Otherwise it takes the money you have, less the bills due before your next money and 10% kept back, and spreads it over the days until then. It is never more than you usually spend on a day like today.
 
-You told the app how money comes to you during setup. To change it, open **Profile › How money comes in**.
+You told the app how money comes to you during setup. To change it, open **Settings › Income sources**.
 
 ## Hide your amounts
 
