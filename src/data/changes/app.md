@@ -2,6 +2,58 @@
 
 All notable changes to the app. Versions follow [semantic versioning](https://semver.org): until 1.0, a `feat` bumps the minor version and a `fix` the patch. Entries from 0.2.0 on are written by release-please from commit titles (pull request titles until pull requests into `dev` were rebase-merged).
 
+## [0.5.25](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.24...v0.5.25) (2026-12-13)
+
+
+### Features
+
+* hand-paid loan interest, flat-rate payoff, savings rates in sync and exports ([39e6b25](https://github.com/pesaclarity/pesaclarity-app/commit/39e6b254b3a3545f16237880328f93d0dd7c5739))
+* loan interest entry, how interest is charged, savings rates and fixed deposits ([b078900](https://github.com/pesaclarity/pesaclarity-app/commit/b07890006ac52475000c1e171739de39f7ea0473))
+* loan interest part, personal-space income rules, opening balance gain ([8a803a0](https://github.com/pesaclarity/pesaclarity-app/commit/8a803a0f93654e71ccc031ff0efdf8b2b4e55d20))
+
+
+### Fixes
+
+* money correctness: safe to spend, fees, journal balance ([0bae503](https://github.com/pesaclarity/pesaclarity-app/commit/0bae503179a3588898d7cfb2526031f7a4eeda5e))
+
+## [0.5.24](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.23...v0.5.24) (2026-12-11)
+
+
+### Features
+
+* **app_status:** download code push patches automatically ([#604](https://github.com/pesaclarity/pesaclarity-app/issues/604)) ([5e9f3a8](https://github.com/pesaclarity/pesaclarity-app/commit/5e9f3a88f1c11f2788e6cc70be89970693be1830))
+* **ask:** hide the floating Ask bar unless turned on in Profile ([#606](https://github.com/pesaclarity/pesaclarity-app/issues/606)) ([8d181c9](https://github.com/pesaclarity/pesaclarity-app/commit/8d181c90c511b0654b21a0cd55eb81de8fa09c84))
+
+
+### Fixes
+
+* apply the chosen time zone from the first frame, and count only what stays in a SACCO as saved ([6b752ff](https://github.com/pesaclarity/pesaclarity-app/commit/6b752ff8136160d69e9ca45f0c7ed70fd2b16bd8))
+* **ios:** keep list ends and the Ask bar clear of the floating bars ([#605](https://github.com/pesaclarity/pesaclarity-app/issues/605)) ([9c9a0a7](https://github.com/pesaclarity/pesaclarity-app/commit/9c9a0a7bccacdf5b76533e0e8b65d0c8e0118694))
+
+## [0.5.23](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.22...v0.5.23) (2026-12-08)
+
+
+### Fixes
+
+* **android:** list shorebird.yaml as a plain asset so shorebird release accepts it ([#601](https://github.com/pesaclarity/pesaclarity-app/issues/601)) ([7becf99](https://github.com/pesaclarity/pesaclarity-app/commit/7becf995e4bfcaf6adb7a2004dc331b40712abbb))
+
+## [0.5.22](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.21...v0.5.22) (2026-12-08)
+
+
+### Features
+
+* **android:** add Shorebird OTA updates and update banner ([#596](https://github.com/pesaclarity/pesaclarity-app/issues/596)) ([932b9e1](https://github.com/pesaclarity/pesaclarity-app/commit/932b9e127277f59db196354a3ff095b14279591c))
+* **balances:** bank balances you can trust ([#585](https://github.com/pesaclarity/pesaclarity-app/issues/585)) ([5d6a38a](https://github.com/pesaclarity/pesaclarity-app/commit/5d6a38aa3ec7e3faa04758856650ce614c901c84))
+
+
+### Fixes
+
+* **fuliza:** keep a split payment's time in UTC on phones outside UTC ([774c12b](https://github.com/pesaclarity/pesaclarity-app/commit/774c12b281a899c70869ca3208d002ab0fc53352))
+* **safe-to-spend:** unknown bank balance is unknown, not below zero ([#592](https://github.com/pesaclarity/pesaclarity-app/issues/592)) ([fb6eff4](https://github.com/pesaclarity/pesaclarity-app/commit/fb6eff4ec1d0ad4f84c95cab7adf65434edb0bdf))
+* **shell:** lists scroll clear of the tab and goal bars; goal bar can be closed ([#589](https://github.com/pesaclarity/pesaclarity-app/issues/589)) ([e3cb481](https://github.com/pesaclarity/pesaclarity-app/commit/e3cb4816bcced58f6eb0a9d15beb75cbafaf70d8))
+* **spaces:** make Delete all my data work on iPhone and Android 12+ ([#587](https://github.com/pesaclarity/pesaclarity-app/issues/587)) ([772f514](https://github.com/pesaclarity/pesaclarity-app/commit/772f51477c017ea3c8e3f2cf98e99867e35b85d5))
+* **wrapped:** ledger-level brought in and one kept figure ([#588](https://github.com/pesaclarity/pesaclarity-app/issues/588)) ([8aa7e0b](https://github.com/pesaclarity/pesaclarity-app/commit/8aa7e0b5bea268bd2be04fa5281122a1a208b0da))
+
 ## [0.5.21](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.20...v0.5.21) (2026-12-07)
 
 

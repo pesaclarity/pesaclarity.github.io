@@ -3,7 +3,7 @@
   "repos": {
     "pesaclarity-app": {
       "ref": "main",
-      "commit": "588b52d48e380f6f9c3dea847fa229726383a6e6"
+      "commit": "c69b0b29bb2e3e7dc59d080e70709e0174d308bb"
     },
     "ujumbe-parsers": {
       "ref": "main",
@@ -27,18 +27,18 @@
     },
     "docs": {
       "ref": "main",
-      "commit": "b8ed803f493564b5b1f487b1566e9e02567e1061"
+      "commit": "bd04580a50023f5fb2264955110eb1ae435371b4"
     }
   },
   "dates": {
     "parsers@0.1.0": "2026-10-27"
   },
   "files": {
-    "src/content/docs/app/repositories.md": "08fa07f72e16180e2cc73eb019de2e75448af7662ea437d7dbdfa90209bc5e31",
-    "src/content/docs/app/performance-budget.md": "6ed00315fa524d05197f56afa69c59452c3f4ed97a1009aa3e236ccbbd66a4a6",
-    "src/content/docs/app/auto-categorise.md": "77083802a898b927436df214fe8494ec4f3b25105a184ca92370dd4491312a82",
-    "src/content/docs/app/message-reader.md": "22b962306a61bf13b19ee85f0eb063280b617d343a2eb4c56d93ed448f79f029",
-    "src/content/docs/app/runtime-overhead.md": "44b0769c8bba1e5c3c12566103aba547e165bc1b4fd2bf0ee5d3ca03c6cb038e",
+    "src/content/docs/app/repositories.md": "255e3415be5cbc0ddf953988800bcd999e834434ebf874b9001508696f0414fe",
+    "src/content/docs/app/performance-budget.md": "256203fd6b00d13a6e6858da80251753673bc27564311ff6d63c1109865a75a2",
+    "src/content/docs/app/auto-categorise.md": "3dbe49d6e0f56302386eacfd20a25b0d96df2bff91e0c91fd2958ad78f9fb1a8",
+    "src/content/docs/app/message-reader.md": "b3938440fc6195d9816b40c846eb52baab76fb3d53cfaf7952a00947c09d9441",
+    "src/content/docs/app/runtime-overhead.md": "a4be285cff9e7930c0d2962d763e6396759d5e1e5e924bfa3d246500af7030da",
     "src/content/docs/parser-packs/overview.md": "a435ca3758fd0c082df06c967e704d1fbde4a444f9a302ebae373dec1fd61ceb",
     "src/content/docs/parser-packs/write-a-parser-pack.md": "6acbecde990ae2a36587488a4a585d848431823754bbd08d64e06a05a21a85f4",
     "src/content/docs/parser-packs/signing-and-releases.md": "e640864b9d6374f8cdde7970a0912d2fa675e97a82f312fa43902806ef8092d6",
@@ -72,13 +72,13 @@
     "src/content/docs/server/settings-on-cloud-run.md": "4f3cdc805d358147e11ba780014148513b3bee58eb86f648e170ecfcb754635d",
     "src/content/docs/server/settings-in-github.md": "8f0adbacd7d304aef5d0411530a46cc35997a4f5f600376541ad076566c4b614",
     "src/content/docs/security/security-policy.md": "dbff86d98468f02284034ece448fd5abce19541ca6d7de2107811e9994b89979",
-    "src/content/docs/security/pinned-certificate-authorities.md": "de0de36924074662e650c6eba6b51a2b4cb9ffc57dd505812331af57b6553390",
-    "src/content/docs/security/federated-learning.md": "f78a4474e870cea3c3c475c9d773026c30870daa960c01522a23ce5ec1ee84a0",
-    "src/content/docs/verify/reproducible-builds.md": "1969e28932892661fd52d402490d2f8ed6f63e6eb31c9c8e53ade551c075c53c",
-    "src/content/docs/verify/releasing.md": "986b9d22d3821374fa967f0c6a0d8704c548fd03af8587c5f99d0d72d52563bb",
+    "src/content/docs/security/pinned-certificate-authorities.md": "54008ffcf65ba32c646adf6809ae745cf32473fcba6ce9a05597a3a65de46222",
+    "src/content/docs/security/federated-learning.md": "6db48374f1a1064b8555251415c7ba0c1051ffae9d53001d5785297d5eb015fa",
+    "src/content/docs/verify/reproducible-builds.md": "c38ab2a8032f6cc69f7ee9b8c48c02e858ee2519aeac8991938a6a6d596259a6",
+    "src/content/docs/verify/releasing.md": "20546a3c5153be3b46f3e4d07ed4c8fee74444820ef0b8c9c8837cafbeeb9ec9",
     "src/content/docs/contribute/contributing.md": "2682bd683addba6366455104f9565961f0a9daee0f8b257956b3d2cfa978023b",
     "src/content/docs/contribute/code-of-conduct.md": "f19091d3c1cf809761c83f4580c4d3d76e75f074fad11073e94ed293da08c9b8",
-    "src/data/changes/app.md": "2cef3a3300ada30bb98023fc3a3cb09dad2cfcc8c1444c7baad6569bf143a809",
+    "src/data/changes/app.md": "04a0a14e2afa1e866ce32485cd12c8e2dce4528129caf8c08ce674f0d5747ea1",
     "src/data/changes/parsers.md": "6b5399ab5d16376942ab6a1d276df96deb0215eef5f0bc4306a24ae536599561",
     "src/data/changes/rayo.md": "e494c6357503c3e55efa6fa6adf045aaa915e0fea18e715b80a955a3afdbfa4a",
     "src/data/changes/ml.md": "911b6683aeaf3fa359d6777dcb6ff82643d2d3222010518106ac882ab10a5963",
