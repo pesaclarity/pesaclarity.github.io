@@ -23,10 +23,14 @@ function setUp(root: HTMLElement) {
   tablist.hidden = false;
   if (nav) nav.hidden = false;
   list.setAttribute("role", "presentation");
+  // A list item can't be a tab panel, so the item steps aside and the panel
+  // inside it takes the role.
   steps.forEach((step, i) => {
-    step.setAttribute("role", "tabpanel");
-    step.setAttribute("aria-labelledby", tabs[i].id);
-    step.tabIndex = 0;
+    step.setAttribute("role", "none");
+    const panel = step.querySelector<HTMLElement>("[data-demo-panel]") ?? step;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tabs[i].id);
+    panel.tabIndex = 0;
   });
 
   let current = 0;
