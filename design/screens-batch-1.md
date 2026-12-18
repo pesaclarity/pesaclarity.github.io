@@ -2,7 +2,7 @@
 
 Nine pages in direction A, "Statement". The clickable prototype holds the final copy for each page; it is the source for implementation. This file records what the prototype can't: why each page exists, who it's for, how it is built, its states, its accessibility needs and the evidence for every claim.
 
-**Status: for review.** Batch 2 (Learn, Help, FAQ, Security, Open source, Docs, Contributors, About and Contact, Impact, Support, Release notes, Search, Not found, Screens, Analyser, Terms) follows after this batch is approved.
+**Status: approved 18 December 2026.** The other 18 pages are in `screens-batch-2.md`.
 
 ## Shared to every page
 

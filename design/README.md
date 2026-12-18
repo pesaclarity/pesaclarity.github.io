@@ -6,13 +6,13 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 
 ## Where things stand
 
-| Phase                        | Status                                                                                  |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| 1. Discovery and audit       | Done, 17 Dec 2026                                                                       |
-| 2. Strategy and architecture | Approved, 18 Dec 2026                                                                   |
-| 3. Visual exploration        | Approved, 18 Dec 2026: direction A and [visual-system.md](visual-system.md)             |
-| 4. Detailed screen design    | Batch 1 (9 pages) in [screens-batch-1.md](screens-batch-1.md), for review; batch 2 next |
-| 5. Build, test and release   | Not started. Nothing is merged or deployed without approval                             |
+| Phase                        | Status                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1. Discovery and audit       | Done, 17 Dec 2026                                                                                             |
+| 2. Strategy and architecture | Approved, 18 Dec 2026                                                                                         |
+| 3. Visual exploration        | Approved, 18 Dec 2026: direction A and [visual-system.md](visual-system.md)                                   |
+| 4. Detailed screen design    | Batch 1 (9 pages) approved 18 Dec; batch 2 (18 pages) in [screens-batch-2.md](screens-batch-2.md), for review |
+| 5. Build, test and release   | Not started. Nothing is merged or deployed without approval                                                   |
 
 ## The files
 
@@ -25,6 +25,7 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 | [glossary.md](glossary.md)                                   | One name for every feature and money term                |
 | [visual-system.md](visual-system.md)                         | Direction A: tokens, type, layout, states and components |
 | [screens-batch-1.md](screens-batch-1.md)                     | Specs for the first nine page designs                    |
+| [screens-batch-2.md](screens-batch-2.md)                     | Specs for the other 18 page designs                      |
 | [migration-plan.md](migration-plan.md)                       | What happens to each existing page, in what order        |
 
 ## Decisions
