@@ -70,7 +70,7 @@ export const featurePages: readonly FeaturePage[] = [
       {
         title: "Why doesn't my balance add up?",
         body: "Compare each balance with what the app expects, and check a loan against what the lender says.",
-        where: "Profile › Balances › Check all balances",
+        where: "Settings › Accounts › Balances › Check all balances",
         label: "live",
       },
       {
@@ -197,17 +197,17 @@ export const featurePages: readonly FeaturePage[] = [
     summary: "Time, invoices in any currency, withholding tax and payments",
     title: "Bill your hours, and know when you've been paid in full",
     lead: "For freelancers and consultants, and for salons, repairs, transport and tutoring. Add a Business space and choose Services.",
-    tabs: ["Today", "Clients", "Time", "Invoices", "Insights"],
+    tabs: ["Home", "Clients", "Work", "Invoices", "More"],
     hero: {
       screen: "consultingTimesheet",
-      caption: "Time: the week's billable hours. Sample figures.",
+      caption: "Work: the week's billable hours. Sample figures.",
     },
     rowsTitle: "From the hours you work to the money that lands",
     rows: [
       {
         title: "Where did my hours go?",
         body: "A timesheet with a timer, a button to copy last week, and a whole month billed in one step.",
-        where: "Time › Timesheet and invoices",
+        where: "Work › Timesheet and invoices",
         label: "live",
       },
       {
@@ -218,7 +218,7 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "Send a complete invoice pack",
-        body: "The invoice, timesheet and files together, previewed on A4 before you send.",
+        body: "The invoice, timesheet and files in the order you choose, shared as one PDF.",
         where: "Invoice › Package",
         label: "live",
       },
@@ -231,26 +231,26 @@ export const featurePages: readonly FeaturePage[] = [
       {
         title: "What is each client worth to me?",
         body: "Each client in one place: engagements, retainers, invoices, hours and payments.",
-        where: "Timesheet › Consulting overview",
+        where: "Home",
         label: "live",
       },
       {
         title: "Which clients owe me?",
-        body: "Every client's balance and statement, and a reminder on WhatsApp or SMS.",
+        body: "Every client's balance, with overdue invoices marked.",
         where: "Clients",
         label: "live",
       },
       {
         title: "What tax might I owe?",
         body: "Turnover Tax and income tax estimates, plus the tax your clients withheld.",
-        where: "Insights › Tax",
+        where: "More › Tax",
         label: "estimate",
       },
       {
-        title: "Tabs made for consulting",
-        body: "Its own Home, Work and More tabs, vendors, a work calendar and client import.",
-        where: "Version 0.6.0",
-        label: "testing",
+        title: "Who do I pay, and when am I working?",
+        body: "Vendors you pay, a work calendar, and your client list imported in one go.",
+        where: "More, and Work",
+        label: "live",
       },
     ],
     shots: [

@@ -434,7 +434,7 @@ export const gallery: readonly {
   {
     id: "consulting",
     title: "Consulting",
-    lead: "Inside a services business under Time › Timesheet and invoices, where you track hours and clients, build invoice packs and match payments in other currencies.",
+    lead: "Inside a services business, where you track hours and clients, build invoice packs and match payments in other currencies.",
     screens: [
       "consultingTimesheet",
       "consultingHome",

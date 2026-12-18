@@ -28,8 +28,8 @@ export const statusLabel: Record<Status, string> = {
  * release can be ahead of Play, so the site never infers this from it.
  */
 export const playBuild = {
-  version: "0.5.26",
-  updated: "15 December 2026",
+  version: "0.7.0",
+  updated: "17 December 2026",
   minAndroid: "7.0",
 } as const;
 
@@ -135,9 +135,10 @@ export const providers: readonly Provider[] = [
   {
     name: "NCBA Bank",
     kind: "Bank",
-    reads: "Rules are being written.",
-    coverage: "help",
-    status: "planned",
+    reads:
+      "Account debits and credits, transfers to M-Pesa, Till payments and M-Pesa deposits.",
+    coverage: "some",
+    status: "live",
   },
 ];
 

@@ -39,7 +39,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "A random number your phone makes each month, sent with the update check. It isn't made from anything about you.",
     when: "With the update check",
     default: "On",
-    stop: "Profile › Privacy › Count this phone in monthly totals",
+    stop: "Settings › Privacy › Count this phone in monthly totals",
     short:
       "A random number, so we know how many phones use it. You can switch it off.",
   },
@@ -50,7 +50,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "The app and system version, the chip type and details of the fault. You see it all first.",
     when: "After the app closes because of a fault",
     default: "Asks each time",
-    stop: "Profile › Privacy: choose Never send",
+    stop: "Settings › Privacy: choose Never send",
     short: "Only if you say yes, after seeing what would be sent.",
   },
   {
@@ -60,7 +60,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "App ID, release and patch number, platform, chip type and an installation ID, sent to Shorebird.",
     when: "When the app checks for a patch",
     default: "On",
-    stop: "Profile › Update automatically",
+    stop: "Settings › Update automatically",
   },
   {
     id: "sign-in",
@@ -69,7 +69,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "Your email or Google account, which our server keeps only as a keyed hash.",
     when: "When you sign in",
     default: "Off",
-    stop: "Use the app without an account, or delete your account in Profile.",
+    stop: "Use the app without an account, or delete your account in Settings.",
   },
   {
     id: "vault",
