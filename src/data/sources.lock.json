@@ -3,7 +3,7 @@
   "repos": {
     "pesaclarity-app": {
       "ref": "main",
-      "commit": "588b52d48e380f6f9c3dea847fa229726383a6e6"
+      "commit": "17c19afdf8b52fa573323221501953f43f7956f5"
     },
     "ujumbe-parsers": {
       "ref": "main",
@@ -35,10 +35,10 @@
   },
   "files": {
     "src/content/docs/app/repositories.md": "08fa07f72e16180e2cc73eb019de2e75448af7662ea437d7dbdfa90209bc5e31",
-    "src/content/docs/app/performance-budget.md": "6ed00315fa524d05197f56afa69c59452c3f4ed97a1009aa3e236ccbbd66a4a6",
-    "src/content/docs/app/auto-categorise.md": "77083802a898b927436df214fe8494ec4f3b25105a184ca92370dd4491312a82",
-    "src/content/docs/app/message-reader.md": "22b962306a61bf13b19ee85f0eb063280b617d343a2eb4c56d93ed448f79f029",
-    "src/content/docs/app/runtime-overhead.md": "44b0769c8bba1e5c3c12566103aba547e165bc1b4fd2bf0ee5d3ca03c6cb038e",
+    "src/content/docs/app/performance-budget.md": "a2173c7b89a9e82bcf73b7dba5d9a982b8176997dddd063aae0a1924a74aee6a",
+    "src/content/docs/app/auto-categorise.md": "6abbf2c07b6b8f2d19bd9307c41520327d42aac59de3f9391c40b0f77eefbdae",
+    "src/content/docs/app/message-reader.md": "902a9aefdb4dcd0635255d04b485e1a8e37ce5df58499bc3d238a71bf42bd032",
+    "src/content/docs/app/runtime-overhead.md": "2ffc512ea1f811002f6fa82423e2dc4d79c64c7ff715d53456b9930e290cdc7e",
     "src/content/docs/parser-packs/overview.md": "a435ca3758fd0c082df06c967e704d1fbde4a444f9a302ebae373dec1fd61ceb",
     "src/content/docs/parser-packs/write-a-parser-pack.md": "6acbecde990ae2a36587488a4a585d848431823754bbd08d64e06a05a21a85f4",
     "src/content/docs/parser-packs/signing-and-releases.md": "e640864b9d6374f8cdde7970a0912d2fa675e97a82f312fa43902806ef8092d6",
@@ -74,11 +74,11 @@
     "src/content/docs/security/security-policy.md": "dbff86d98468f02284034ece448fd5abce19541ca6d7de2107811e9994b89979",
     "src/content/docs/security/pinned-certificate-authorities.md": "de0de36924074662e650c6eba6b51a2b4cb9ffc57dd505812331af57b6553390",
     "src/content/docs/security/federated-learning.md": "f78a4474e870cea3c3c475c9d773026c30870daa960c01522a23ce5ec1ee84a0",
-    "src/content/docs/verify/reproducible-builds.md": "1969e28932892661fd52d402490d2f8ed6f63e6eb31c9c8e53ade551c075c53c",
-    "src/content/docs/verify/releasing.md": "986b9d22d3821374fa967f0c6a0d8704c548fd03af8587c5f99d0d72d52563bb",
+    "src/content/docs/verify/reproducible-builds.md": "ea477498e9a60ce09e25c2c109ca6f154bb4bee8f5a026e8842817b7fedca8cc",
+    "src/content/docs/verify/releasing.md": "a4f9083dff1041b1738f35bd4f6a67c076114dd610c1df7690414c1911e23a1c",
     "src/content/docs/contribute/contributing.md": "2682bd683addba6366455104f9565961f0a9daee0f8b257956b3d2cfa978023b",
     "src/content/docs/contribute/code-of-conduct.md": "f19091d3c1cf809761c83f4580c4d3d76e75f074fad11073e94ed293da08c9b8",
-    "src/data/changes/app.md": "2cef3a3300ada30bb98023fc3a3cb09dad2cfcc8c1444c7baad6569bf143a809",
+    "src/data/changes/app.md": "297b659d02c25646d8660051e09f502747db9e7e12a15a1de56a03f9ac6b7137",
     "src/data/changes/parsers.md": "6b5399ab5d16376942ab6a1d276df96deb0215eef5f0bc4306a24ae536599561",
     "src/data/changes/rayo.md": "e494c6357503c3e55efa6fa6adf045aaa915e0fea18e715b80a955a3afdbfa4a",
     "src/data/changes/ml.md": "911b6683aeaf3fa359d6777dcb6ff82643d2d3222010518106ac882ab10a5963",

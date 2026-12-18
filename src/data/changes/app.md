@@ -2,6 +2,253 @@
 
 All notable changes to the app. Versions follow [semantic versioning](https://semver.org): until 1.0, a `feat` bumps the minor version and a `fix` the patch. Entries from 0.2.0 on are written by release-please from commit titles (pull request titles until pull requests into `dev` were rebase-merged).
 
+## [0.7.0](https://github.com/pesaclarity/pesaclarity-app/compare/v0.6.0...v0.7.0) (2026-12-17)
+
+
+### Features
+
+* **categories:** give a business its list when it says what it sells ([ed524a6](https://github.com/pesaclarity/pesaclarity-app/commit/ed524a6ef372c8425c5c9ec09522af93c1375111))
+* **categories:** preview a merge and keep subcategories one level deep ([77ef1af](https://github.com/pesaclarity/pesaclarity-app/commit/77ef1af50549917fc783c934734567d4f6f297ff))
+* **categories:** reorganise, move, merge and archive from Categories ([3b4fe9b](https://github.com/pesaclarity/pesaclarity-app/commit/3b4fe9b2352b6cafcd68a063f37318b0534d3a45))
+* **insights:** add leakage review queue with evidence ([29e789b](https://github.com/pesaclarity/pesaclarity-app/commit/29e789b5faa80af13b0cf7ddbf1a21c2a801732f))
+* **insights:** raise duplicate, withdrawal and Fuliza leakage for review ([21b4c4b](https://github.com/pesaclarity/pesaclarity-app/commit/21b4c4b6af56df6e1e7503597d96873ac63510a6))
+* **payees:** stop asking for and showing leak type ([0508351](https://github.com/pesaclarity/pesaclarity-app/commit/0508351e7d37d7d5294ac4363bcc9d4c23114a7c))
+* **settings:** space settings rows follow the space's kind ([287a30f](https://github.com/pesaclarity/pesaclarity-app/commit/287a30f19145b78806f9eba3adc4f7e3562393e7))
+* **sms:** read NCBA Bank messages ([#635](https://github.com/pesaclarity/pesaclarity-app/issues/635)) ([39f413a](https://github.com/pesaclarity/pesaclarity-app/commit/39f413aab91266df508e86c60f77210055461ac8))
+
+
+### Fixes
+
+* **categories:** stop offering archived categories for new records ([ebf80d5](https://github.com/pesaclarity/pesaclarity-app/commit/ebf80d5ed6613a803e15dcde4b6b4089e36f2b61))
+* **insights:** move the leakage amount under the receipt at large text ([f8c2084](https://github.com/pesaclarity/pesaclarity-app/commit/f8c2084d2bea8542213e1d1dfbfa78ddbd364c8a))
+* **settings:** drop leak types from the Payees row ([0827509](https://github.com/pesaclarity/pesaclarity-app/commit/0827509aaa4feddb40dbbb1406345a783ee12f54))
+
+## [0.6.0](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.26...v0.6.0) (2026-12-16)
+
+
+### Features
+
+* **ask:** one app-wide Show Ask toggle (D-2) ([dc31955](https://github.com/pesaclarity/pesaclarity-app/commit/dc319551d5772b6e20f5739ce3a62aa741c4943b))
+* **categories:** archive, reorder, move and merge with undo; system categories protected ([e3f50eb](https://github.com/pesaclarity/pesaclarity-app/commit/e3f50eb346231cb6c33c2d95389a4bb2ff5f065c))
+* **categories:** default template for new spaces; opt-in restructure with preview ([7b32f75](https://github.com/pesaclarity/pesaclarity-app/commit/7b32f75a2ad50b649479a391df5a4246a8188b09))
+* **categories:** hide unused system categories; System group in Categories ([121298b](https://github.com/pesaclarity/pesaclarity-app/commit/121298b3feda5ebf6edf006beb3cbac0c1f1a3e7))
+* **consulting:** add consulting tabs and the consulting Add menu ([12872bb](https://github.com/pesaclarity/pesaclarity-app/commit/12872bb58e791e874a28758434b81bdddd16370c))
+* **consulting:** add the Clients list with create, edit, archive and restore ([fd874f2](https://github.com/pesaclarity/pesaclarity-app/commit/fd874f29a26ee49d08c768a688ae770694aa1fad))
+* **consulting:** filter invoices by status, client, currency, period and search ([e22f0b1](https://github.com/pesaclarity/pesaclarity-app/commit/e22f0b1ee0d435848f0b6def5eae6fd02e448fb6))
+* **consulting:** Import screen with template, mapping, preview and undo ([174a160](https://github.com/pesaclarity/pesaclarity-app/commit/174a16019f2a2876050c03d93b3b9a2bc96a6534))
+* **consulting:** Vendors screen and New vendor from the Add menu ([81f40cc](https://github.com/pesaclarity/pesaclarity-app/commit/81f40cc3c4c7d77beb43da276d9e4dc710b5f9b5))
+* **consulting:** work calendar by Day, Week and Month with start, end and timer ([96586a4](https://github.com/pesaclarity/pesaclarity-app/commit/96586a4b20f2905fcca2c0317e98f84f192da078))
+* **db:** category controls, priorities, leakage, merges and revisions (v91, v92) ([2d84dd1](https://github.com/pesaclarity/pesaclarity-app/commit/2d84dd1312176892a142f9468e5ee8e0c5cdf50e))
+* **db:** import batches and rows for client and vendor imports (v89) ([9fd6d4b](https://github.com/pesaclarity/pesaclarity-app/commit/9fd6d4ba873d805fcac0077f6310c4b4ceb4142a))
+* **db:** optional start and end on time entries (v90) ([800fcfd](https://github.com/pesaclarity/pesaclarity-app/commit/800fcfd62c78d18f6ec4a211a66f1c211bad14cc))
+* **db:** vendors table and optional vendor on reimbursable expenses (v88) ([3c2c05b](https://github.com/pesaclarity/pesaclarity-app/commit/3c2c05bec5e71dbbbe2ebc4ea2d5534b67288da9))
+* **home:** add Calculation and reported issues ([09be667](https://github.com/pesaclarity/pesaclarity-app/commit/09be66715e37de8bce62ec82470c288a16f328d8))
+* **home:** put Safe to spend first and add Financial health ([5cc17c7](https://github.com/pesaclarity/pesaclarity-app/commit/5cc17c71657be0be006503d17698f826459deff9))
+* **insights:** add spending priorities and financial costs ([928c901](https://github.com/pesaclarity/pesaclarity-app/commit/928c9011ac2851364dddffc3342402460665a93f))
+* **insights:** leakage assessments stored with events and read by Insights and Health ([9576ecb](https://github.com/pesaclarity/pesaclarity-app/commit/9576ecb89a11cc4061a426977bc4ca04bbb331c6))
+* **insights:** leakage counts confirmed assessments only; fees are financial costs ([9ab8368](https://github.com/pesaclarity/pesaclarity-app/commit/9ab8368340d0974ae57fc280b735a32af7fb6f5e))
+* **insights:** spending in Begging is confirmed leakage unless dismissed ([70f65e3](https://github.com/pesaclarity/pesaclarity-app/commit/70f65e3e178a326b0bd61ba63a388e4c33690672))
+* **ledger:** grade balance differences by significance ([80b3939](https://github.com/pesaclarity/pesaclarity-app/commit/80b393994a688083b8c4a9913d5b7c2de7835434))
+* **plan:** budget revisions with original beside revised at month end (SC-9) ([8bd9513](https://github.com/pesaclarity/pesaclarity-app/commit/8bd9513d1876661af36560459bad41ad21052388))
+* **settings:** Settings with space switcher, space and app sections; noun titles ([57f3fd7](https://github.com/pesaclarity/pesaclarity-app/commit/57f3fd7e9a6c4e76497e179e8ca3a9400ef6cdc5))
+* **spaces:** choose default or custom categories for a new space ([06fd91f](https://github.com/pesaclarity/pesaclarity-app/commit/06fd91fa8b32b0ea071bc23476c25bff4a04b7c4))
+* **tax:** tax computation off for new spaces; one source for withholding clients ([ff1c252](https://github.com/pesaclarity/pesaclarity-app/commit/ff1c252c9b51554335f269f39ec6d60c4aa6ad82))
+
+
+### Fixes
+
+* **budget:** no share for a zero budget, over by the whole amount ([c6af5f1](https://github.com/pesaclarity/pesaclarity-app/commit/c6af5f118e7534a430e891d933a25e212fad33dc))
+* **consulting:** invoice totals fit at 2x text ([976b92c](https://github.com/pesaclarity/pesaclarity-app/commit/976b92ccd581df9d0f94df588fa49ffd5b806d0f))
+* **import:** column choices wrap under labels and buttons grow at large text ([29332c4](https://github.com/pesaclarity/pesaclarity-app/commit/29332c4910d089bcf9425f07f1c5ea9039ebc578))
+* **insights:** cost and priority lines keep labels whole at large text ([9bdeda2](https://github.com/pesaclarity/pesaclarity-app/commit/9bdeda25c4f41eafa77ab708fcf186177543d1b5))
+* **insights:** Financial costs and priorities follow Financial health ([af12fa8](https://github.com/pesaclarity/pesaclarity-app/commit/af12fa8ff90123c8d2b1e6d001c82daa99b6aff2))
+* **ledger:** screens recompute once per message scan, not per batch ([016ca60](https://github.com/pesaclarity/pesaclarity-app/commit/016ca60a40a49414fdf12c55ad7f7b783b3430b6))
+* **ledger:** separate the current balance gap from earlier differences ([2bd2a27](https://github.com/pesaclarity/pesaclarity-app/commit/2bd2a272d34d1451d047e41b9e58e50f0a3739a3))
+* load screens and resume reading on a very large inbox ([14ad2e3](https://github.com/pesaclarity/pesaclarity-app/commit/14ad2e36c2ea87d8c72faf2a7df40c67ab77d412))
+* **sms:** keep a scan's place every chunk when the phone sends all at once ([452be6a](https://github.com/pesaclarity/pesaclarity-app/commit/452be6a9c602b9712de06a06b758a3d05605c9ce))
+* **sms:** read a large inbox in chunks and resume a stopped scan ([23de07a](https://github.com/pesaclarity/pesaclarity-app/commit/23de07a2e1e38a6bc8abb7a47c9cd105c4383ed8))
+* **sms:** read the inbox on the phone a chunk at a time ([b5f7ea3](https://github.com/pesaclarity/pesaclarity-app/commit/b5f7ea3909cb48e2a40c5737581ceee3fbeebf23))
+
+## [0.5.26](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.25...v0.5.26) (2026-12-15)
+
+
+### Features
+
+* **balances:** add it or delete each balance-check item, deletes kept with a reason ([4c09448](https://github.com/pesaclarity/pesaclarity-app/commit/4c094480b037d870af361388fb99eb19cca54bd3))
+* **balances:** loan check, kept gap choices and month close on the balance check ([4a69401](https://github.com/pesaclarity/pesaclarity-app/commit/4a6940116468b003885214e74b3693882e174481))
+* **balances:** name journal entries that keep the duplicate guard out ([13739c7](https://github.com/pesaclarity/pesaclarity-app/commit/13739c7fa5db317f1375cd733b9fc60fc4881ed2))
+* **balances:** show data health and say what the balance check cannot keep yet ([8828f78](https://github.com/pesaclarity/pesaclarity-app/commit/8828f78588ead49c12918da4499f18379d00f6f0))
+* **balances:** show what waits for a category on each account ([aa02fd3](https://github.com/pesaclarity/pesaclarity-app/commit/aa02fd30c34956a1534d5d515b7afad7c4a5fe36))
+* **books:** clear cross-currency recoveries and collect posting gaps ([0aefe30](https://github.com/pesaclarity/pesaclarity-app/commit/0aefe303e88e593716541653bf4fc6cb2422ff67))
+* **books:** guard null-memo journal entries as schema 85 ([b169b50](https://github.com/pesaclarity/pesaclarity-app/commit/b169b503d54f2f898c2cee3cf0da8c2d23436947))
+* **books:** post consulting Books into the space journal once, replacing linked income ([04bcaf9](https://github.com/pesaclarity/pesaclarity-app/commit/04bcaf9c131ded9cf8806897c536c210ec1860f8))
+* **books:** post credit sales, purchases, stock, withheld tax and interest adjustments in the journal ([1e714fc](https://github.com/pesaclarity/pesaclarity-app/commit/1e714fcf599f46754bcd30ca01ada2a76a3a15e0))
+* **books:** post on-behalf supplier payments to Recoverable from clients ([2db0be7](https://github.com/pesaclarity/pesaclarity-app/commit/2db0be75a96bb44f5a19c971c9eb050e46a2d320))
+* **books:** post stock bought to sell, interest paid by hand and owed before in the journal ([2c2c030](https://github.com/pesaclarity/pesaclarity-app/commit/2c2c03084e05aea3104a903687a582eb278a2a68))
+* **consulting:** add billing calculation core with October acceptance fixture ([ca57916](https://github.com/pesaclarity/pesaclarity-app/commit/ca579168e68f7252e389da36eb7c28f8858561ba))
+* **consulting:** add billing schema steps 71 to 79 ([96850ec](https://github.com/pesaclarity/pesaclarity-app/commit/96850ecd83454fcd0f75149dc095983ba37dfbf9))
+* **consulting:** add files and photos to a package and preview the template on A4 ([42fa915](https://github.com/pesaclarity/pesaclarity-app/commit/42fa91535b9db65a671f2d0f61d746ec9e009dcb))
+* **consulting:** add the client workspace with merge and undo, engagement detail and time to invoice ([72f0a5f](https://github.com/pesaclarity/pesaclarity-app/commit/72f0a5f2596d6339826441586c4eda1d2c4f57ab))
+* **consulting:** add the consulting overview with what is owed by age per currency ([1ba409f](https://github.com/pesaclarity/pesaclarity-app/commit/1ba409f35f78117a4d815224762839b4c1ea660e))
+* **consulting:** add the timesheet with timer, bulk edit and month billing ([7fa9bde](https://github.com/pesaclarity/pesaclarity-app/commit/7fa9bdebcbff907ee1ff3bbe3e2c4b36207e438b))
+* **consulting:** bill projects at their own rate and post the certificate amount ([d83ac56](https://github.com/pesaclarity/pesaclarity-app/commit/d83ac5621679715118df58b6616c2f45bef8dee1))
+* **consulting:** build a draft for a client and period and show its lines ([2d9ae94](https://github.com/pesaclarity/pesaclarity-app/commit/2d9ae94ac8c42f287f2c2f2e1b8d91463599c14f))
+* **consulting:** choose each expense's reimbursement basis before issue ([2b52653](https://github.com/pesaclarity/pesaclarity-app/commit/2b52653252daa0f57e6743387a6bf4ed1f03283f))
+* **consulting:** create engagements and link drafts to retainer months ([7fa815f](https://github.com/pesaclarity/pesaclarity-app/commit/7fa815f30f4b3edaff708fa53e0fc318bb15ba91))
+* **consulting:** date, link, reverse and save payments once, with recoverable rate errors ([5123555](https://github.com/pesaclarity/pesaclarity-app/commit/51235555a5c6e3cb8719aa6d42427c1465948eb4))
+* **consulting:** derive each invoice's Books postings per the approved proposal ([5987069](https://github.com/pesaclarity/pesaclarity-app/commit/59870691a13e7fe5992363a25c7e79de0a095af9))
+* **consulting:** expenses and invoice reads in the repository ([2470ec4](https://github.com/pesaclarity/pesaclarity-app/commit/2470ec418ae54395e7f4042d3a1d19c7e759309e))
+* **consulting:** keep an invoice package's order per invoice and client ([5da7480](https://github.com/pesaclarity/pesaclarity-app/commit/5da7480851b962d892c891aa9465c10d2df131b1))
+* **consulting:** list invoices by status, record payments and forfeit ([a766324](https://github.com/pesaclarity/pesaclarity-app/commit/a766324c5e47fcfeab6a8a3289af055ee9ec492b))
+* **consulting:** match payments to money in, undo matches and manage client credit ([2dd7aaa](https://github.com/pesaclarity/pesaclarity-app/commit/2dd7aaa072cc70c39adfb43fc27bc729774d99f8))
+* **consulting:** offer 5% short as withholding and track WHT certificates ([58a383a](https://github.com/pesaclarity/pesaclarity-app/commit/58a383a83f8e75c5366b8cd84eea3c64b9850e04))
+* **consulting:** offer each offline rate apart, online only on request ([4e9d532](https://github.com/pesaclarity/pesaclarity-app/commit/4e9d5326b690660870f282b1dbb09a226aef22ad))
+* **consulting:** order and check an invoice package before sharing it ([438da90](https://github.com/pesaclarity/pesaclarity-app/commit/438da90cfa3f48589e821a8e9bd13757a711e4d5))
+* **consulting:** pay several invoices of one client from one receipt ([55a7158](https://github.com/pesaclarity/pesaclarity-app/commit/55a715895de2fee2791d9b43e25c0568b16137c0))
+* **consulting:** pick and confirm an invoice's rates offline ([4db3c66](https://github.com/pesaclarity/pesaclarity-app/commit/4db3c662edba56d50b68132c70478533f3b103d4))
+* **consulting:** pick the engagement on a new time entry ([a7fd166](https://github.com/pesaclarity/pesaclarity-app/commit/a7fd1665d5dd192961776b7682f298617975fd7e))
+* **consulting:** plan a monthly retainer and show the budget at current pace ([27e4863](https://github.com/pesaclarity/pesaclarity-app/commit/27e48639135bdac49d8b8cdaeafdee38cf8a2344))
+* **consulting:** post client credits and third-currency receipts in the Books ([9647987](https://github.com/pesaclarity/pesaclarity-app/commit/9647987e23b6c247079b4607462ae71bfec51a71))
+* **consulting:** price from snapshots, post invoices and choose rates ([22a534c](https://github.com/pesaclarity/pesaclarity-app/commit/22a534c837e8dcba5e4125bc326be9397f988977))
+* **consulting:** record a payment with withholding and charges atomically ([87dc6a5](https://github.com/pesaclarity/pesaclarity-app/commit/87dc6a5686c986652a48e2da9fc09c21ff9c0564))
+* **consulting:** record and approve reimbursable expenses with a duplicate check ([9341676](https://github.com/pesaclarity/pesaclarity-app/commit/9341676ce592b7002978192aa4c074ca2c9d08b3))
+* **consulting:** refuse allocations beyond their transaction and report legacy duplicates ([9625f24](https://github.com/pesaclarity/pesaclarity-app/commit/9625f24f8be6b068e8e7a4957655783199dc579c))
+* **consulting:** remember when two clients are not the same ([0101f2b](https://github.com/pesaclarity/pesaclarity-app/commit/0101f2b979f80eb3b768c89c1f8d680acbbaa3ca))
+* **consulting:** resolve older invoices on screen and skip resolved credit sales in the Books ([a3658b7](https://github.com/pesaclarity/pesaclarity-app/commit/a3658b7af1c6643325534af7f587b11f541b06e7))
+* **consulting:** run monthly billing on the database ([bf8e714](https://github.com/pesaclarity/pesaclarity-app/commit/bf8e71488a15aa01a19720d67c10685d5250f3e6))
+* **consulting:** set the invoice template's terms, note and timesheet layout once ([1c1fc71](https://github.com/pesaclarity/pesaclarity-app/commit/1c1fc71a3b182b573d7237ef759e780d9b786427))
+* **consulting:** settle invoices by recorded WHT and charges, grace days, forfeit remaining only ([57cedbf](https://github.com/pesaclarity/pesaclarity-app/commit/57cedbf41670df9092981419426103581032b10b))
+* **consulting:** show how a foreign-currency payment settled and its realised FX ([d74e3c0](https://github.com/pesaclarity/pesaclarity-app/commit/d74e3c0db4df5f93746c45776eaa37252fdbab61))
+* **consulting:** show posting gaps in the Books and on the invoice ([fccffcf](https://github.com/pesaclarity/pesaclarity-app/commit/fccffcf814c8221d1c05c4824227aa5fdcb63476))
+* **consulting:** show the draft's tax line ([3436515](https://github.com/pesaclarity/pesaclarity-app/commit/3436515c0be1e699de72796f6e04ab3092fd03a0))
+* **consulting:** show the KES split and the number an invoice will be issued as ([9e2ed4c](https://github.com/pesaclarity/pesaclarity-app/commit/9e2ed4cc726610cbe67ecc6238b9b8692611cf59))
+* **consulting:** time entries, timer and copy last week in the repository ([4528605](https://github.com/pesaclarity/pesaclarity-app/commit/45286055b58782471dd0092016fafd0821c5f5fc))
+* **data:** add the approved Books links as schema version 80 ([22a50b8](https://github.com/pesaclarity/pesaclarity-app/commit/22a50b850e75bfe92bad66153a0dc7291407b85b))
+* **database:** add schema 81 ledger controls as one additive step ([01168e4](https://github.com/pesaclarity/pesaclarity-app/commit/01168e42cc8a37c42ca7977796980b22af0125b6))
+* **data:** check balances after upgrading ([f703f28](https://github.com/pesaclarity/pesaclarity-app/commit/f703f28483132c07165fdcc7c772efb0acee278b))
+* **data:** keep an encrypted copy and upgrade all or nothing ([aa3c4bf](https://github.com/pesaclarity/pesaclarity-app/commit/aa3c4bfc3ab689cc3efdacfc2c3af315ef4abb4f))
+* **data:** show a safe screen when an upgrade fails ([8563d7d](https://github.com/pesaclarity/pesaclarity-app/commit/8563d7d286630e6e6a4473e938bbdab48d8ed9f9))
+* **db:** add schema 87 filing, project rate and certificate columns ([0185393](https://github.com/pesaclarity/pesaclarity-app/commit/01853935deb6976c38f18c42d9b23f9f95a7e0d1))
+* **db:** seed Begging on existing Personal spaces (schema v83) ([ccd0d70](https://github.com/pesaclarity/pesaclarity-app/commit/ccd0d70fcbaccc5e148414cf9776a702a0d2460a))
+* **debts:** check a loan against the lender and book one dated interest adjustment ([4b8a65f](https://github.com/pesaclarity/pesaclarity-app/commit/4b8a65f730cca80e4fc6a701b8be5e0108065622))
+* **debts:** reconcile a loan against the lender's statement balance ([3221c8a](https://github.com/pesaclarity/pesaclarity-app/commit/3221c8a9f0a58ae694cafb6fae547d4196be05ef))
+* financial and consulting rehabilitation ([82755e5](https://github.com/pesaclarity/pesaclarity-app/commit/82755e50bd121a2b2d12fc15794655fdac4f7552))
+* **home:** ask what needs the person first and confirm a salary before it plans ([a9c394f](https://github.com/pesaclarity/pesaclarity-app/commit/a9c394f4c6ca690885e3e7438a0f7e876049da93))
+* **home:** remember when money in is not salary ([5a6f517](https://github.com/pesaclarity/pesaclarity-app/commit/5a6f517fc46c6940eae4772e968892aa705735a0))
+* **insights:** count Begging spending as a leakage ([35c29be](https://github.com/pesaclarity/pesaclarity-app/commit/35c29be6ec69d7a038177e0bbfb91b4f1a68d26b))
+* **invoices:** render and share an invoice package in its order ([a570749](https://github.com/pesaclarity/pesaclarity-app/commit/a570749ee788d53fd7a3213ac55d732bf4594c8b))
+* **journal:** post changes to a closed month forward with a reason ([47f84f7](https://github.com/pesaclarity/pesaclarity-app/commit/47f84f73c3254bfedf83fce354e6f998075c904e))
+* **journal:** value own transfers between currencies at the rate kept ([af6686c](https://github.com/pesaclarity/pesaclarity-app/commit/af6686c9f0a58971e935071b3f3a4de032e4e6aa))
+* **ledger:** guard live journal entries against duplicate postings (v82) ([b5a115c](https://github.com/pesaclarity/pesaclarity-app/commit/b5a115c335b0df77ea07ec7a86aab5657938c43f))
+* **plan:** attach one photo or PDF as proof when marking paid ([58765c8](https://github.com/pesaclarity/pesaclarity-app/commit/58765c883414d8110394f2a6b22f3e7e95ff7a4b))
+* **plan:** mark a bill paid without a transaction and match its message later ([560dc8c](https://github.com/pesaclarity/pesaclarity-app/commit/560dc8ce18e381bb346b6ced351e0b392146ad10))
+* **review:** explain income changed by version 66 and list money in to review ([02f8d0b](https://github.com/pesaclarity/pesaclarity-app/commit/02f8d0b20816190385afdb87f552ab293a116053))
+* **storage:** add rules for clearing space safely ([8e8e107](https://github.com/pesaclarity/pesaclarity-app/commit/8e8e107434af9829e991a54ce4e8723ffc5f31c1))
+* **storage:** show what the app keeps on the phone ([cbead24](https://github.com/pesaclarity/pesaclarity-app/commit/cbead24de63bcd3b65c64021ba06d39497334dc5))
+* **tax:** add schema 84 statutory KES conversion columns ([13afe57](https://github.com/pesaclarity/pesaclarity-app/commit/13afe5729ff61807ace1753c2ac33e2bd8eb0723))
+* **tax:** add schema 86 auditable tax obligation amendments ([5c04810](https://github.com/pesaclarity/pesaclarity-app/commit/5c04810c01af3e6ca94f137dcf19c67a961d8484))
+* **tax:** gate TOT by income class and band, add VAT, WHT and instalment rules ([80d8fa2](https://github.com/pesaclarity/pesaclarity-app/commit/80d8fa297b8a78a8d7bc78bddcd99fee9660e50a))
+* **tax:** keep obligations with their pack, allocate KRA payments and ask each income class ([7e2e9b4](https://github.com/pesaclarity/pesaclarity-app/commit/7e2e9b48cd4866d4b1057d0b272183fe55a88576))
+* **tax:** list Kenyan rules as dated assumptions to verify with KRA ([c570a0c](https://github.com/pesaclarity/pesaclarity-app/commit/c570a0cc87351b9c9f89212e119538ca6454b982))
+* **tax:** mark obligations filed and keep the year's instalments ([eaf2166](https://github.com/pesaclarity/pesaclarity-app/commit/eaf2166d7dacca3f66ecb930f60c79c260e9746d))
+* **tax:** show amendment history, amend obligations and filing details ([1e09d40](https://github.com/pesaclarity/pesaclarity-app/commit/1e09d404976fec58323e318125e1ce421c2278d7))
+* **tax:** show tax only in business spaces or when turned on ([c11e025](https://github.com/pesaclarity/pesaclarity-app/commit/c11e02576b3093df0d54f73297aff640c415efd3))
+* **tax:** turn on tax tracking in Personal space settings ([5e67a13](https://github.com/pesaclarity/pesaclarity-app/commit/5e67a1331f5a10459a172ffc02acfc05afdd61ee))
+
+
+### Fixes
+
+* **balances:** keep a row's balance line whole at larger text ([595d881](https://github.com/pesaclarity/pesaclarity-app/commit/595d881a5dc3592a4f8c1ecd9f5f37abe3efd854))
+* **books:** convert stock bought to sell in another currency as its transaction ([633a3cd](https://github.com/pesaclarity/pesaclarity-app/commit/633a3cdf647344b3f636a74bdb587bd5d562b3be))
+* **books:** keep withheld tax in an unmarked database open as a Business space ([e36da37](https://github.com/pesaclarity/pesaclarity-app/commit/e36da37d6366c3f73b51c3633faf791281ffec47))
+* **books:** value foreign client credit at its own carrying amount ([41970ed](https://github.com/pesaclarity/pesaclarity-app/commit/41970ed7544298b172676e1cc8f63a8240163305))
+* **consulting:** check back-dated settlements against later history ([e895fda](https://github.com/pesaclarity/pesaclarity-app/commit/e895fda46ce6023de55425650b8a16676772ee2e))
+* **consulting:** check every money input at run time ([a7dd82e](https://github.com/pesaclarity/pesaclarity-app/commit/a7dd82eda491da3c60f5704e624e393be31e4a3c))
+* **consulting:** count only cash as collected ([d52746f](https://github.com/pesaclarity/pesaclarity-app/commit/d52746f4edec5fd197d0c8c9bbfbce3c3f0a86a0))
+* **consulting:** keep a typed rate exactly as parsed ([c4af011](https://github.com/pesaclarity/pesaclarity-app/commit/c4af011de5908820c5d8c0113b47d5b7fa38accb))
+* **consulting:** keep exchange-rate arithmetic exact and pairs valid ([da2ad7c](https://github.com/pesaclarity/pesaclarity-app/commit/da2ad7cab9810b0d310f99ca52bbaa85065649a2))
+* **consulting:** keep payment status apart from overdue ([51dc734](https://github.com/pesaclarity/pesaclarity-app/commit/51dc7349a9a22386498cdd368a375b2c6fe94843))
+* **consulting:** never guess what a comma in a rate means ([e0309c5](https://github.com/pesaclarity/pesaclarity-app/commit/e0309c52e146581f12d201bd3454eff279a46284))
+* **consulting:** no native multiplication before the exact step ([70c6667](https://github.com/pesaclarity/pesaclarity-app/commit/70c6667939e4ab985d24cf51514512a9ffe6356b))
+* **consulting:** pay outside an invoice all or nothing ([2fa337a](https://github.com/pesaclarity/pesaclarity-app/commit/2fa337a9dc12ce2d5affb3ddefa64b3e2e8ee876))
+* **consulting:** preview a project's own rate in the time entry sheet ([50f436e](https://github.com/pesaclarity/pesaclarity-app/commit/50f436e9934cadf04d50c1b2ddc7cfb02e65e29e))
+* **consulting:** refuse an entry named twice in one bill ([4a401e9](https://github.com/pesaclarity/pesaclarity-app/commit/4a401e90545cdabdc83b58c2565ba80d84ae659e))
+* **consulting:** report invoice balances as at a date ([bf7d3be](https://github.com/pesaclarity/pesaclarity-app/commit/bf7d3be893fca21fbd2f591a909fc8ce41b685f3))
+* **consulting:** report the billing position as at a date ([e7573be](https://github.com/pesaclarity/pesaclarity-app/commit/e7573bed1f7126b4e82c2f61d8fb715b4eec91bc))
+* **consulting:** repost supplier Books on linked transaction changes ([af89b16](https://github.com/pesaclarity/pesaclarity-app/commit/af89b16e64ce0239647000ce75c80d314f490b59))
+* **database:** name a full disk, refuse a newer file and verify every upgrade failure path ([3718cc2](https://github.com/pesaclarity/pesaclarity-app/commit/3718cc24c5b0adf7f61ed71664e925ca23840286))
+* **domain:** check money values at run time, not by assert ([e40721f](https://github.com/pesaclarity/pesaclarity-app/commit/e40721f0d48f8a9344c491e1e8f679a09b5dbac4))
+* **invoices:** bill day-rate hours on the timesheet page ([16e8b88](https://github.com/pesaclarity/pesaclarity-app/commit/16e8b88432cb41416732d2eb596f1bc99a34e8bd))
+* **invoices:** never suggest one payment set across currencies ([1760a04](https://github.com/pesaclarity/pesaclarity-app/commit/1760a0447d90acfa566409f6180c3e6b56249802))
+* **invoices:** print PDF amounts with the currency's minor digits ([8a4d94b](https://github.com/pesaclarity/pesaclarity-app/commit/8a4d94b60f74788d9d976c778669d991c4a52e3e))
+* **ledger:** repost consulting Books on any change to what they are made from ([f6814e0](https://github.com/pesaclarity/pesaclarity-app/commit/f6814e0f1ca8499755770b4b4d5a4ba85b7d181b))
+* **onboarding:** stop starting Plan from About you answers ([06875b6](https://github.com/pesaclarity/pesaclarity-app/commit/06875b66a90556231eb4e18b2d7780290c7f62cc))
+* **plan:** list only categories the person planned in ([3676eed](https://github.com/pesaclarity/pesaclarity-app/commit/3676eed40be59bb6eb8d66f3b0ee929f386a4538))
+* **plan:** require confirmation before inferred income starts a payday ([a40e86e](https://github.com/pesaclarity/pesaclarity-app/commit/a40e86e7e9063ecde59f929428bbcdee2ad58244))
+* **plan:** wrap the group legend so twice the text size does not overflow ([ac6247c](https://github.com/pesaclarity/pesaclarity-app/commit/ac6247c59d3507fcb450d44e02de168ad37eabaa))
+* **savings:** label interest figures as estimates, never guaranteed ([c9de170](https://github.com/pesaclarity/pesaclarity-app/commit/c9de170c525d703a21f2767910c3776a89340ab9))
+* **savings:** name withholding rates and add daily and actual/365 estimates ([c1fba46](https://github.com/pesaclarity/pesaclarity-app/commit/c1fba46ddfbe4eebd0c1769981dcf1aae5066827))
+* **storage:** wait for unlock before clearing the cache ([2dbd8dc](https://github.com/pesaclarity/pesaclarity-app/commit/2dbd8dcab198bc67d2691d2b508698dc5f0a8350))
+* **tax:** check KRA payment allocations against the transaction ([dcfb350](https://github.com/pesaclarity/pesaclarity-app/commit/dcfb350bece28f0dae5314fc26691da2b67aa65e))
+* **tax:** count only classified KRA payments against obligations ([9b909a7](https://github.com/pesaclarity/pesaclarity-app/commit/9b909a75087ed90eddb276be3de7227f63343aa7))
+
+
+### Performance
+
+* **ledger:** keep the journal duplicate guard on the source index ([4e2239d](https://github.com/pesaclarity/pesaclarity-app/commit/4e2239d689cbad19a3fbe1d765a127f5d1330d3f))
+
+## [0.5.25](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.24...v0.5.25) (2026-12-13)
+
+
+### Features
+
+* hand-paid loan interest, flat-rate payoff, savings rates in sync and exports ([39e6b25](https://github.com/pesaclarity/pesaclarity-app/commit/39e6b254b3a3545f16237880328f93d0dd7c5739))
+* loan interest entry, how interest is charged, savings rates and fixed deposits ([b078900](https://github.com/pesaclarity/pesaclarity-app/commit/b07890006ac52475000c1e171739de39f7ea0473))
+* loan interest part, personal-space income rules, opening balance gain ([8a803a0](https://github.com/pesaclarity/pesaclarity-app/commit/8a803a0f93654e71ccc031ff0efdf8b2b4e55d20))
+
+
+### Fixes
+
+* money correctness: safe to spend, fees, journal balance ([0bae503](https://github.com/pesaclarity/pesaclarity-app/commit/0bae503179a3588898d7cfb2526031f7a4eeda5e))
+
+## [0.5.24](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.23...v0.5.24) (2026-12-11)
+
+
+### Features
+
+* **app_status:** download code push patches automatically ([#604](https://github.com/pesaclarity/pesaclarity-app/issues/604)) ([5e9f3a8](https://github.com/pesaclarity/pesaclarity-app/commit/5e9f3a88f1c11f2788e6cc70be89970693be1830))
+* **ask:** hide the floating Ask bar unless turned on in Profile ([#606](https://github.com/pesaclarity/pesaclarity-app/issues/606)) ([8d181c9](https://github.com/pesaclarity/pesaclarity-app/commit/8d181c90c511b0654b21a0cd55eb81de8fa09c84))
+
+
+### Fixes
+
+* apply the chosen time zone from the first frame, and count only what stays in a SACCO as saved ([6b752ff](https://github.com/pesaclarity/pesaclarity-app/commit/6b752ff8136160d69e9ca45f0c7ed70fd2b16bd8))
+* **ios:** keep list ends and the Ask bar clear of the floating bars ([#605](https://github.com/pesaclarity/pesaclarity-app/issues/605)) ([9c9a0a7](https://github.com/pesaclarity/pesaclarity-app/commit/9c9a0a7bccacdf5b76533e0e8b65d0c8e0118694))
+
+## [0.5.23](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.22...v0.5.23) (2026-12-08)
+
+
+### Fixes
+
+* **android:** list shorebird.yaml as a plain asset so shorebird release accepts it ([#601](https://github.com/pesaclarity/pesaclarity-app/issues/601)) ([7becf99](https://github.com/pesaclarity/pesaclarity-app/commit/7becf995e4bfcaf6adb7a2004dc331b40712abbb))
+
+## [0.5.22](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.21...v0.5.22) (2026-12-08)
+
+
+### Features
+
+* **android:** add Shorebird OTA updates and update banner ([#596](https://github.com/pesaclarity/pesaclarity-app/issues/596)) ([932b9e1](https://github.com/pesaclarity/pesaclarity-app/commit/932b9e127277f59db196354a3ff095b14279591c))
+* **balances:** bank balances you can trust ([#585](https://github.com/pesaclarity/pesaclarity-app/issues/585)) ([5d6a38a](https://github.com/pesaclarity/pesaclarity-app/commit/5d6a38aa3ec7e3faa04758856650ce614c901c84))
+
+
+### Fixes
+
+* **fuliza:** keep a split payment's time in UTC on phones outside UTC ([774c12b](https://github.com/pesaclarity/pesaclarity-app/commit/774c12b281a899c70869ca3208d002ab0fc53352))
+* **safe-to-spend:** unknown bank balance is unknown, not below zero ([#592](https://github.com/pesaclarity/pesaclarity-app/issues/592)) ([fb6eff4](https://github.com/pesaclarity/pesaclarity-app/commit/fb6eff4ec1d0ad4f84c95cab7adf65434edb0bdf))
+* **shell:** lists scroll clear of the tab and goal bars; goal bar can be closed ([#589](https://github.com/pesaclarity/pesaclarity-app/issues/589)) ([e3cb481](https://github.com/pesaclarity/pesaclarity-app/commit/e3cb4816bcced58f6eb0a9d15beb75cbafaf70d8))
+* **spaces:** make Delete all my data work on iPhone and Android 12+ ([#587](https://github.com/pesaclarity/pesaclarity-app/issues/587)) ([772f514](https://github.com/pesaclarity/pesaclarity-app/commit/772f51477c017ea3c8e3f2cf98e99867e35b85d5))
+* **wrapped:** ledger-level brought in and one kept figure ([#588](https://github.com/pesaclarity/pesaclarity-app/issues/588)) ([8aa7e0b](https://github.com/pesaclarity/pesaclarity-app/commit/8aa7e0b5bea268bd2be04fa5281122a1a208b0da))
+
 ## [0.5.21](https://github.com/pesaclarity/pesaclarity-app/compare/v0.5.20...v0.5.21) (2026-12-07)
 
 
