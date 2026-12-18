@@ -3,8 +3,8 @@ title: Balance or safe to spend?
 description: Why the money in your accounts isn't the same as the money you can spend today, worked through with made-up figures.
 question: I have KES 38,500 in my accounts, so why does the app say I can only spend 1,100?
 order: 1
-updated: 2026-12-17
-appVersion: 0.5.26
+updated: 2026-12-18
+appVersion: 0.7.0
 sourceNote: The sums follow the Google Play version's Safe to spend calculation. No outside fees, rates or rules are used, and the figures are made up.
 ---
 
@@ -12,7 +12,7 @@ Your balance tells you what your accounts hold right now. Safe to spend tells yo
 
 ## Start with what your accounts hold
 
-Open **Balances** from your Profile and you'll see what each account holds, based on its latest message. Say yours look like this:
+Open **Balances** from **Settings › Accounts** and you'll see what each account holds, based on its latest message. Say yours look like this:
 
 | Account                  | Holds (KES) |
 | ------------------------ | ----------: |
@@ -57,5 +57,5 @@ Once the app has seen about two weeks of your spending, it also keeps the daily 
 ## Where to find it in the app
 
 - **Home › Safe to spend today** shows the number and the daily amount under it. Tap the eye if you'd like to hide it.
-- **Profile › Balances** shows what each account holds, and **Check all balances** helps when something doesn't add up.
+- **Settings › Accounts › Balances** shows what each account holds, and **Check all balances** helps when something doesn't add up.
 - **Plan › Bills, income and one-offs** is where the bills that come off first live.

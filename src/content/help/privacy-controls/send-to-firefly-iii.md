@@ -2,7 +2,7 @@
 title: "Send to Firefly III"
 description: "If you run your own Firefly III server, Pesa Clarity can send your transactions to it, one way. They go only to your server, never to ours."
 order: 4
-updated: 2026-11-22
+updated: 2026-12-18
 ---
 
 [Firefly III](https://github.com/firefly-iii/firefly-iii) is a free personal finance manager that you run on your own server, often at home. If you use it, Pesa Clarity can send it the transactions it reads from your M-Pesa and bank messages, so you don't type them again.
@@ -27,7 +27,7 @@ The token stays in your phone's secure storage. It is never in a backup, a log o
 
 ## Set it up
 
-1. On **Home**, tap **Profile** at the top right, then **Firefly III**, under **Backup and restore**.
+1. On **Home**, tap **Settings** at the top right, then **Firefly III**, under **App settings**.
 2. Under **Your server**, type the **Server address**, such as `https://firefly.example.home`.
 3. Paste the token into **Personal access token**. Tap the eye to see what you pasted.
 4. Tap **Check connection**. The app says **Connected to Firefly III** and the version it found.
@@ -35,7 +35,7 @@ The token stays in your phone's secure storage. It is never in a backup, a log o
 6. Choose **Send from**: 1 January this year (the usual), the 1st of this month, or **Everything**.
 7. Tap **Start sending**. The first send can take a while. If you close the app, it carries on next time.
 
-After that, the app sends new changes quietly when the phone is online, after you unlock it and each time you come back to it. Profile shows **Sending to firefly.example.home** and when it last sent.
+After that, the app sends new changes quietly when the phone is online, after you unlock it and each time you come back to it. Settings shows **Sending to firefly.example.home** and when it last sent.
 
 ## Your server's certificate
 

@@ -2,16 +2,17 @@
 title: "Set an account's balance yourself"
 description: "When you know what an account really holds, type it in. The app records the difference as a correction, which you can undo."
 order: 2
-updated: 2026-11-18
+updated: 2026-12-18
 screen: home
-screenCaption: "Home. Profile is the round button at the top right. All records are made up."
+screenCaption: "Home. Settings is the round button at the top right. All records are made up."
+appVersion: 0.7.0
 ---
 
 When you know what an account really holds, type it in. The app records the difference as a correction, which you can undo.
 
 ## Set the balance
 
-1. On **Home**, tap **Profile** at the top right, then **Balances**.
+1. On **Home**, tap **Settings** at the top right, then **Accounts**, then **Balances**.
 2. Tap the account.
 3. Tap **Set the balance**.
 4. Type what the account holds now. If you owe Fuliza, choose **Owes Fuliza** and type what you owe.

@@ -3,7 +3,7 @@ title: Keeping business and household money apart
 description: Use Spaces so a shop's takings aren't mistaken for money to spend at home, and pay yourself like an employee. A worked example with made-up figures.
 question: My shop money and my own money are on the same M-Pesa, so how do I tell them apart?
 order: 3
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 When the shop's takings and your own money sit in the same place, a good sales day can feel like a pay rise, and before you know it the stock money has gone on school shoes. Pesa Clarity keeps them apart with Spaces, so you can have one for yourself, one for the business, and one for the home if you share costs with someone.
@@ -11,14 +11,14 @@ When the shop's takings and your own money sit in the same place, a good sales d
 ## Setting up your spaces
 
 - **Personal** is for your own money, and it's ready the first time you open the app.
-- **Business** is one you add from **Spaces**. You choose whether it sells **Products**, **Services** or **Both**, and a shop gets the Today, Money, People, Stock and Insights tabs.
+- **Business** is one you add from **Settings › Manage spaces**. You choose whether it sells **Products**, **Services** or **Both**, and a shop gets the Today, Money, People, Stock and Insights tabs.
 - **Household** is optional and covers shared home costs. You can share it with up to 6 people by sending each other locked files.
 
 Each space reads the accounts you give it. If the shop has its own M-Pesa line or bank account, give that to the Business space and keep your own line in Personal. The app can tell two M-Pesa lines on the same phone apart.
 
 ## If you use one M-Pesa for everything
 
-Plenty of people run everything through one line, and that works too. If a payment lands in the wrong space, use **Move to** to send it to the right one and pick its category there. Any money your Personal M-Pesa is holding for the business is kept separate and left out of what's safe for you to spend.
+Plenty of people run everything through one line, and that works too. If a payment lands in the wrong space, use **Switch to** to send it to the right one and pick its category there. Any money your Personal M-Pesa is holding for the business is kept separate and left out of what's safe for you to spend.
 
 ## Baraka's week at the kiosk
 
