@@ -165,7 +165,7 @@ export const screens = {
   home: {
     file: "home",
     name: "Home",
-    alt: "Pesa Clarity Home screen: All sorted, nothing to check; Safe to spend today KES 903.20, about KES 846 a day for 6 days; a daily-amount streak card; For you cards for bills this week and Mondays costing five times a Sunday; and Since payday",
+    alt: "Pesa Clarity Home screen: Safe to spend today KES 903.20, about KES 846 a day for 6 days, with a Calculation link; a daily-amount streak card; For you cards for bills this week and Mondays costing five times a Sunday; and the Ask about your money bar",
     caption: "Can I spend today? Safe to spend first, then what needs you.",
   },
   activity: {
@@ -177,7 +177,7 @@ export const screens = {
   plan: {
     file: "plan",
     name: "Plan",
-    alt: "Plan screen for November 2026: My plan lasts to 24 November at 1,133 a day; 106,500 planned of 110,000 income with 3,500 free, split into debt, tax reserve, living, school and savings; and spending by category for food, eating out and transport against their budgets",
+    alt: "Plan screen for December 2026: My plan lasts to 25 December at 2,125 a day; 103,500 planned of 110,000 income with 6,500 free, split into living and school; and spending by category against budgets, with groceries 1,300 of 40,000 and transport over by 200",
     caption: "Is the month on track? What you planned against what you spent.",
   },
   myPlan: {
@@ -196,7 +196,7 @@ export const screens = {
   personalBalanceCheck: {
     file: "personal-balance-check",
     name: "Balance check",
-    alt: "Balance check screen: one thing to fix, where it went with fees and Fuliza charges per account, an M-Pesa balance KES 1,200 short because a payment was counted twice, a KCB account already right with 50 matches, and a Fix it button",
+    alt: "Balance check screen: one thing to fix, where it went with fees and Fuliza charges per account, lineage gaps, an M-Pesa balance KES 1,200 short because a payment was counted twice, a KCB account already right with 50 matches, and a Fix it button",
     caption: "Why doesn't my balance add up? Where the money went.",
   },
   goals: {
@@ -232,7 +232,7 @@ export const screens = {
   accounts: {
     file: "accounts",
     name: "My accounts",
-    alt: "My accounts screen with totals in USD, M-Pesa in KES, two Equity Bank accounts told apart by account number, one in KES and one in USD, and cash in SSP",
+    alt: "My accounts screen with a Balances row for four accounts, totals in USD, M-Pesa in KES, two Equity Bank accounts told apart by account number, one in KES and one in USD, and cash in SSP",
     caption: "What each account holds, in its own currency.",
   },
   currencies: {
@@ -340,19 +340,19 @@ export const screens = {
   consultingTimesheet: {
     file: "consulting-timesheet",
     name: "Timesheet",
-    alt: "Timesheet for the week of 30 November, with billable and unbilled hours per day for one client and buttons for the month view, invoices and adding time",
+    alt: "Timesheet for the week of 30 November, with billable and unbilled hours per day for one client and buttons for the calendar, the month view, invoices and adding time",
     caption: "Where did my hours go? Billable and unbilled time.",
   },
   consultingHome: {
     file: "consulting-home",
     name: "Consulting overview",
-    alt: "Consulting overview: do next with unbilled hours, late invoices and money in to match; what clients owe in euros by how late; withholding tax certificates; and clients",
+    alt: "Consulting overview: do next with unbilled hours, late invoices and money in to match; what is outstanding in euros by how late; nothing received yet this month; and withholding tax certificates",
     caption: "What to do next, and who owes you by how late.",
   },
   consultingClient: {
     file: "consulting-client",
     name: "Client",
-    alt: "Client workspace for a sample client: a note that no KRA PIN is saved, a possible duplicate client to review, the balance in euros from two open invoices, an engagement, invoices and unbilled hours",
+    alt: "Client workspace for a sample client, with Edit and Archive: a note that no KRA PIN is saved, a possible duplicate client to review, the balance in euros from two open invoices, profitability, and an engagement",
     caption: "One client's balance, engagements and hours.",
   },
   consultingPackage: {
@@ -370,7 +370,7 @@ export const screens = {
   support: {
     file: "support",
     name: "Support Pesa Clarity",
-    alt: "Support screen in the F-Droid build: free and it stays free, an amount drop-down set to 200, a Give 200 with M-Pesa button, what it costs, your gifts and Don't ask me again",
+    alt: "Support screen in the F-Droid build: free and it stays free, an amount drop-down set to 200, a Give 200 with M-Pesa button, costs, your gifts and Don't ask me again",
     caption: "Free, and giving never unlocks anything (F-Droid build).",
   },
 } as const satisfies Record<string, Screen>;

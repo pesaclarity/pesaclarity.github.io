@@ -44,8 +44,10 @@ const pageFor: Record<string, { href: string; label: string } | undefined> = {
   >
     <p class="caption source">
       Drawn from version {version},{" "}
-      <a href={commitUrl}>commit {source.commit.slice(0, 7)}</a>. Google Play
-      has version {playBuild.version}.
+      <a href={commitUrl}>commit {source.commit.slice(0, 7)}</a>
+      {version === playBuild.version
+        ? ", the version on Google Play."
+        : `. Google Play has version ${playBuild.version}.`}
     </p>
     <nav aria-label="Screens by kind of money">
       <ul class="section-links">
