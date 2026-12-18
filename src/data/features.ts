@@ -172,7 +172,7 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "What tax might I owe?",
-        body: "Turnover Tax and income tax estimates, and money set aside for tax.",
+        body: "Turnover Tax and income tax estimates, and money set aside for tax. Turn on Tax computation in Settings first.",
         where: "Insights › Tax",
         label: "estimate",
       },
@@ -242,7 +242,7 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "What tax might I owe?",
-        body: "Turnover Tax and income tax estimates, plus the tax your clients withheld.",
+        body: "Turnover Tax and income tax estimates, plus the tax your clients withheld. Turn on Tax computation in Settings first.",
         where: "More › Tax",
         label: "estimate",
       },
