@@ -6,13 +6,13 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 
 ## Where things stand
 
-| Phase                        | Status                                                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
-| 1. Discovery and audit       | Done, 17 Dec 2026                                                                                        |
-| 2. Strategy and architecture | Approved, 18 Dec 2026                                                                                    |
-| 3. Visual exploration        | Direction A chosen; visual system proposed in [visual-system.md](visual-system.md), waiting for approval |
-| 4. Detailed screen design    | Not started                                                                                              |
-| 5. Build, test and release   | Not started. Nothing is merged or deployed without approval                                              |
+| Phase                        | Status                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| 1. Discovery and audit       | Done, 17 Dec 2026                                                                       |
+| 2. Strategy and architecture | Approved, 18 Dec 2026                                                                   |
+| 3. Visual exploration        | Approved, 18 Dec 2026: direction A and [visual-system.md](visual-system.md)             |
+| 4. Detailed screen design    | Batch 1 (9 pages) in [screens-batch-1.md](screens-batch-1.md), for review; batch 2 next |
+| 5. Build, test and release   | Not started. Nothing is merged or deployed without approval                             |
 
 ## The files
 
@@ -24,6 +24,7 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 | [style-guide.md](style-guide.md)                             | How the site writes                                      |
 | [glossary.md](glossary.md)                                   | One name for every feature and money term                |
 | [visual-system.md](visual-system.md)                         | Direction A: tokens, type, layout, states and components |
+| [screens-batch-1.md](screens-batch-1.md)                     | Specs for the first nine page designs                    |
 | [migration-plan.md](migration-plan.md)                       | What happens to each existing page, in what order        |
 
 ## Decisions
@@ -35,7 +36,7 @@ Decision 1 was made by the owner. The rest are working assumptions taken from th
 | 1   | Visual direction                           | **Decided:** A, "Statement"                                                                             |
 | 2   | Brand colour drift                         | Assumed: align the site to `brand/tokens.json`, and add separate danger tokens                          |
 | 3   | Language                                   | Assumed: Kenyan English with British spelling, and no Kiswahili pages while the app has no Kiswahili UI |
-| 4   | Screenshots                                | Assumed: build them from the Play tag; until then, label v0.6.0 screens "In testing"                    |
+| 4   | Screenshots                                | **Resolved:** they are already built from the Play tag (`src/data/screens-source.json`, v0.5.26)        |
 | 5   | Is v0.6.0 on Play?                         | **Open.** Only the owner can check the Play Console. Copy is written for 0.5.26                         |
 | 6   | Statement analyser                         | Assumed: keep it, linked from the footer and Learn                                                      |
 | 7   | SDG colours                                | Assumed: neutral goal labels instead of red and pink chips                                              |
