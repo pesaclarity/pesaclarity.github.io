@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import SectionNav from "../components/SectionNav.astro";
 import { links } from "../data/site";
 import { withBase } from "../lib/paths";
 
@@ -14,32 +13,53 @@ const updated = "30 October 2026";
   description="What Pesa Clarity does, your part, and the law that applies."
 >
   <PageHead
-    eyebrow="Terms"
+    crumbs={[{ href: withBase("/privacy/"), label: "Privacy" }]}
     title="Terms"
     lead="What Pesa Clarity does, your part, and the law that applies."
+    width="prose"
   >
-    <p class="legal-version muted">
-      Version {version}, updated {updated}.
+    <p class="meta">
+      <span>Version {version}</span>
+      <span>Updated {updated}</span>
     </p>
+    <nav aria-label="Sections of the terms">
+      <ul class="section-links">
+        <li>
+          <a href="#the-short-version">Short version</a>
+        </li>
+        <li>
+          <a href="#who-can-use-it">Who can use it</a>
+        </li>
+        <li>
+          <a href="#what-the-app-does">What the app does</a>
+        </li>
+        <li>
+          <a href="#your-part">Your part</a>
+        </li>
+        <li>
+          <a href="#your-account">Your account</a>
+        </li>
+        <li>
+          <a href="#open-source">Open source</a>
+        </li>
+        <li>
+          <a href="#changes">Changes</a>
+        </li>
+        <li>
+          <a href="#our-responsibility">Our responsibility</a>
+        </li>
+        <li>
+          <a href="#kenyan-law">Kenyan law</a>
+        </li>
+        <li>
+          <a href="#questions">Questions</a>
+        </li>
+      </ul>
+    </nav>
   </PageHead>
-  <SectionNav
-    label="Sections of the terms"
-    items={[
-      { id: "the-short-version", label: "Short version" },
-      { id: "who-can-use-it", label: "Who can use it" },
-      { id: "what-the-app-does", label: "What the app does" },
-      { id: "your-part", label: "Your part" },
-      { id: "your-account", label: "Your account" },
-      { id: "open-source", label: "Open source" },
-      { id: "changes", label: "Changes" },
-      { id: "our-responsibility", label: "Our responsibility" },
-      { id: "kenyan-law", label: "Kenyan law" },
-      { id: "questions", label: "Questions" },
-    ]}
-  />
-  <section class="section legal-body" aria-label="Terms">
-    <div class="container terms-page">
-      <div class="prose">
+  <section class="page-section tight-top rule-top" aria-label="Terms">
+    <div class="wrap wrap-prose reading">
+      <div class="prose-body">
         <h2 id="the-short-version">The short version</h2>
         <p>
           Pesa Clarity is a free app that turns your M-Pesa and bank messages
@@ -133,22 +153,7 @@ const updated = "30 October 2026";
 </Base>
 
 <style>
-  .legal-version {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
-  }
-
-  .legal-body {
-    border-top: 0;
-    padding-top: var(--space-6);
-  }
-
-  h2 {
-    margin-top: var(--space-7);
-    font-size: var(--text-xl);
-  }
-
-  h2:first-child {
+  .prose-body h2:first-child {
     margin-top: 0;
   }
 </style>

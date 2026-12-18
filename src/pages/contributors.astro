@@ -30,288 +30,209 @@ const totals = [
   description="The people who build Pesa Clarity, and how to reach them."
 >
   <PageHead
-    eyebrow="Contributors"
+    crumbs={[{ href: withBase("/open-source/"), label: "Open source" }]}
     title="Built in the open"
     lead={`Pesa Clarity is made by the people below, across its ${contributorRepos.length} repositories on GitHub. The numbers are counted from GitHub each time the site is built, and leave out bots.`}
   >
-    <p class="muted small-note counted">Counted {formatDate(counted)}.</p>
+    <p class="meta">
+      {totals.map((t) => (
+        <span>
+          <strong class="figure">{t.n}</strong> {t.label}
+        </span>
+      ))}
+      <span>Counted {formatDate(counted)}</span>
+    </p>
   </PageHead>
 
-  <section class="section totals-section" aria-label="Totals">
-    <div class="container">
-      <ul class="totals" role="list">
-        {totals.map((t) => (
-          <li>
-            <span class="total-n number">{t.n}</span>
-            <span class="muted">{t.label}</span>
-          </li>
-        ))}
-      </ul>
+  <section class="page-section band" aria-labelledby="people-title">
+    <div class="wrap">
+      <h2 id="people-title">Who builds it</h2>
+      <div class="table-scroll">
+        <table class="ruled-table stacked people">
+          <thead>
+            <tr>
+              <th scope="col">Person</th>
+              <th scope="col" class="num">
+                Commits
+              </th>
+              <th scope="col" class="num">
+                Pull requests merged
+              </th>
+              <th scope="col">Repositories</th>
+              <th scope="col">First and latest</th>
+            </tr>
+          </thead>
+          <tbody>
+            {contributors.map((p) => (
+              <tr>
+                <th scope="row">
+                  <span class="who">
+                    {p.avatar ? (
+                      <img
+                        class="avatar"
+                        src={withBase(p.avatar)}
+                        width="40"
+                        height="40"
+                        alt={`GitHub picture of ${p.name ?? p.login}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <span class="avatar initials" aria-hidden="true">
+                        {initials(p)}
+                      </span>
+                    )}
+                    <span>
+                      {p.name ?? p.login}
+                      <a href={`https://github.com/${p.login}`}>@{p.login}</a>
+                    </span>
+                  </span>
+                </th>
+                <td class="num" data-label="Commits">
+                  {p.commits.toLocaleString("en-KE")}
+                </td>
+                <td class="num" data-label="Pull requests merged">
+                  {p.prs.toLocaleString("en-KE")}
+                </td>
+                <td data-label="Repositories">{p.repos.join(", ")}</td>
+                <td data-label="First and latest">
+                  {formatDate(p.first)} to {formatDate(p.latest)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="people-title">
-    <div class="container">
-      <h2 id="people-title" class="section-title">
-        Who builds it
-      </h2>
-      <ul class="cards cards-3 people" role="list">
-        {contributors.map((p) => (
-          <li class="card-item person rise-in">
-            <div class="who">
-              {p.avatar ? (
-                <img
-                  class="avatar"
-                  src={withBase(p.avatar)}
-                  width="48"
-                  height="48"
-                  alt={`GitHub picture of ${p.name ?? p.login}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ) : (
-                <span class="avatar initials" aria-hidden="true">
-                  {initials(p)}
-                </span>
-              )}
-              <div>
-                <h3>{p.name ?? p.login}</h3>
-                <a href={`https://github.com/${p.login}`}>@{p.login}</a>
-              </div>
-            </div>
-            <dl class="stats">
-              <div>
-                <dt>Commits</dt>
-                <dd class="number">{p.commits.toLocaleString("en-KE")}</dd>
-              </div>
-              <div>
-                <dt>PRs merged</dt>
-                <dd class="number">{p.prs.toLocaleString("en-KE")}</dd>
-              </div>
-              <div>
-                <dt>Repos</dt>
-                <dd class="number">{p.repos.length}</dd>
-              </div>
-            </dl>
-            <ul class="repos" role="list" aria-label="Repositories">
-              {p.repos.map((r) => (
-                <li class="tag">{r}</li>
-              ))}
-            </ul>
-            <p class="dates">
-              First <span class="number">{formatDate(p.first)}</span> · Latest{" "}
-              <span class="number">{formatDate(p.latest)}</span>
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="counted-title">
-    <div class="container narrow">
-      <h2 id="counted-title" class="section-title">
-        How it is counted
-      </h2>
-      <div class="prose counted-list">
-        <ul>
-          <li>
+  <section class="page-section" aria-labelledby="counted-title">
+    <div class="wrap layout-pair">
+      <h2 id="counted-title">How it is counted</h2>
+      <ul class="ruled">
+        <li>
+          <span class="ruled-detail">
             Commits are counted on each repository's main branch, by GitHub
             account.
-          </li>
-          <li>Merged pull requests count for the person who opened them.</li>
-          <li>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-detail">
+            Merged pull requests count for the person who opened them.
+          </span>
+        </li>
+        <li>
+          <span class="ruled-detail">
             First and latest are the days of each person's first and newest
             commit or merged pull request.
-          </li>
-          <li>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-detail">
             Bots are left out: dependabot, release-please, github-actions,
             renovate, coding agents, and any account ending in [bot]. So are
             commits GitHub cannot match to an account.
-          </li>
-          <li>
+          </span>
+        </li>
+        <li>
+          <span class="ruled-detail">
             Only the GitHub name, account and picture are shown. Email addresses
             are never collected or published.
-          </li>
-        </ul>
-      </div>
+          </span>
+        </li>
+      </ul>
     </div>
   </section>
 
   <section
     id="contact"
-    class="section section-alt"
+    class="page-section band"
     aria-labelledby="contact-title"
   >
-    <div class="container">
-      <h2 id="contact-title" class="section-title">
-        Get in touch
-      </h2>
-      <ul class="cards cards-3 contacts" role="list">
-        <li class="card-item contact rise-in">
-          <h3>Help with the app</h3>
-          <p>
-            Something wrong, or a question? Write to us and a person answers.
-          </p>
-          <a
-            class="button button-primary"
-            href={supportMail("Pesa Clarity help")}
-          >
-            Email us
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p class="small muted">
+          Security problems go to the{" "}
+          <a href={withBase("/security/#report")}>private report</a>, never an
+          issue. Report problems with this website in the{" "}
+          <a href={`${links.webSource}/issues`}>website issues</a>.
+        </p>
+      </div>
+      <ul class="ruled">
+        <li class="ruled-link">
+          <a href={supportMail("Pesa Clarity help")}>
+            <span class="ruled-title">Help with the app</span>
+            <span class="ruled-detail">Write to us and a person answers</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
           </a>
         </li>
-        <li class="card-item contact rise-in">
-          <h3>Report a problem</h3>
-          <p>
-            Found a bug or a bank it reads wrongly, or have an idea? Open a
-            public issue on GitHub.
-          </p>
-          <a class="button button-secondary" href={links.appIssues}>
-            App issues
+        <li class="ruled-link">
+          <a href={links.appIssues}>
+            <span class="ruled-title">Report a problem</span>
+            <span class="ruled-detail">A public issue on GitHub</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
           </a>
         </li>
-        <li class="card-item contact rise-in">
-          <h3>Help build it</h3>
-          <p>
-            You can write code, a parser for your bank or a fix to this site.
-            Start with the guide.
-          </p>
-          <a
-            class="button button-secondary"
-            href={withBase("/docs/contribute/")}
-          >
-            How to contribute
+        <li class="ruled-link">
+          <a href={withBase("/docs/contribute/")}>
+            <span class="ruled-title">Help build it</span>
+            <span class="ruled-detail">
+              Code, a parser for your bank or a fix to this site
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
           </a>
         </li>
       </ul>
-      <p class="muted small-note contact-note">
-        Security problems go to the{" "}
-        <a href={withBase("/security/#report")}>private report</a>, never an
-        issue. Report problems with this website in the{" "}
-        <a href={`${links.webSource}/issues`}>website issues</a>.
-      </p>
     </div>
   </section>
 </Base>
 
 <style>
-  .small-note {
-    font-size: var(--text-sm);
-    margin: 0;
-  }
-  .contact-note {
+  .people {
     margin-top: var(--space-5);
   }
-  .counted {
-    margin-top: var(--space-4);
-  }
-  .people,
-  .contacts,
-  .counted-list {
-    margin-top: var(--space-5);
-  }
-  .narrow > * {
-    max-width: 48rem;
-  }
-  .totals-section {
-    border-top: 0;
-    padding-block: var(--space-6);
-  }
-  .totals {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  @media (min-width: 52rem) {
-    .totals {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  .totals li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-  .total-n {
-    font-size: var(--text-number);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .person {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
+
   .who {
     display: flex;
     align-items: center;
     gap: var(--space-3);
   }
-  .who h3 {
-    margin: 0;
-  }
+
   .who a {
+    display: block;
+    font-weight: 400;
     font-size: var(--text-sm);
   }
+
   .avatar {
     flex: none;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    border: 1px solid var(--color-border);
+    background: var(--color-page);
+    object-fit: cover;
   }
+
   .initials {
     display: grid;
     place-items: center;
-    background: var(--color-subtle);
-    color: var(--color-text);
-    font-family: var(--font-display);
     font-weight: 600;
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3);
-    margin: 0;
-    padding-block: var(--space-3);
-    border-block: 1px solid var(--color-border);
-  }
-  .stats dt {
     font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    border: 1px solid var(--color-rule);
   }
-  .stats dd {
-    margin: 0;
-    font-size: var(--text-xl);
-    font-weight: 600;
+
+  .ruled .ruled-detail {
+    font-size: var(--text-base);
   }
-  .repos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .dates {
-    margin: 0;
+
+  .ruled-link .ruled-detail {
     font-size: var(--text-sm);
-  }
-  .contact {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .contact p {
-    flex: 1;
-  }
-  .contact .button {
-    align-self: flex-start;
-    max-width: 100%;
-    overflow-wrap: anywhere;
   }
 </style>

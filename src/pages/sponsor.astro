@@ -1,66 +1,79 @@
 ---
-import { darkScreen } from "../lib/screens";
+/*
+ * Support the project (design/screens-batch-2.md): give by M-Pesa through
+ * CitaPay (or SPONSOR_URL), what gifts pay for, giving in the app, privacy,
+ * and other ways to help. Giving unlocks nothing.
+ */
 import Base from "../layouts/Base.astro";
-import PageHead from "../components/PageHead.astro";
-import { links, screens, sponsor, sponsorCosts } from "../data/site";
+import Shot from "../components/Shot.astro";
+import { links, sponsor, sponsorCosts } from "../data/site";
 import { withBase } from "../lib/paths";
+
+const amounts = sponsor.amounts.map((a) => a.toLocaleString("en-KE"));
+const amountWords = `${amounts.slice(0, -1).join(", ")} or ${amounts.at(-1)}`;
 ---
 
 <Base
-  title="Sponsor Pesa Clarity"
+  title="Support the project"
   description="Pesa Clarity is free, with no ads and no investors. A small gift helps get it onto the App Store and keeps it running."
 >
-  <PageHead
-    eyebrow="Sponsor"
-    title="Pesa Clarity is free, and you can help keep it that way"
-    lead="There are no ads, no investors and no selling of data, and your money data stays on your phone. People who find the app useful pay for the rest."
-  />
-  <section class="section give-section" aria-labelledby="give-title">
-    <div class="container">
-      <div class="give card">
-        <h2 id="give-title">Buy us a coffee</h2>
-        <p class="muted">
-          One-time gifts by <span class="nowrap">M-Pesa</span>. Choose{" "}
-          {sponsor.amounts.map((a, i) => (
-            <>
-              <span class="number">{a.toLocaleString("en-KE")}</span>
-              {i < sponsor.amounts.length - 2
-                ? ", "
-                : i === sponsor.amounts.length - 2
-                  ? " or "
-                  : ""}
-            </>
-          ))}{" "}
-          shillings, or any amount.
+  <section class="page-section" aria-labelledby="page-title">
+    <div class="wrap layout-statement">
+      <div>
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol>
+            <li>
+              <a href={withBase("/about/")}>About</a>
+            </li>
+          </ol>
+        </nav>
+        <h1 id="page-title">
+          Pesa Clarity is free, and you can help keep it that way
+        </h1>
+        <p class="lead">
+          There are no ads, no investors and no selling of data. People who find
+          the app useful pay for the rest. Giving never unlocks anything,
+          because every feature is free for everyone.
         </p>
         {sponsor.url ? (
-          <div class="button-row">
-            <a class="button button-primary button-large" href={sponsor.url}>
+          <div class="actions">
+            <a class="btn btn-primary" href={sponsor.url}>
               Give with <span class="nowrap">M-Pesa</span>
             </a>
           </div>
         ) : (
-          <p class="soon" data-sponsor="soon">
-            Giving by <span class="nowrap">M-Pesa</span> opens here soon. Until
-            then, a star on GitHub or telling a friend helps too.
+          <p data-sponsor="soon">
+            Giving by <span class="nowrap">M-Pesa</span> opens here soon.
           </p>
         )}
-        <p class="muted small">
-          Paid through {sponsor.provider}. <span class="nowrap">M-Pesa</span>{" "}
-          asks for your PIN as usual. Giving never unlocks anything, because
-          every feature is free for everyone.
+        <p class="caption">
+          One-time gifts of {amountWords} shillings, or any amount, paid through{" "}
+          {sponsor.provider}. <span class="nowrap">M-Pesa</span> asks for your
+          PIN as usual.
+        </p>
+      </div>
+      <div>
+        <h2 class="h3">What your gift pays for</h2>
+        <ul class="ruled">
+          {sponsorCosts.map((c) => (
+            <li>
+              <span class="ruled-title">{c.title}</span>
+              <span class="ruled-detail">{c.body}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted after">
+          Each year we will post what came in and what it paid for.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="in-app-title">
-    <div class="container in-app">
+  <section class="page-section band" aria-labelledby="in-app-title">
+    <div class="wrap layout-pair">
       <div>
-        <h2 id="in-app-title" class="section-title">
-          Giving in the app
-        </h2>
-        <p class="section-lead">
+        <h2 id="in-app-title">Giving in the app</h2>
+        <p>
           The F-Droid build has a Support screen in Profile, and now and then it
           shows a quiet card on Home. The card never appears in the first 30
           days or when money is tight, and never again once you say so.
@@ -70,176 +83,86 @@ import { withBase } from "../lib/paths";
           the app. Their Support screen links to this page instead.
         </p>
       </div>
-      <figure class="shot">
-        <img
-          class:list={[{ "screen-light": darkScreen(screens.support.file) }]}
-          src={withBase(`/screens/${screens.support.file}.webp`)}
-          width="390"
-          height="844"
-          alt={screens.support.alt}
-          loading="lazy"
-          decoding="async"
-        />
-        {darkScreen(screens.support.file) && (
-          <img
-            class="screen-dark"
-            src={withBase(`/screens/${darkScreen(screens.support.file)}.webp`)}
-            width="390"
-            height="844"
-            alt={screens.support.alt}
-            loading="lazy"
-            decoding="async"
-          />
-        )}
-        <figcaption>{screens.support.name}</figcaption>
-      </figure>
+      <Shot screen="support" caption="Support, in the F-Droid build." />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="why-title">
-    <div class="container">
-      <h2 id="why-title" class="section-title">
-        What your gift pays for
-      </h2>
-      <p class="section-lead">
-        The app is on Google Play but not on the App Store yet. Publishing there
-        costs money, and sponsorship pays for it so the app can reach more
-        people safely. The rest keeps it running.
-      </p>
-      <ul class="cards cards-3 why-cards" role="list">
-        {sponsorCosts.map((c) => (
-          <li class="card-item rise-in">
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
+  <section class="page-section" aria-labelledby="privacy-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="privacy-title">Your gift and your privacy</h2>
+        <p>
+          {sponsor.provider} handles the payment and sees what any{" "}
+          <span class="nowrap">M-Pesa</span> payment shows: your phone number,
+          the name on the account and the amount, and any note you type. We
+          receive only the money and the <span class="nowrap">M-Pesa</span>{" "}
+          notice of it, and never sell or share it. Nothing from the app is sent
+          when you give. CitaPay's <a href={links.citapayTerms}>terms</a> cover
+          the payment, and our{" "}
+          <a href={withBase("/privacy/")}>privacy policy</a> says more.
+        </p>
+        <p>
+          <strong>
+            We never call you, never send an <span class="nowrap">M-Pesa</span>{" "}
+            request you didn't start, and never ask for your PIN.
+          </strong>
+        </p>
+      </div>
+      <div>
+        <h2>Other ways to help</h2>
+        <ul class="ruled">
+          <li class="ruled-link">
+            <a href={links.star}>
+              <span class="ruled-title">Star the app on GitHub</span>
+              <span class="ruled-detail">So more people find it</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
           </li>
-        ))}
-      </ul>
-      <p class="muted after">
-        Each year we will post what came in and what it paid for.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section-alt" aria-labelledby="privacy-title">
-    <div class="container narrow">
-      <h2 id="privacy-title" class="section-title">
-        Your gift and your privacy
-      </h2>
-      <p>
-        {sponsor.provider} handles the payment and sees what any{" "}
-        <span class="nowrap">M-Pesa</span> payment shows: your phone number, the
-        name on the account and the amount, and any note you type. We receive
-        only the money and the <span class="nowrap">M-Pesa</span> notice of it,
-        and never sell or share it. Nothing from the app is sent when you give.
-        CitaPay's <a href={links.citapayTerms}>terms</a> cover the payment, and
-        our <a href={withBase("/privacy/")}>privacy policy</a> says more.
-      </p>
-      <p class="warning">
-        We never call you, never send an <span class="nowrap">M-Pesa</span>{" "}
-        request you didn't start, and never ask for your PIN.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="other-title">
-    <div class="container narrow">
-      <h2 id="other-title" class="section-title">
-        Other ways to help
-      </h2>
-      <ul class="help-list">
-        <li>
-          <a href={links.star}>Star the app on GitHub</a>, so more people find
-          it.
-        </li>
-        <li>
-          <a href={links.parserContributing}>Add your bank</a>, so its messages
-          are read too.
-        </li>
-        <li>
-          <a href={links.appIssues}>Report a bug</a> or{" "}
-          <a href={links.contribute}>help build it</a>.
-        </li>
-      </ul>
+          <li class="ruled-link">
+            <a href={links.parserContributing}>
+              <span class="ruled-title">Add your bank</span>
+              <span class="ruled-detail">So its messages are read too</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </li>
+          <li class="ruled-link">
+            <a href={links.appIssues}>
+              <span class="ruled-title">Report a bug</span>
+              <span class="ruled-detail">On GitHub</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </li>
+          <li class="ruled-link">
+            <a href={links.contribute}>
+              <span class="ruled-title">Help build it</span>
+              <span class="ruled-detail">Code, message rules or words</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .give-section {
-    border-top: 0;
-    padding-top: var(--space-4);
-  }
-
-  .give {
-    display: grid;
-    gap: var(--space-3);
-    max-width: 40rem;
-  }
-
-  .give h2 {
-    margin: 0;
-  }
-
-  .narrow > * {
-    max-width: 48rem;
-  }
-
-  .why-cards {
-    margin-top: var(--space-5);
+  .h3 {
+    margin: 0 0 var(--space-3);
   }
 
   .after {
-    margin: var(--space-5) 0 0;
+    margin-top: var(--space-3);
   }
 
-  .help-list {
-    margin: var(--space-5) 0 0;
-    padding-left: 1.2em;
-  }
-
-  .help-list li + li {
-    margin-top: var(--space-2);
-  }
-
-  .in-app {
-    display: grid;
-    gap: var(--space-5);
-    align-items: start;
-  }
-
-  @media (min-width: 62rem) {
-    .in-app {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    }
-  }
-
-  .shot {
-    margin: 0;
-    display: grid;
-    justify-items: center;
-    gap: var(--space-2);
-  }
-
-  .shot img {
-    width: min(100%, 18rem);
-    height: auto;
-    border-radius: 1.5rem;
-    border: 1px solid var(--color-border);
-  }
-
-  .soon {
-    margin: 0;
-    font-weight: 600;
-  }
-
-  .small {
-    font-size: 0.875rem;
-    margin: 0;
-  }
-
-  .warning {
-    padding: var(--space-3) var(--space-4);
-    border-radius: 1rem;
-    border: 1px solid var(--color-warning);
+  .nowrap {
+    white-space: nowrap;
   }
 </style>

@@ -16,7 +16,7 @@ const count = (id: string) => pages.filter((p) => p.data.section === id).length;
   description="How Pesa Clarity works, and how to build on it: parser packs, rayo, the ML models, the server, the security model and reproducible builds."
 >
   <PageHead
-    eyebrow="Developers"
+    crumbs={[{ href: withBase("/open-source/"), label: "Open source" }]}
     title="Developer documentation"
     lead="How Pesa Clarity works, and how to build on it. Every page is written in its own repository and copied here when the site is built."
   >
@@ -31,29 +31,26 @@ const count = (id: string) => pages.filter((p) => p.data.section === id).length;
     </div>
   </PageHead>
 
-  <section class="section sections" aria-labelledby="sections-title">
-    <div class="container">
-      <h2 id="sections-title" class="section-title">
-        Browse by section
-      </h2>
-      <p class="section-lead">
+  <section class="page-section band" aria-labelledby="sections-title">
+    <div class="wrap">
+      <h2 id="sections-title">Browse by section</h2>
+      <p class="intro">
         The pages are copied from {Object.keys(lock.repos).length} repositories
         at pinned commits, and each one links to its source and to where you can
         edit it.
       </p>
-      <ul class="section-grid" role="list">
+      <ul class="ruled sections">
         {docSections.map((s) => (
-          <li class="rise-in">
-            <a class="link-card" href={withBase(`/docs/${s.id}/`)}>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-              <span class="tags">
-                {s.sources.map((src) => (
-                  <span class="tag tag-code">{src}</span>
-                ))}
+          <li class="ruled-link">
+            <a href={withBase(`/docs/${s.id}/`)}>
+              <span class="ruled-title">{s.title}</span>
+              <span class="ruled-detail">{s.body}</span>
+              <span class="ruled-detail source">
+                {s.sources.join(", ")} · {count(s.id)}{" "}
+                {count(s.id) === 1 ? "page" : "pages"}
               </span>
-              <span class="link-card-foot">
-                {count(s.id)} {count(s.id) === 1 ? "page" : "pages"} →
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
               </span>
             </a>
           </li>
@@ -65,33 +62,22 @@ const count = (id: string) => pages.filter((p) => p.data.section === id).length;
 
 <style>
   .head-search {
-    max-width: 40rem;
+    max-width: 36rem;
     margin-top: var(--space-6);
   }
 
-  .sections {
-    border-top: 0;
-    padding-top: var(--space-6);
-  }
-
-  .section-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-4);
-    list-style: none;
-    margin: var(--space-5) 0 0;
-    padding: 0;
-  }
-
-  .section-grid .link-card {
-    padding: var(--space-5);
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-3);
+  .intro {
+    max-width: var(--width-prose);
     color: var(--color-text-muted);
+  }
+
+  .sections {
+    margin-top: var(--space-5);
+    max-width: var(--width-wide-prose);
+  }
+
+  .source {
+    font-family: var(--font-mono, monospace);
+    font-size: var(--text-caption);
   }
 </style>

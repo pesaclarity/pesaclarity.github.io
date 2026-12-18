@@ -33,7 +33,7 @@ export const problems: readonly Problem[] = [
 ];
 
 export interface Goal {
-  /** The goal's number, which also picks its colour (--color-sdg-<n>). */
+  /** The goal's number. */
   n: 1 | 8 | 10;
   goal: string;
   target: string;
@@ -57,8 +57,8 @@ export const goals: readonly Goal[] = [
       "By 2030, ensure that all men and women, in particular the poor and the vulnerable, have equal rights to economic resources, as well as access to basic services, ownership and control over land and other forms of property, inheritance, natural resources, appropriate new technology and financial services, including microfinance",
     source: "https://sdgs.un.org/goals/goal1",
     how: "Helps people understand and plan the money they already hold in M-Pesa and the bank, with a daily amount that lasts until the next money comes.",
-    features: "Safe to spend today, Until the next money, Debts and Insights",
-    href: withBase("/features/#personal"),
+    features: "Safe to spend today, My plan, Debts and Insights",
+    href: withBase("/features/personal/"),
   },
   {
     n: 8,
@@ -71,7 +71,7 @@ export const goals: readonly Goal[] = [
     how: "Gives micro and small businesses proper books in plain words, with receipts, invoices, tax estimates and reports they can take to a Sacco, a bank or an accountant.",
     features:
       "Business space, Sell, Proper books, Receipts and invoices, Tax estimates",
-    href: withBase("/features/#product-sellers"),
+    href: withBase("/features/retail/"),
   },
   {
     n: 10,
@@ -82,8 +82,7 @@ export const goals: readonly Goal[] = [
       "By 2030, empower and promote the social, economic and political inclusion of all, irrespective of age, sex, disability, race, ethnicity, origin, religion or economic or other status",
     source: "https://sdgs.un.org/goals/goal10",
     how: "Every feature is free for everyone, it runs on older 32-bit and Android Go phones and works without internet, and its plans fit money that doesn't come monthly.",
-    features:
-      "Free for everyone, 32-bit builds, works offline, Until the next money",
+    features: "Free for everyone, 32-bit builds, works offline, My plan",
     href: withBase("/install/"),
   },
 ];

@@ -104,66 +104,7 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-.container {
-  width: 100%;
-  max-width: var(--width-content);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.prose {
-  max-width: var(--width-prose);
-}
-
 .muted {
-  color: var(--color-text-muted);
-}
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-3);
-}
-
-.section {
-  padding-block: clamp(3.5rem, 2rem + 4vw, 5.5rem);
-  border-top: 1px solid var(--color-border);
-}
-
-.section-alt {
-  background: var(--color-surface);
-  border-block: 1px solid var(--color-border);
-}
-
-.section-head {
-  max-width: 44rem;
-  margin-bottom: var(--space-7);
-}
-
-.section-head h2 {
-  font-size: var(--text-section);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin-bottom: var(--space-4);
-}
-
-.section-head > p:last-child {
-  margin: 0;
-  font-size: var(--text-lg);
-  color: var(--color-text-muted);
-}
-
-.section-intro {
-  max-width: var(--width-prose);
-  margin-bottom: var(--space-6);
-}
-
-.section-intro > p {
-  font-size: var(--text-lg);
   color: var(--color-text-muted);
 }
 
@@ -172,12 +113,6 @@ code {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   padding: var(--space-5);
-}
-
-.grid {
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 }
 
 .button {
@@ -221,12 +156,6 @@ code {
   background: var(--color-subtle);
 }
 
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
 .skip-link {
   position: absolute;
   left: var(--space-4);
@@ -267,75 +196,6 @@ main:focus {
   margin-bottom: var(--space-6);
 }
 
-.cards {
-  display: grid;
-  gap: var(--space-4);
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-@media (min-width: 40rem) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 62rem) {
-  .cards-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .cards-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.card-item {
-  padding: var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-}
-
-.section-alt .card-item {
-  background: var(--color-background);
-}
-
-.card-item h3 {
-  font-size: var(--text-lg);
-  margin: 0;
-}
-
-.card-item p {
-  margin: var(--space-2) 0 0;
-  color: var(--color-text-muted);
-}
-
-.after-cards {
-  margin-top: var(--space-6);
-}
-
-.split {
-  display: grid;
-  gap: var(--space-4) var(--space-8);
-  align-items: start;
-}
-
-.split > * {
-  min-width: 0;
-}
-
-@media (min-width: 62rem) {
-  .split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  }
-
-  .split .label {
-    margin: 0;
-  }
-}
-
 .statement {
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem);
@@ -343,29 +203,7 @@ main:focus {
   margin-bottom: var(--space-5);
 }
 
-.button-large {
-  min-height: 3.25rem;
-  padding-inline: var(--space-6);
-}
-
 /* Closing call to action */
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  padding: clamp(2rem, 1rem + 4vw, 4rem);
-  border-radius: var(--radius-large);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.cta h2 {
-  font-size: var(--text-section);
-  letter-spacing: -0.03em;
-  margin: 0;
-}
 
 /* Keeps a name such as M-Pesa on one line. */
 .nowrap {
@@ -768,105 +606,12 @@ main:focus {
 }
 
 /* A box to write to us. */
-.contact-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-}
-
-.contact-box h2,
-.contact-box h3 {
-  margin: 0 0 var(--space-1);
-}
-
-.contact-box p {
-  margin: 0;
-  color: var(--color-text-muted);
-}
 
 /* Small grey tags, such as a repository name. */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.1rem 0.6rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-background);
-  font-size: var(--text-sm);
-}
-
-.tag-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
-}
 
 /* Cards that are links as a whole. */
-.link-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-6);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.link-card:hover {
-  border-color: var(--color-text-muted);
-}
-
-.link-card h3 {
-  margin: 0;
-  font-size: var(--text-lg);
-}
-
-.link-card p {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-.link-card .link-card-foot {
-  margin-top: auto;
-  padding-top: var(--space-4);
-  font-weight: 600;
-  color: var(--color-brand-link);
-}
 
 /* A UN goal's number on its colour, used with the goal's name in text. */
-.sdg {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--color-rule-strong);
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: 1.25rem;
-}
-
-.sdg-1 {
-  background: none;
-}
-
-.sdg-8 {
-  background: none;
-}
-
-.sdg-10 {
-  background: none;
-}
 
 /* A page's opening: eyebrow, title and one line under it. The same on
    Features, Screens, Learn and Questions. */
@@ -882,30 +627,7 @@ main:focus {
   margin-bottom: var(--space-4);
 }
 
-.page-lead {
-  max-width: 40rem;
-  margin: 0;
-  font-size: var(--text-lg);
-  line-height: 1.5;
-  color: var(--color-text-muted);
-}
-
 /* A section's title, the same size on every page. */
-.section-title {
-  font-size: var(--text-section);
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  margin: 0 0 var(--space-3);
-  max-width: 22ch;
-}
-
-.section-lead {
-  max-width: 40rem;
-  margin: 0 0 var(--space-7);
-  font-size: var(--text-lg);
-  line-height: 1.5;
-  color: var(--color-text-muted);
-}
 
 /*
  * Stacked cards (components/FeatureCard.astro in a .stack list). On a screen
@@ -914,33 +636,6 @@ main:focus {
  * scroll timelines and motion is welcome, a card being covered sinks back a
  * little. The page always scrolls as normal.
  */
-.stack {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-5);
-  timeline-scope:
-    --stack-2, --stack-3, --stack-4, --stack-5, --stack-6, --stack-7, --stack-8,
-    --stack-9, --stack-10;
-}
-
-.stack > * {
-  transform-origin: 50% 0;
-}
-
-@media (min-height: 44rem) {
-  .stack > * {
-    position: sticky;
-    top: calc(
-      var(--header-h) + var(--subnav-h) + 1rem + min(var(--i, 0), 6) * 0.9rem
-    );
-  }
-
-  .stack {
-    padding-bottom: var(--space-6);
-  }
-}
 
 @supports (animation-timeline: view()) {
   @media (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
@@ -1680,6 +1375,9 @@ details.ruled-details[open] > summary::after {
     display: block;
     font-size: var(--text-caption);
     color: var(--color-text-muted);
+  }
+  .ruled-table.stacked .num {
+    text-align: left;
   }
 }
 

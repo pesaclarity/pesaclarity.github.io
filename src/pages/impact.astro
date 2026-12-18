@@ -1,7 +1,13 @@
 ---
+/*
+ * Impact (design/screens-batch-2.md): the problem, the three UN targets
+ * the app aims to contribute to, quoted word for word with their sources,
+ * and how we talk about it. Goals are named in words; no goal colours.
+ */
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import ClosingBand from "../components/ClosingBand.astro";
+import Notice from "../components/Notice.astro";
+import NextStep from "../components/NextStep.astro";
 import { withBase } from "../lib/paths";
 import { goals, notEndorsed, problems, sources } from "../data/impact";
 ---
@@ -11,230 +17,143 @@ import { goals, notEndorsed, problems, sources } from "../data/impact";
   description="The problem Pesa Clarity solves, and the UN Sustainable Development Goals it aims to contribute to."
 >
   <PageHead
-    eyebrow="Impact"
+    crumbs={[{ href: withBase("/about/"), label: "About" }]}
     title="Clear money for everyone"
     lead="Pesa Clarity reads your M-Pesa and bank SMS on your phone, privately and for free, and turns them into a plan and simple books."
   />
 
-  <section id="problem" class="section first" aria-labelledby="problem-title">
-    <div class="container">
-      <h2 id="problem-title" class="section-title">
-        The problem it solves
-      </h2>
-      <ul class="cards problems" role="list">
+  <section
+    id="problem"
+    class="page-section band"
+    aria-labelledby="problem-title"
+  >
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="problem-title">The problem it solves</h2>
+        <p>
+          So Pesa Clarity reads the messages already on your phone and turns
+          them into a daily plan, and for a business, simple books. Nothing
+          leaves your phone to do it.
+        </p>
+        <p>
+          <a href={withBase("/security/#on-your-phone")}>
+            What stays on your phone
+          </a>
+        </p>
+      </div>
+      <ul class="ruled">
         {problems.map((p) => (
-          <li class="card-item rise-in">
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
+          <li>
+            <span class="ruled-title">{p.title}</span>
+            <span class="ruled-detail">{p.body}</span>
           </li>
         ))}
       </ul>
-      <div class="answer">
-        <p class="statement">
-          So Pesa Clarity reads the messages already on your phone and turns
-          them into a daily plan, and for a business, simple books.
-        </p>
-        <p class="muted">
-          Nothing leaves your phone to do it. See{" "}
-          <a href={withBase("/security/#on-your-phone")}>
-            what stays on your phone
-          </a>
-          .
-        </p>
-      </div>
     </div>
   </section>
 
-  <section id="goals" class="section section-alt" aria-labelledby="goals-title">
-    <div class="container">
-      <h2 id="goals-title" class="section-title">
-        The goals it aims to serve
-      </h2>
-      <p class="section-lead">
-        It aims to serve three of the UN Sustainable Development Goals, and in
-        each one the target that the app's features reach.
+  <section id="goals" class="page-section" aria-labelledby="goals-title">
+    <div class="wrap">
+      <h2 id="goals-title">The goals it aims to serve</h2>
+      <p class="lead">
+        It aims to contribute to three of the UN Sustainable Development Goals,
+        and in each one to the target the app's features reach.
       </p>
-      <ul class="goals" role="list">
+      <ol class="goals">
         {goals.map((g) => (
-          <li class="goal rise-in">
-            <div class="goal-head">
-              <span class={`sdg sdg-${g.n}`} aria-hidden="true">
-                {g.n}
-              </span>
-              <div>
-                <p class="goal-name">
-                  Goal {g.n}: {g.goal}
-                </p>
-                <h3>Target {g.target}</h3>
-              </div>
+          <li class="goal layout-pair">
+            <div>
+              <p class="label-text goal-name">
+                Goal {g.n}: {g.goal}
+              </p>
+              <h3>Target {g.target}</h3>
+              <blockquote class="wording" cite={g.source}>
+                <p>{g.wording}</p>
+              </blockquote>
+              <p class="caption">
+                Quoted from{" "}
+                <a href={g.source}>the goal's page on sdgs.un.org</a>
+              </p>
             </div>
-            <blockquote class="wording" cite={g.source}>
-              <p>{g.wording}</p>
-            </blockquote>
-            <p class="how">{g.how}</p>
-            <p class="features muted">
-              <span class="features-label">Features:</span> {g.features}
-            </p>
-            <a class="more" href={g.href}>
-              See the features
+            <div>
+              <p>{g.how}</p>
+              <p class="small muted">Features: {g.features}</p>
+              <p>
+                <a href={g.href}>See the features</a>
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <Notice>
+        <p>
+          <strong>How we talk about it.</strong> Pesa Clarity aims to contribute
+          to these targets. It doesn't claim to reach them, and it has no
+          measured results yet. {notEndorsed}
+        </p>
+      </Notice>
+    </div>
+  </section>
+
+  <section
+    id="sources"
+    class="page-section rule-top"
+    aria-labelledby="sources-title"
+  >
+    <div class="wrap layout-pair">
+      <h2 id="sources-title">Sources</h2>
+      <ul class="ruled">
+        {sources.map((s) => (
+          <li class="ruled-link">
+            <a href={s.href}>
+              <span class="ruled-title">{s.label}</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
             </a>
           </li>
         ))}
       </ul>
-      <div class="honest">
-        <h3>How we talk about it</h3>
-        <p>
-          Pesa Clarity aims to contribute to these targets. It doesn't claim to
-          achieve them, and it has no measured results yet. {notEndorsed}
-        </p>
-      </div>
     </div>
   </section>
 
-  <section id="sources" class="section" aria-labelledby="sources-title">
-    <div class="container narrow">
-      <h2 id="sources-title" class="section-title">
-        Sources
-      </h2>
-      <ul class="sources" role="list">
-        {sources.map((s) => (
-          <li>
-            <a href={s.href}>{s.label}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-  <ClosingBand />
+  <NextStep
+    title="Help keep it free"
+    text="Gifts pay for the App Store account, the servers and time. Giving unlocks nothing."
+    href={withBase("/sponsor/")}
+    label="Support the project"
+  />
 </Base>
 
 <style>
-  .first {
-    border-top: 0;
-    padding-top: var(--space-6);
-  }
-
-  .problems {
-    margin-block: var(--space-5) var(--space-7);
-  }
-
-  .narrow > * {
-    max-width: 48rem;
-  }
-
-  .answer {
-    max-width: 44rem;
-  }
-
-  .answer .muted {
-    margin: 0;
-  }
-
   .goals {
-    display: grid;
-    gap: var(--space-4);
     list-style: none;
-    margin: var(--space-5) 0 0;
+    margin: var(--space-6) 0;
     padding: 0;
-  }
-
-  @media (min-width: 62rem) {
-    .goals {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    border-top: 1px solid var(--color-rule-strong);
   }
 
   .goal {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    min-width: 0;
-    padding: var(--space-6);
-    background: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-large);
-  }
-
-  .goal-head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .goal-name {
-    margin: 0;
-    font-size: var(--text-sm);
+    margin: 0 0 var(--space-1);
     color: var(--color-text-muted);
   }
 
   .goal h3 {
-    margin: 0;
-    font-size: var(--text-lg);
+    margin: 0 0 var(--space-3);
   }
 
   .wording {
-    margin: 0;
+    margin: 0 0 var(--space-2);
     padding-left: var(--space-4);
-    border-left: 3px solid var(--color-border);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    border-left: 2px solid var(--color-rule-strong);
   }
 
   .wording p {
     margin: 0;
-  }
-
-  .how {
-    flex: 1;
-    margin: 0;
-  }
-
-  .features {
-    margin: 0;
-    font-size: var(--text-sm);
-  }
-
-  .features-label {
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  .more {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    min-height: var(--size-touch-target);
-    font-weight: 600;
-  }
-
-  .honest {
-    max-width: 44rem;
-    margin-top: var(--space-6);
-  }
-
-  .honest h3 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-lg);
-  }
-
-  .honest p {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-
-  .sources {
-    list-style: none;
-    margin: var(--space-5) 0 0;
-    padding: 0;
-  }
-
-  .sources li {
-    padding: var(--space-3) 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .sources li:first-child {
-    padding-top: 0;
-    border-top: 0;
   }
 </style>

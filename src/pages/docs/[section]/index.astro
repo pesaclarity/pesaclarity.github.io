@@ -29,19 +29,23 @@ const others = docSections.filter((s) => s.id !== section.id);
     title={section.title}
     lead={section.body}
   />
-  <section class="section pages" aria-labelledby="pages-title">
-    <div class="container">
+  <section class="page-section tight-top" aria-labelledby="pages-title">
+    <div class="wrap">
       <h2 id="pages-title" class="visually-hidden">
         Pages
       </h2>
-      <ul class="page-list" role="list">
+      <ul class="ruled page-list">
         {pages.map((p) => (
-          <li class="rise-in">
-            <a class="link-card" href={docUrl(p)}>
-              <h3>{p.data.title}</h3>
-              {p.data.description && <p>{p.data.description}</p>}
-              <span class="tag tag-code">{sourceName(p)}</span>
-              <span class="link-card-foot">Read the page →</span>
+          <li class="ruled-link">
+            <a href={docUrl(p)}>
+              <span class="ruled-title">{p.data.title}</span>
+              {p.data.description && (
+                <span class="ruled-detail">{p.data.description}</span>
+              )}
+              <span class="ruled-detail source">{sourceName(p)}</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
             </a>
           </li>
         ))}
@@ -49,12 +53,10 @@ const others = docSections.filter((s) => s.id !== section.id);
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="others-title">
-    <div class="container">
-      <h2 id="others-title" class="section-title">
-        Other sections
-      </h2>
-      <ul class="chips" role="list">
+  <section class="page-section band" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 id="others-title">Other sections</h2>
+      <ul class="section-links">
         {others.map((s) => (
           <li>
             <a href={withBase(`/docs/${s.id}/`)}>{s.short ?? s.title}</a>
@@ -66,27 +68,12 @@ const others = docSections.filter((s) => s.id !== section.id);
 </Base>
 
 <style>
-  .pages {
-    border-top: 0;
-    padding-top: var(--space-6);
-  }
-
   .page-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    gap: var(--space-4);
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    max-width: var(--width-wide-prose);
   }
 
-  .page-list .link-card {
-    padding: var(--space-5);
-  }
-
-  .page-list .tag {
-    align-self: flex-start;
-    margin-top: var(--space-2);
-    color: var(--color-text-muted);
+  .source {
+    font-family: var(--font-mono, monospace);
+    font-size: var(--text-caption);
   }
 </style>

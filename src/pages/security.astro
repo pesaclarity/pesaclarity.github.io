@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import SectionNav from "../components/SectionNav.astro";
+import NextStep from "../components/NextStep.astro";
 import { withBase } from "../lib/paths";
 import { links } from "../data/site";
 
@@ -47,8 +47,8 @@ const threats = [
   },
   {
     when: "If someone studies the models",
-    title: "Your updates stay private",
-    body: "Updates are clipped and noised on your phone, and combined with others' before we see them.",
+    title: "Nothing is sent to study",
+    body: "The app sends no training updates today; it learns from your confirmed categories on your phone. If sending updates is ever added, it will be opt-in, and the policy will change first.",
   },
   {
     when: "If you don't trust us",
@@ -68,48 +68,59 @@ const threats = [
     data-pagefind-filter="area:Help"
   >
     <PageHead
-      eyebrow="Security"
+      crumbs={[{ href: withBase("/privacy/"), label: "Privacy" }]}
       title="Your money stays yours"
       lead="Pesa Clarity works out your budget on your phone. Our server does a few narrow jobs and never sees a transaction. Here is what that means, and how you can check it."
     >
-      <div class="button-row head-actions">
-        <a class="button button-primary" href="#report">
+      <div class="actions">
+        <a class="btn btn-primary" href="#report">
           Report a vulnerability
         </a>
-        <a class="button button-secondary" href="#verify">
-          Verify the app
-        </a>
+        <a href="#verify">Verify the app</a>
       </div>
+      <nav aria-label="Security topics">
+        <ul class="section-links">
+          <li>
+            <a href="#on-your-phone">On your phone</a>
+          </li>
+          <li>
+            <a href="#server">Our server</a>
+          </li>
+          <li>
+            <a href="#threats">Threat model</a>
+          </li>
+          <li>
+            <a href="#report">Report a vulnerability</a>
+          </li>
+          <li>
+            <a href="#verify">Verify the app</a>
+          </li>
+        </ul>
+      </nav>
     </PageHead>
-    <SectionNav
-      label="Security topics"
-      items={[
-        { id: "on-your-phone", label: "On your phone" },
-        { id: "server", label: "Our server" },
-        { id: "threats", label: "Threat model" },
-        { id: "report", label: "Report a vulnerability" },
-        { id: "verify", label: "Verify the app" },
-      ]}
-    />
 
-    <section id="on-your-phone" class="section" aria-labelledby="phone-title">
-      <div class="container narrow">
-        <h2 id="phone-title" class="section-title">
-          What stays on your phone
-        </h2>
+    <section
+      id="on-your-phone"
+      class="page-section band"
+      aria-labelledby="phone-title"
+    >
+      <div class="wrap layout-pair">
         <div>
-          <p class="statement">
+          <h2 id="phone-title">What stays on your phone</h2>
+          <p class="lead-small">
             Your messages, transactions, statements, budgets, debts, goals, and
             the questions you ask about them.
           </p>
-          <p class="muted">
+        </div>
+        <div>
+          <p>
             They sit in an encrypted database. Its key is held by your phone's
             secure hardware. With app lock on, the key is released only after
             you unlock the app with your PIN, fingerprint or Face ID. Without
             app lock, it is released when the app opens. Once a message is read,
             its text is deleted.
           </p>
-          <p class="muted">
+          <p>
             If you turn on Firefly III sync, your transactions go from your
             phone straight to the Firefly III server you choose, never through
             ours. The app talks only to the server you typed and follows no
@@ -120,121 +131,112 @@ const threats = [
             plain connection is allowed only to a server on your home network,
             after a warning.
           </p>
-          <p class="source muted">
+          <p class="caption">
             From the privacy policy:{" "}
-            <a href={withBase("/privacy/")}>What stays on your phone</a> and{" "}
-            <a href={withBase("/privacy/")}>Firefly III</a>.
+            <a href={withBase("/privacy/#policy")}>What stays on your phone</a>{" "}
+            and Firefly III.
           </p>
         </div>
       </div>
     </section>
 
-    <section
-      id="server"
-      class="section section-alt"
-      aria-labelledby="server-title"
-    >
-      <div class="container">
-        <h2 id="server-title" class="section-title">
-          What our server can and can't see
-        </h2>
-        <div class="see">
-          <div class="see-card">
-            <h3>
-              <span class="dot" aria-hidden="true"></span>Can see
-            </h3>
-            <ul class="see-list can" role="list">
-              {canSee.map((s) => (
-                <li>{s}</li>
+    <section id="server" class="page-section" aria-labelledby="server-title">
+      <div class="wrap">
+        <h2 id="server-title">What our server can and can't see</h2>
+        <div class="layout-pair see">
+          <div>
+            <h3>It can see</h3>
+            <ul class="ruled">
+              {canSee.map((t) => (
+                <li>
+                  <span class="ruled-detail">{t}</span>
+                </li>
               ))}
             </ul>
           </div>
-          <div class="see-card">
-            <h3>
-              <span class="dot dot-red" aria-hidden="true"></span>Can't see
-            </h3>
-            <ul class="see-list cant" role="list">
-              {cantSee.map((s) => (
-                <li>{s}</li>
+          <div>
+            <h3>It can't see</h3>
+            <ul class="ruled">
+              {cantSee.map((t) => (
+                <li>
+                  <span class="ruled-detail">{t}</span>
+                </li>
               ))}
             </ul>
-            <p class="muted no-account">
+            <p class="small muted no-account">
               You can use the app without an account. It then contacts our
-              server only for the daily update check and any crash report you
-              choose to send.
+              server only for the daily update check, the monthly count unless
+              you switch it off, and any crash report you choose to send.
             </p>
           </div>
         </div>
-        <p class="source muted">
-          From the privacy policy:{" "}
-          <a href={withBase("/privacy/")}>What our server holds</a> and{" "}
-          <a href={withBase("/privacy/")}>Who runs our server</a>. The server's
-          own account:{" "}
+        <p class="caption source">
+          Other services see a little too: Shorebird for app patches, GitHub for
+          the larger Ask model and, if you count money in other currencies, the
+          exchange-rate service.{" "}
+          <a href={withBase("/privacy/")}>Everything the app sends</a>. The
+          server's own account:{" "}
           <a href={withBase("/docs/server/overview/")}>Server overview</a>.
         </p>
       </div>
     </section>
 
-    <section id="threats" class="section" aria-labelledby="threats-title">
-      <div class="container">
-        <h2 id="threats-title" class="section-title">
-          The threat model, in short
-        </h2>
-        <ul class="cards cards-3" role="list">
+    <section
+      id="threats"
+      class="page-section band"
+      aria-labelledby="threats-title"
+    >
+      <div class="wrap">
+        <h2 id="threats-title">The threat model, in short</h2>
+        <ul class="ruled threats">
           {threats.map((t) => (
-            <li class="card-item threat rise-in">
-              <p class="eyebrow">{t.when}</p>
-              <h3>{t.title}</h3>
-              <p>{t.body}</p>
+            <li>
+              <span class="ruled-title">
+                <span class="when">{t.when}.</span> {t.title}
+              </span>
+              <span class="ruled-detail">{t.body}</span>
             </li>
           ))}
         </ul>
-        <div class="button-row after-cards">
-          <a class="button button-secondary" href={withBase("/docs/security/")}>
-            The security docs
-          </a>
-          <a class="button button-secondary" href={withBase("/privacy/")}>
-            Privacy policy
-          </a>
+        <p class="small">
+          <a href={withBase("/docs/security/")}>The security docs</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="report" class="page-section" aria-labelledby="report-title">
+      <div class="wrap layout-pair">
+        <div>
+          <h2 id="report-title">Report a vulnerability</h2>
+          <p class="lead-small">
+            Report it privately on GitHub. Open the affected repository, then go
+            to Security › Report a vulnerability.
+          </p>
+        </div>
+        <div>
+          <p>
+            Please don't open a public issue. We reply within 3 working days. We
+            ask you to wait 90 days, or until a fix ships, before you disclose
+            it, and we credit reporters who want credit.
+          </p>
+          <p>
+            <a class="btn btn-secondary" href={links.security}>
+              Read the security policy
+            </a>
+          </p>
         </div>
       </div>
     </section>
 
     <section
-      id="report"
-      class="section section-alt"
-      aria-labelledby="report-title"
+      id="verify"
+      class="page-section rule-top"
+      aria-labelledby="verify-title"
     >
-      <div class="container narrow">
-        <h2 id="report-title" class="section-title">
-          Report a vulnerability
-        </h2>
+      <div class="wrap layout-pair">
+        <h2 id="verify-title">Verify the app</h2>
         <div>
-          <p class="statement">
-            Report it privately on GitHub. Open the affected repository, then go
-            to Security › Report a vulnerability.
-          </p>
-          <p class="muted">
-            Please don't open a public issue. We reply within 3 working days. We
-            ask you to wait 90 days, or until a fix ships, before you disclose
-            it, and we credit reporters who want credit.
-          </p>
-          <div class="button-row">
-            <a class="button button-primary" href={links.security}>
-              Read the security policy
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="verify" class="section" aria-labelledby="verify-title">
-      <div class="container narrow">
-        <h2 id="verify-title" class="section-title">
-          Verify the app
-        </h2>
-        <div>
-          <ol class="verify-steps">
+          <ol class="steps">
             <li>
               Read the code that handles your money: the{" "}
               <a href={links.appSource}>app</a>, the{" "}
@@ -249,123 +251,69 @@ const threats = [
             </li>
           </ol>
           <div class="prose-body">
-            <pre data-language="sh"><code>diffoscope pesaclarity-foss.apk my-build.apk
+            <pre
+              data-language="sh"
+              tabindex="0"
+              aria-label="Commands to compare the builds"
+            ><code>diffoscope pesaclarity-foss.apk my-build.apk
 apksigcopier compare pesaclarity-foss.apk --unsigned my-build.apk</code></pre>
           </div>
-          <div class="button-row">
-            <a
-              class="button button-secondary"
-              href={withBase("/docs/verify/reproducible-builds/")}
-            >
+          <p>
+            <a href={withBase("/docs/verify/reproducible-builds/")}>
               Step-by-step guide
             </a>
-          </div>
+          </p>
         </div>
       </div>
     </section>
   </div>
+
+  <NextStep
+    title="Read the privacy policy"
+    text="What the app sends, why, and how to stop it."
+    href={withBase("/privacy/")}
+    label="What leaves your phone"
+  />
 </Base>
 
 <style>
-  .head-actions {
-    margin-top: var(--space-6);
-  }
-
-  .narrow > * {
-    max-width: 48rem;
-  }
-
-  .section-title + * {
-    margin-top: var(--space-5);
-  }
-
-  .source {
-    margin: var(--space-5) 0 0;
-    font-size: var(--text-sm);
+  .lead-small {
+    font-size: var(--text-lead);
+    line-height: 1.45;
   }
 
   .see {
-    display: grid;
-    gap: var(--space-4);
+    margin-top: var(--space-5);
   }
 
-  @media (min-width: 52rem) {
-    .see {
-      grid-template-columns: 1fr 1fr;
-    }
+  .see h3 {
+    margin: 0 0 var(--space-3);
   }
 
-  .see-card {
-    padding: var(--space-6);
-    background: var(--color-background);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-large);
+  .see .ruled-detail,
+  .threats .ruled-detail {
+    font-size: var(--text-base);
   }
 
-  .see-card h3 {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .dot {
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    background: var(--color-text);
-  }
-
-  .dot-red {
-    background: var(--color-brand-link);
-  }
-
-  .see-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .see-list li {
-    position: relative;
-    padding: var(--space-3) 0 var(--space-3) var(--space-6);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .see-list li:first-child {
-    border-top: 0;
-  }
-
-  .see-list li::before {
-    position: absolute;
-    left: 0.15rem;
-    font-weight: 700;
-  }
-
-  .can li::before {
-    content: "✓";
-  }
-
-  .cant li::before {
-    content: "✕";
-    color: var(--color-brand-link);
+  .see .ruled-detail {
+    color: var(--color-text);
   }
 
   .no-account {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
+    margin-top: var(--space-4);
   }
 
-  .threat .eyebrow {
-    font-size: var(--text-sm);
-    margin-bottom: var(--space-2);
+  .source {
+    margin-top: var(--space-6);
   }
 
-  .verify-steps {
-    padding-left: 1.3em;
-    margin-bottom: var(--space-5);
+  .threats {
+    margin: var(--space-5) 0;
+    max-width: var(--width-wide-prose);
   }
 
-  .verify-steps li + li {
-    margin-top: var(--space-3);
+  .when {
+    color: var(--color-text-muted);
+    font-weight: 400;
   }
 </style>

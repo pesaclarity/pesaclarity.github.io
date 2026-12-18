@@ -111,33 +111,19 @@ for (const { name, html } of pages) {
     assert.equal(inline.length, 1, "one inline script, the theme switch");
     assert.equal(inline[0][1], "", "the theme script has no attributes");
     assert.match(inline[0][2], /data-theme-switch/);
-    // Any other script is the search, the docs' controls, the home demo or
-    // the section bar,
-    // files of this site, each on the pages that use it.
+    // Any other script is the search, the docs' controls, the analyser or
+    // the home demo: files of this site, each on the pages that use it.
     for (const [, attrs, body] of scripts.filter((s) => /\ssrc=/.test(s[1]))) {
       assert.match(
         attrs,
         new RegExp(
-          `src="${base}/_astro/(Search|DocBody|analyse|Demo|SectionNav)[^"]+\\.js"`,
+          `src="${base}/_astro/(Search|DocBody|analyse|Demo)[^"]+\\.js"`,
         ),
       );
       assert.equal(body.trim(), "");
       if (/DocBody/.test(attrs)) assert.match(name, /^docs\/[^/]+\/[^/]+\//);
       else if (/analyse/.test(attrs)) assert.equal(name, "analyse/index.html");
       else if (/Demo/.test(attrs)) assert.equal(name, "index.html");
-      else if (/SectionNav/.test(attrs))
-        assert.ok(
-          [
-            "features/index.html",
-            "screens/index.html",
-            "faq/index.html",
-            "install/index.html",
-            "security/index.html",
-            "privacy/index.html",
-            "terms/index.html",
-          ].includes(name),
-          name,
-        );
       else assert.match(html, /data-search-input/);
     }
     assert.doesNotMatch(html, /\son[a-z]+="/i);

@@ -5,6 +5,7 @@ import PageHead from "./PageHead.astro";
 import { withBase } from "../lib/paths";
 import { products, type ProductRelease } from "../lib/changes";
 import { links } from "../data/site";
+import { playBuild } from "../data/product";
 
 /* /changes/ and /changes/<product>/: the filter is plain links, one page
    per product, so it needs no script. */
@@ -33,11 +34,19 @@ const named: Record<string, string> = {
   server: "the server",
 };
 const productName = product ? (named[product.id] ?? product.label) : "";
-const title = product ? `What's new in ${productName}` : "What's new";
+const title = product ? `Release notes: ${productName}` : "Release notes";
+// The newest app release the site has notes for, to say when they lag Play.
+const newestApp = releases.find(
+  (r) => r.product.id === "app" && r.version !== null,
+)?.version;
+const behind =
+  (!current || current === "app") &&
+  newestApp !== undefined &&
+  newestApp !== playBuild.version;
 ---
 
 <Base
-  title={product ? `${product.label} changes` : "Changes"}
+  title={product ? `${product.label} release notes` : "Release notes"}
   description={
     product
       ? `Every release of Pesa Clarity's ${product.label}, newest first, from its changelog.`
@@ -45,7 +54,6 @@ const title = product ? `What's new in ${productName}` : "What's new";
   }
 >
   <PageHead
-    eyebrow="Changes"
     title={title}
     lead={
       product
@@ -53,8 +61,15 @@ const title = product ? `What's new in ${productName}` : "What's new";
         : "Every release of each part of Pesa Clarity, newest first, written from each repository's changelog when it ships."
     }
   >
+    {behind && (
+      <p class="caption behind">
+        The app's notes here run to version {newestApp}. Google Play has version{" "}
+        {playBuild.version}; its notes are on{" "}
+        <a href={links.releases}>GitHub Releases</a>.
+      </p>
+    )}
     <nav aria-label="Products">
-      <ul class="chips filters" role="list">
+      <ul class="section-links filters">
         {filters.map((f) => (
           <li>
             <a href={f.href} aria-current={f.on ? "page" : undefined}>
@@ -66,8 +81,8 @@ const title = product ? `What's new in ${productName}` : "What's new";
     </nav>
   </PageHead>
 
-  <section class="section releases" aria-label="Releases">
-    <div class="container release-list">
+  <section class="page-section tight-top" aria-label="Releases">
+    <div class="wrap release-list">
       {releases.map((r) => (
         <ReleaseCard release={r} short={!current} />
       ))}
@@ -80,18 +95,17 @@ const title = product ? `What's new in ${productName}` : "What's new";
 </Base>
 
 <style>
-  .filters {
-    margin-top: var(--space-6);
+  .behind {
+    margin: var(--space-3) 0 0;
   }
 
-  .releases {
-    border-top: 0;
-    padding-top: var(--space-6);
+  .filters :global(a[aria-current="page"]) {
+    font-weight: 600;
+    color: var(--color-text);
   }
 
   .release-list {
-    display: grid;
-    gap: var(--space-4);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .older {
