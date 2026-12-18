@@ -6,13 +6,13 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 
 ## Where things stand
 
-| Phase                        | Status                                                      |
-| ---------------------------- | ----------------------------------------------------------- |
-| 1. Discovery and audit       | Done, 17 Dec 2026                                           |
-| 2. Strategy and architecture | Approved, 18 Dec 2026                                       |
-| 3. Visual exploration        | Direction A, "Statement", chosen. The visual system is next |
-| 4. Detailed screen design    | Not started                                                 |
-| 5. Build, test and release   | Not started. Nothing is merged or deployed without approval |
+| Phase                        | Status                                                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| 1. Discovery and audit       | Done, 17 Dec 2026                                                                                        |
+| 2. Strategy and architecture | Approved, 18 Dec 2026                                                                                    |
+| 3. Visual exploration        | Direction A chosen; visual system proposed in [visual-system.md](visual-system.md), waiting for approval |
+| 4. Detailed screen design    | Not started                                                                                              |
+| 5. Build, test and release   | Not started. Nothing is merged or deployed without approval                                              |
 
 ## The files
 
