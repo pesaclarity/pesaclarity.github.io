@@ -32,6 +32,8 @@ const help = defineCollection({
     /** An app screen to show after the first steps, by its key in site.ts. */
     screen: z.string().optional(),
     screenCaption: z.string().optional(),
+    /** The app version the steps were last checked against, such as 0.5.26. */
+    appVersion: z.string().optional(),
   }),
 });
 
@@ -48,6 +50,22 @@ const learn = defineCollection({
     updated: z.coerce.date(),
     /** The question the example answers, on the Learn page. */
     question: z.string(),
+    /** Who wrote it, shown under the title. */
+    author: z.string().default("The Pesa Clarity team"),
+    /** The app version the sums were last checked against, such as 0.5.26. */
+    appVersion: z.string().optional(),
+    /**
+     * Where any fee, rate or rule comes from. A guide that uses none says
+     * so in `sourceNote`.
+     */
+    sources: z
+      .array(z.object({ label: z.string(), href: z.url().optional() }))
+      .default([]),
+    sourceNote: z
+      .string()
+      .default(
+        "No outside fees, rates or rules are used in this guide. The figures are made up.",
+      ),
   }),
 });
 

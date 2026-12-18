@@ -1,16 +1,19 @@
 ---
-import { getCollection } from "astro:content";
+/*
+ * Help (design/screens-batch-2.md): search, then every topic as a plain
+ * link, so help works with no script.
+ * Then the questions people ask most, and how to reach a person.
+ */
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import Search from "../../components/Search.astro";
-import ContactBox from "../../components/ContactBox.astro";
 import { withBase } from "../../lib/paths";
 import { helpTopics } from "../../data/help";
 import { topFaqs } from "../../data/faq";
+import { links, supportMail } from "../../data/site";
 
-const articles = await getCollection("help");
-const count = (topic: string) =>
-  articles.filter((a) => a.id.startsWith(`${topic}/`)).length;
+const half = Math.ceil(helpTopics.length / 2);
+const columns = [helpTopics.slice(0, half), helpTopics.slice(half)];
 ---
 
 <Base
@@ -18,68 +21,69 @@ const count = (topic: string) =>
   description="Plain answers about Pesa Clarity, from setting it up to fixing an amount."
 >
   <PageHead
-    eyebrow="Help"
     title="How can we help?"
-    lead="Search the guides or pick a topic below. Each guide follows the app's own screens and buttons, from setting up to fixing an amount that looks wrong."
+    lead="Search the help, or pick a topic. Each article follows the app's own screens and buttons, from setting up to fixing an amount that looks wrong."
   >
     <div class="head-search">
       <Search
         id="help-search"
         label="Search help"
-        placeholder='Search help, for example "wrong amount"'
+        placeholder="Such as fuliza, backup or two lines"
       />
-      <p class="search-note muted">
+      <p class="caption search-note">
         Search runs in your browser, so nothing you type leaves this page.
       </p>
     </div>
   </PageHead>
 
-  <section class="section topics" aria-labelledby="topics-title">
-    <div class="container">
-      <h2 id="topics-title" class="section-title">
-        Browse by topic
+  <section class="page-section band" aria-labelledby="topics-title">
+    <div class="wrap">
+      <h2 id="topics-title" class="visually-hidden">
+        Help topics
       </h2>
-      <ul class="topic-grid" role="list">
-        {helpTopics.map((t) => {
-          const n = count(t.id);
-          return (
-            <li class="rise-in">
-              <a class="link-card" href={withBase(`/help/${t.id}/`)}>
-                <h3>{t.title}</h3>
-                <p>{t.body}</p>
-                <span class:list={["link-card-foot", { soon: n === 0 }]}>
-                  {n === 0
-                    ? "Articles coming"
-                    : `${n} ${n === 1 ? "guide" : "guides"} →`}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div class="layout-pair topics">
+        {columns.map((col) => (
+          <ul class="ruled">
+            {col.map((t) => (
+              <li class="ruled-link">
+                <a href={withBase(`/help/${t.id}/`)}>
+                  <span class="ruled-title">{t.title}</span>
+                  <span class="ruled-detail">{t.body}</span>
+                  <span class="ruled-chevron" aria-hidden="true">
+                    ›
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </section>
 
   <section
     id="common-questions"
-    class="section section-alt"
+    class="page-section"
     aria-labelledby="faq-title"
     data-pagefind-body
     data-pagefind-meta="crumb:Help"
     data-pagefind-filter="area:Help"
   >
-    <div class="container narrow">
-      <h2 id="faq-title" class="section-title" data-pagefind-meta="title">
-        Common questions
-      </h2>
-      <p class="section-lead">
-        The questions people ask most. The FAQ has the rest.
-      </p>
-      <div class="faq-list">
-        {topFaqs.map((f, i) => (
-          <details open={i === 0}>
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="faq-title" data-pagefind-meta="title">
+          Common questions
+        </h2>
+        <p>The questions people ask most, before and after they install.</p>
+        <p>
+          <a href={withBase("/faq/")}>See every question</a>
+        </p>
+      </div>
+      <div class="accordion">
+        {topFaqs.map((f) => (
+          <details>
             <summary>{f.q}</summary>
-            <div class="answer">
+            <div class="accordion-body">
               {f.a.map((p) => (
                 <p>{p}</p>
               ))}
@@ -87,35 +91,58 @@ const count = (topic: string) =>
           </details>
         ))}
       </div>
-      <p class="faq-more">
-        <a href={withBase("/faq/")}>See every question in the FAQ</a>
-      </p>
     </div>
   </section>
 
-  <section id="contact" class="section" aria-labelledby="contact-title">
-    <div class="container narrow">
-      <h2 id="contact-title" class="visually-hidden">
-        Contact us
-      </h2>
-      <ContactBox
-        title="Still stuck? Write to us"
-        body="Someone who builds the app will answer. Please never send a real message, a statement or your PIN."
-      />
+  <section
+    id="contact"
+    class="page-section rule-top"
+    aria-labelledby="contact-title"
+  >
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="contact-title">Still stuck?</h2>
+        <p>
+          Write to us and someone who builds the app answers. Tell us what your
+          phone shows, with its model and Android version. Please never send a
+          real message, a statement or your PIN.
+        </p>
+      </div>
+      <ul class="ruled">
+        <li class="ruled-link">
+          <a href={supportMail("Pesa Clarity help")}>
+            <span class="ruled-title">Email us</span>
+            <span class="ruled-detail">A person answers</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+        <li class="ruled-link">
+          <a href={links.appIssues}>
+            <span class="ruled-title">Report a problem on GitHub</span>
+            <span class="ruled-detail">
+              Public, so leave out anything personal
+            </span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 </Base>
 
 <style>
   .head-search {
-    max-width: 40rem;
+    max-width: 36rem;
     margin-top: var(--space-6);
   }
 
   .search-note {
     display: none;
     margin: var(--space-3) 0 0;
-    font-size: var(--text-sm);
   }
 
   :global([data-theme-choice]) .search-note {
@@ -123,91 +150,22 @@ const count = (topic: string) =>
   }
 
   .topics {
-    border-top: 0;
-    padding-top: var(--space-6);
+    row-gap: 0;
   }
 
-  .topic-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-4);
-    list-style: none;
-    margin: var(--space-5) 0 0;
-    padding: 0;
+  @media (min-width: 48rem) {
+    .topics {
+      row-gap: var(--space-6);
+    }
   }
 
-  .topic-grid .link-card {
-    padding: var(--space-5);
+  @media (max-width: 47.99rem) {
+    .topics .ruled + .ruled {
+      border-top: 0;
+    }
   }
 
-  .soon {
+  .accordion-body p {
     color: var(--color-text-muted);
-    font-weight: 500;
-  }
-
-  .narrow > * {
-    max-width: 48rem;
-  }
-
-  .faq-list {
-    margin-top: var(--space-5);
-  }
-
-  details {
-    border-top: 1px solid var(--color-border);
-  }
-
-  details:last-of-type {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    min-height: var(--size-touch-target);
-    padding: var(--space-3) 0;
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary::after {
-    content: "+";
-    font-size: 1.4rem;
-    line-height: 1;
-    color: var(--color-text-muted);
-  }
-
-  details[open] summary::after {
-    content: "−";
-  }
-
-  .answer {
-    padding-bottom: var(--space-4);
-  }
-
-  .answer p {
-    margin: 0 0 var(--space-3);
-    color: var(--color-text-muted);
-  }
-
-  .faq-more {
-    margin: var(--space-5) 0 0;
-  }
-
-  .faq-more a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--size-touch-target);
-    color: var(--color-text);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 </style>

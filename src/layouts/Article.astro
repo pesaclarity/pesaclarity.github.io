@@ -79,7 +79,7 @@ const tree = `<ul class="nav-tree">${nav
 
 <Base title={title} description={description}>
   <slot name="bar" />
-  <div class="container article-grid">
+  <div class="wrap article-grid">
     <aside class="article-nav">
       {/* Phones get a list that opens; wide screens a list that is always
           open. Only one shows, so only one is in the accessibility tree. */}
@@ -174,19 +174,20 @@ const tree = `<ul class="nav-tree">${nav
 <style>
   .article-grid {
     display: grid;
-    gap: var(--space-5) var(--space-7);
-    padding-block: var(--space-6) var(--space-8);
+    gap: var(--space-5) clamp(1.5rem, 4vw, 3.5rem);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem)
+      clamp(3rem, 2rem + 4vw, 5rem);
   }
 
   @media (min-width: 62rem) {
     .article-grid {
-      grid-template-columns: 14rem minmax(0, 40rem);
+      grid-template-columns: 13rem minmax(0, 42rem);
     }
   }
 
   @media (min-width: 80rem) {
     .article-grid {
-      grid-template-columns: 14rem minmax(0, 40rem) 12rem;
+      grid-template-columns: 13rem minmax(0, 42rem) 11rem;
       justify-content: space-between;
     }
   }
@@ -211,13 +212,11 @@ const tree = `<ul class="nav-tree">${nav
   }
 
   .nav-title {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--color-text-muted);
-    margin: var(--space-3) 0 var(--space-2);
+    margin: 0 0 var(--space-2);
   }
 
   .nav-fold summary {
@@ -225,7 +224,6 @@ const tree = `<ul class="nav-tree">${nav
     justify-content: space-between;
     align-items: center;
     min-height: var(--size-touch-target);
-    padding-inline: var(--space-4);
     font-weight: 600;
     list-style: none;
     cursor: pointer;
@@ -242,16 +240,14 @@ const tree = `<ul class="nav-tree">${nav
 
     .nav-fold {
       display: block;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-card);
+      border-block: 1px solid var(--color-rule);
     }
 
     .nav-fold summary::after {
       content: "+";
       font-size: 1.4rem;
       font-weight: 400;
-      color: var(--color-brand-link);
+      color: var(--color-text-muted);
     }
 
     .nav-fold[open] summary::after {
@@ -259,7 +255,7 @@ const tree = `<ul class="nav-tree">${nav
     }
 
     .nav-fold nav {
-      padding: 0 var(--space-2) var(--space-3);
+      padding: 0 0 var(--space-3);
     }
   }
 
@@ -273,7 +269,7 @@ const tree = `<ul class="nav-tree">${nav
   .article-nav :global(.nav-tree ul) {
     margin: var(--space-1) 0 var(--space-2) var(--space-4);
     padding-left: 0;
-    border-left: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-rule);
   }
 
   .article-nav :global(.nav-tree a) {
@@ -281,7 +277,7 @@ const tree = `<ul class="nav-tree">${nav
     align-items: center;
     min-height: var(--size-touch-target);
     padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-small);
+    border-left: 2px solid transparent;
     color: var(--color-text);
     text-decoration: none;
     line-height: 1.35;
@@ -290,18 +286,16 @@ const tree = `<ul class="nav-tree">${nav
   .article-nav :global(.nav-tree ul a) {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
-    border-radius: 0 var(--radius-small) var(--radius-small) 0;
   }
 
   .article-nav :global(.nav-tree a:hover) {
-    background: var(--color-subtle);
+    text-decoration: underline;
   }
 
   .article-nav :global(.nav-tree a[aria-current="page"]) {
-    background: var(--color-subtle);
     color: var(--color-text);
     font-weight: 600;
-    box-shadow: inset 3px 0 0 var(--color-brand);
+    border-left-color: var(--color-text);
   }
 
   /* The article */
@@ -330,24 +324,18 @@ const tree = `<ul class="nav-tree">${nav
     align-items: center;
     min-height: var(--size-touch-target);
     color: var(--color-text-muted);
-    font-weight: 600;
   }
 
   .crumbs a:hover {
     color: var(--color-text);
   }
 
-  /* The same title as every other inner page (see .page-head). */
   h1 {
-    font-size: var(--text-2xl);
-    letter-spacing: -0.04em;
-    line-height: 1.02;
+    font-size: var(--text-h1);
     margin-bottom: var(--space-4);
   }
 
   .article :global(.lead) {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
     margin-bottom: var(--space-5);
   }
 
@@ -358,6 +346,8 @@ const tree = `<ul class="nav-tree">${nav
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     margin-bottom: var(--space-6);
+    padding-block: var(--space-2);
+    border-block: 1px solid var(--color-rule);
   }
 
   .article-end {
@@ -366,8 +356,9 @@ const tree = `<ul class="nav-tree">${nav
 
   .prev-next {
     display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
+    gap: 0 var(--space-5);
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--color-rule-strong);
   }
 
   @media (min-width: 40rem) {
@@ -379,16 +370,14 @@ const tree = `<ul class="nav-tree">${nav
   .pn {
     display: grid;
     gap: var(--space-1);
-    padding: var(--space-4) var(--space-5);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-rule);
     color: var(--color-text);
     text-decoration: none;
   }
 
-  .pn:hover {
-    border-color: var(--color-text-muted);
+  .pn:hover strong {
+    text-decoration: underline;
   }
 
   .pn span {
@@ -418,19 +407,18 @@ const tree = `<ul class="nav-tree">${nav
   }
 
   .article-toc h2 {
-    font-size: var(--text-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-caption);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--color-text-muted);
-    margin: var(--space-3) 0 var(--space-3);
+    margin: 0 0 var(--space-2);
   }
 
   .article-toc :global(ul) {
     list-style: none;
     margin: 0;
     padding: 0 0 0 var(--space-3);
-    border-left: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-rule);
     font-size: var(--text-sm);
   }
 
@@ -454,9 +442,7 @@ const tree = `<ul class="nav-tree">${nav
      facts. Wide screens have the list on the right instead. */
   .toc-fold {
     margin: 0 0 var(--space-6);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .toc-fold summary {
@@ -464,7 +450,6 @@ const tree = `<ul class="nav-tree">${nav
     justify-content: space-between;
     align-items: center;
     min-height: var(--size-touch-target);
-    padding-inline: var(--space-4);
     font-weight: 600;
     list-style: none;
     cursor: pointer;
@@ -478,7 +463,7 @@ const tree = `<ul class="nav-tree">${nav
     content: "+";
     font-size: 1.4rem;
     font-weight: 400;
-    color: var(--color-brand-link);
+    color: var(--color-text-muted);
   }
 
   .toc-fold[open] summary::after {
@@ -488,7 +473,7 @@ const tree = `<ul class="nav-tree">${nav
   .toc-fold nav {
     max-height: 60vh;
     overflow-y: auto;
-    padding: 0 var(--space-4) var(--space-3);
+    padding: 0 0 var(--space-3);
   }
 
   .toc-fold :global(ul) {

@@ -1,6 +1,6 @@
 ---
 import Article from "../../layouts/Article.astro";
-import PlayButton from "../../components/PlayButton.astro";
+import SourceNote from "../../components/SourceNote.astro";
 import { withBase } from "../../lib/paths";
 import {
   longDate,
@@ -51,7 +51,12 @@ const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md
   nav={learnNav(articles, article.id)}
   crumbs={[{ href: withBase("/learn/"), label: "Learn" }]}
   toc={tocOf(rendered.metadata?.headings as never)}
-  meta={[`${minutesToRead(article.body ?? "")} minute read`, "Made-up figures"]}
+  meta={[
+    `By ${data.author.replace(/^The/, "the")}`,
+    `Checked ${longDate(data.updated)}`,
+    ...(data.appVersion ? [`Version ${data.appVersion}`] : []),
+    `${minutesToRead(article.body ?? "")} minute read`,
+  ]}
   prev={near(articles[at - 1])}
   next={near(articles[at + 1])}
   crumb="Learn"
@@ -60,16 +65,19 @@ const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md
   <div slot="lead" class="lead" set:html={firstPara} />
   <div class="prose-steps" set:html={html} />
   <Fragment slot="end">
+    <SourceNote sources={data.sources} note={data.sourceNote} />
     <div class="try">
       <p>
-        Try it with your own messages. The app is free, has no ads and is open
-        source.
+        <strong>See it with your own messages.</strong> The app is free, has no
+        ads and is open source.
       </p>
-      <PlayButton />
+      <a class="btn btn-primary" href={links.play}>
+        Get it on Google Play
+      </a>
     </div>
     <p class="updated">
       <span>Updated {longDate(data.updated)}</span>
-      <a href={editUrl}>Edit this page on GitHub</a>
+      <a href={editUrl}>Something wrong on this page?</a>
     </p>
   </Fragment>
 </Article>
@@ -84,15 +92,12 @@ const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md
     justify-items: start;
     gap: var(--space-4);
     margin-top: var(--space-7);
-    padding: var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-rule-strong);
   }
 
   .try p {
     margin: 0;
-    font-weight: 600;
   }
 
   .updated {
@@ -102,7 +107,7 @@ const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md
     gap: var(--space-2) var(--space-4);
     margin: var(--space-6) 0 0;
     padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-rule);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }

@@ -218,6 +218,13 @@ const {
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
+  // A search box swallows the first Escape to clear itself; close anyway.
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
 
   // "/" jumps to the first search box, unless the visitor is typing.
   document.addEventListener("keydown", (event) => {

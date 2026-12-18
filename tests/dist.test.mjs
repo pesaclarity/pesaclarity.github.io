@@ -491,3 +491,19 @@ test("Impact: linked from home and every footer, with honest goals", () => {
     );
   }
 });
+
+test("every Learn guide names who wrote it, when it was checked and its sources", () => {
+  const guides = pages.filter((p) =>
+    /^learn\/[^/]+\/index\.html$/.test(p.name),
+  );
+  assert.ok(guides.length >= 3, "the guides are built");
+  for (const { name, html } of guides) {
+    assert.match(html, />By [^<]+</, `${name}: the author`);
+    assert.match(
+      html,
+      />Checked \d{1,2} [A-Z][a-z]+ \d{4}</,
+      `${name}: the date`,
+    );
+    assert.match(html, /id="sources-title"/, `${name}: the sources`);
+  }
+});

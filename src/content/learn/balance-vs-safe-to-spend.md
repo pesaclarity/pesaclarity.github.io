@@ -4,6 +4,8 @@ description: Why the money in your accounts isn't the same as the money you can 
 question: I have KES 38,500 in my accounts, so why does the app say I can only spend 1,100?
 order: 1
 updated: 2026-12-17
+appVersion: 0.5.26
+sourceNote: The sums follow the Google Play version's Safe to spend calculation. No outside fees, rates or rules are used, and the figures are made up.
 ---
 
 Your balance tells you what your accounts hold right now. Safe to spend tells you how much of that you can use today and still have enough for everything that's coming before your next money arrives. Pesa Clarity shows you both, and this guide walks through how one turns into the other.
