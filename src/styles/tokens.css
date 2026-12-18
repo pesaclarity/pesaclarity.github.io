@@ -12,7 +12,12 @@
  * picked Dark (data-theme="dark"). The dark values appear twice below for that
  * reason; keep the two blocks the same.
  *
- * Dark is a soft dark: a #121212 page and #1c1c1c cards rather than near
+ * Direction A (design/visual-system.md): a white page, #f5f5f5 bands and
+ * ruled rows instead of cards. Red is for the wordmark, the main button, links
+ * and one lead figure; it never marks spending. Financial states have their
+ * own tokens (success, warning, danger), from brand/tokens.json.
+ *
+ * Dark is a soft dark: a #121212 page and #1c1c1c bands rather than near
  * black, and #e0e0e0 text rather than near white, so it glares less. Measured
  * (WCAG 2.2):
  *
@@ -32,29 +37,43 @@
   color-scheme: light;
 
   --color-brand: #c8102e;
+  --color-brand-hover: #a50e26;
+  --color-brand-active: #8a0c20;
   --color-on-brand: #ffffff;
   --color-brand-link: #c8102e;
+  --color-page: #ffffff;
+  --color-band: #f5f5f5;
   --color-subtle: #ebebeb;
-  --color-background: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-border: #e5e5e5;
+  --color-floating: #ffffff;
+  --color-rule: #e5e5e5;
+  --color-rule-strong: #171717;
   --color-text: #171717;
   --color-text-muted: #525252;
-  --color-success: #3f9a7a;
-  --color-success-text: #2f7a5f;
-  --color-warning: #9a5a1c;
+  --color-control: #737373;
+  --color-success: #059669;
+  --color-success-text: #047857;
+  --color-warning: #b45309;
+  --color-warning-strong: #c2410c;
+  --color-danger: #c8102e;
+  --color-danger-text: #c8102e;
   --color-focus: #c8102e;
   --color-device: #404040;
-  --color-shadow: rgb(0 0 0 / 0.4);
+  --color-shadow: rgb(0 0 0 / 0.12);
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 0.12);
+
+  /* Old names, aliased for one release (visual-system.md). */
+  --color-background: var(--color-page);
+  --color-surface: var(--color-band);
+  --color-border: var(--color-rule);
 
   /* Code highlighting (Shiki's css-variables theme, astro.config.mjs). */
   --code-foreground: #171717;
-  --code-background: #ffffff;
+  --code-background: #f5f5f5;
   --code-token-keyword: #a50e26;
   --code-token-constant: #171717;
-  --code-token-string: #2f7a5f;
-  --code-token-string-expression: #2f7a5f;
-  --code-token-comment: #5c5c5c;
+  --code-token-string: #047857;
+  --code-token-string-expression: #047857;
+  --code-token-comment: #525252;
   --code-token-function: #171717;
   --code-token-parameter: #171717;
   --code-token-punctuation: #525252;
@@ -64,23 +83,18 @@
   --color-mark: #c8102e;
   --color-on-mark: #ffffff;
 
-  /* UN Sustainable Development Goal colours, as sdgs.un.org shows each goal,
-     for the goal number chips on the Impact page and home only.
-     White on each: goal 1 4.5:1, goal 8 7.5:1, goal 10 4.6:1. The same in
-     light and dark, like the logo mark. */
-  --color-sdg-1: #e5233d;
-  --color-sdg-8: #a31c44;
-  --color-sdg-10: #e01483;
-  --color-on-sdg: #ffffff;
-
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body:
     "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+  --radius-control: 6px;
+  --radius-media: 12px;
+  /* The drawn phone in the home demo only, as in the app. */
   --radius-card: 20px;
-  --radius-large: 28px;
-  --radius-small: 12px;
-  --radius-pill: 999px;
+  /* Old names, until every page is rebuilt. */
+  --radius-small: 6px;
+  --radius-large: 12px;
+  --radius-pill: 6px;
   --size-touch-target: 44px;
 
   --space-1: 0.25rem;
@@ -91,24 +105,31 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 5rem;
+  --space-9: 7.5rem;
 
+  --text-caption: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
   --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --text-2xl: clamp(2.2rem, 1.4rem + 3.2vw, 3.9rem);
-  --text-hero: clamp(2.5rem, 1.2rem + 4.4vw, 5rem);
-  --text-section: clamp(1.9rem, 1.2rem + 2.4vw, 3rem);
-  --text-number: clamp(3rem, 2.2rem + 3vw, 4.25rem);
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-figure: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  /* Old names, until every page is rebuilt. */
+  --text-xl: var(--text-h2);
+  --text-2xl: var(--text-h1);
+  --text-hero: var(--text-display);
+  --text-section: var(--text-h2);
+  --text-number: var(--text-figure);
 
-  /* The sticky header, and the section bar under it on pages that have
-     one (set in global.css). Anchors and stacked cards stop below both. */
-  --header-h: 4.5rem;
+  --header-h: 4.25rem;
   --subnav-h: 0rem;
 
-  --width-content: 90rem;
+  --width-content: 77.5rem;
   --width-prose: 42rem;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --width-wide-prose: 52rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -116,27 +137,36 @@
     color-scheme: dark;
 
     --color-brand: #c8102e;
+    --color-brand-hover: #a50e26;
+    --color-brand-active: #8a0c20;
     --color-on-brand: #ffffff;
     --color-brand-link: #ff4d6a;
+    --color-page: #121212;
+    --color-band: #1c1c1c;
     --color-subtle: #262626;
-    --color-background: #121212;
-    --color-surface: #1c1c1c;
-    --color-border: #2e2e2e;
+    --color-floating: #262626;
+    --color-rule: #2e2e2e;
+    --color-rule-strong: #e0e0e0;
     --color-text: #e0e0e0;
     --color-text-muted: #a3a3a3;
-    --color-success: #5fbf9a;
-    --color-success-text: #7fcfae;
-    --color-warning: #e0b060;
+    --color-control: #8a8a8a;
+    --color-success: #34d399;
+    --color-success-text: #6ee7b7;
+    --color-warning: #fbbf24;
+    --color-warning-strong: #fb923c;
+    --color-danger: #c8102e;
+    --color-danger-text: #ff4d6a;
     --color-focus: #ff4d6a;
     --color-device: #404040;
     --color-shadow: rgb(0 0 0 / 0.6);
+    --shadow-floating: none;
 
     --code-foreground: #e0e0e0;
     --code-background: #1c1c1c;
     --code-token-keyword: #ff6b83;
     --code-token-constant: #e0e0e0;
-    --code-token-string: #7fcfae;
-    --code-token-string-expression: #7fcfae;
+    --code-token-string: #6ee7b7;
+    --code-token-string-expression: #6ee7b7;
     --code-token-comment: #a3a3a3;
     --code-token-function: #e0e0e0;
     --code-token-parameter: #e0e0e0;
@@ -149,30 +179,64 @@
   color-scheme: dark;
 
   --color-brand: #c8102e;
+  --color-brand-hover: #a50e26;
+  --color-brand-active: #8a0c20;
   --color-on-brand: #ffffff;
   --color-brand-link: #ff4d6a;
+  --color-page: #121212;
+  --color-band: #1c1c1c;
   --color-subtle: #262626;
-  --color-background: #121212;
-  --color-surface: #1c1c1c;
-  --color-border: #2e2e2e;
+  --color-floating: #262626;
+  --color-rule: #2e2e2e;
+  --color-rule-strong: #e0e0e0;
   --color-text: #e0e0e0;
   --color-text-muted: #a3a3a3;
-  --color-success: #5fbf9a;
-  --color-success-text: #7fcfae;
-  --color-warning: #e0b060;
+  --color-control: #8a8a8a;
+  --color-success: #34d399;
+  --color-success-text: #6ee7b7;
+  --color-warning: #fbbf24;
+  --color-warning-strong: #fb923c;
+  --color-danger: #c8102e;
+  --color-danger-text: #ff4d6a;
   --color-focus: #ff4d6a;
   --color-device: #404040;
   --color-shadow: rgb(0 0 0 / 0.6);
+  --shadow-floating: none;
 
   --code-foreground: #e0e0e0;
   --code-background: #1c1c1c;
   --code-token-keyword: #ff6b83;
   --code-token-constant: #e0e0e0;
-  --code-token-string: #7fcfae;
-  --code-token-string-expression: #7fcfae;
+  --code-token-string: #6ee7b7;
+  --code-token-string-expression: #6ee7b7;
   --code-token-comment: #a3a3a3;
   --code-token-function: #e0e0e0;
   --code-token-parameter: #e0e0e0;
   --code-token-punctuation: #a3a3a3;
   --code-token-link: #ff6b83;
+}
+
+/* The app's high-contrast values. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text: #0a0a0a;
+    --color-text-muted: #404040;
+    --color-rule: #c4c4c4;
+  }
+
+  :root[data-theme="dark"] {
+    --color-text: #f5f5f5;
+    --color-text-muted: #cccccc;
+    --color-rule: #525252;
+    --color-page: #0a0a0a;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-text: #f5f5f5;
+    --color-text-muted: #cccccc;
+    --color-rule: #525252;
+    --color-page: #0a0a0a;
+  }
 }

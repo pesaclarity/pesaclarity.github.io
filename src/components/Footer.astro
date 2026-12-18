@@ -1,48 +1,48 @@
 ---
+/* The site footer: four columns of links, the theme switch and the licence
+   line, on a band (design/sitemap-and-navigation.md). */
 import { withBase } from "../lib/paths";
-import Mark from "./Mark.astro";
-import { links, supportMail } from "../data/site";
+import ThemeSwitch from "./ThemeSwitch.astro";
+import { links } from "../data/site";
 
 const year = new Date().getFullYear();
 const groups = [
   {
-    title: "App",
+    title: "The app",
     links: [
-      { href: withBase("/features/"), label: "Features" },
+      { href: withBase("/features/"), label: "What it does" },
       { href: withBase("/screens/"), label: "Screens" },
       { href: withBase("/analyse/"), label: "Statement analyser" },
-      { href: links.play, label: "Google Play" },
-      { href: withBase("/install/"), label: "Install" },
-      { href: withBase("/changes/"), label: "Changes" },
-      { href: withBase("/sponsor/"), label: "Sponsor" },
-      { href: withBase("/impact/"), label: "Impact" },
+      { href: withBase("/install/"), label: "Get the app" },
+      { href: withBase("/changes/"), label: "Release notes" },
     ],
   },
   {
-    title: "Support",
+    title: "Help",
     links: [
       { href: withBase("/help/"), label: "Help" },
       { href: withBase("/faq/"), label: "Common questions" },
-      { href: withBase("/learn/"), label: "Learn" },
       { href: withBase("/help/getting-started/"), label: "Getting started" },
-      { href: supportMail("Pesa Clarity help"), label: "Support" },
-      { href: links.appIssues, label: "Issues" },
-      { href: withBase("/security/"), label: "Security" },
+      { href: withBase("/about/#contact"), label: "Contact us" },
+      { href: links.appIssues, label: "Report a problem" },
     ],
   },
   {
-    title: "Developers",
+    title: "Project",
     links: [
-      { href: withBase("/docs/"), label: "Docs" },
+      { href: withBase("/about/"), label: "About" },
+      { href: withBase("/impact/"), label: "Impact" },
+      { href: withBase("/sponsor/"), label: "Support the project" },
       { href: withBase("/contributors/"), label: "Contributors" },
+      { href: withBase("/docs/"), label: "Docs" },
       { href: links.github, label: "GitHub" },
-      { href: links.webSource, label: "Website source" },
     ],
   },
   {
     title: "Legal",
     links: [
       { href: withBase("/privacy/"), label: "Privacy policy" },
+      { href: withBase("/security/"), label: "Security" },
       { href: withBase("/terms/"), label: "Terms" },
     ],
   },
@@ -50,17 +50,10 @@ const groups = [
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <Mark size={28} />
-      <p>
-        Pesa Clarity is free, ad-free and open source. It's an independent
-        project, on Google Play now and in testing on iPhone.
-      </p>
-    </div>
+  <div class="wrap">
     <nav class="footer-groups" aria-label="Footer">
       {groups.map((g) => (
-        <div class="footer-group">
+        <div>
           <h2>{g.title}</h2>
           <ul>
             {g.links.map((l) => (
@@ -72,45 +65,34 @@ const groups = [
         </div>
       ))}
     </nav>
-    <p class="legal muted">
-      © {year} Pesa Clarity contributors. Site code under{" "}
-      <a href={`${links.webSource}/blob/main/LICENSE`}>AGPL-3.0</a>; site text
-      and images under{" "}
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The
-      Pesa Clarity name and logo are trademarks and are not covered by either
-      licence. Google Play and the Google Play logo are trademarks of Google
-      LLC. This site sets no cookies and runs no analytics.
-    </p>
+    <div class="footer-end">
+      <p class="legal">
+        © {year} Pesa Clarity contributors. Site code under{" "}
+        <a href={`${links.webSource}/blob/main/LICENSE`}>AGPL-3.0</a>; site text
+        and images under{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        The Pesa Clarity name and logo are trademarks and are not covered by
+        either licence. Google Play and the Google Play logo are trademarks of
+        Google LLC. Pesa Clarity is an independent project. This site sets no
+        cookies and runs no analytics.
+      </p>
+      <ThemeSwitch />
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--color-border);
-    background: var(--color-surface);
-    padding-block: var(--space-7);
+    background: var(--color-band);
+    border-top: 1px solid var(--color-rule);
+    padding-block: var(--space-7) var(--space-6);
     font-size: var(--text-sm);
-  }
-
-  .footer-inner {
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .footer-brand p {
-    margin: 0;
   }
 
   .footer-groups {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-5);
+    gap: var(--space-5) var(--space-6);
   }
 
   @media (min-width: 48rem) {
@@ -120,12 +102,8 @@ const groups = [
   }
 
   h2 {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
+    font: 600 var(--text-sm) / 1.4 var(--font-body);
+    letter-spacing: 0;
     margin: 0 0 var(--space-2);
   }
 
@@ -138,7 +116,7 @@ const groups = [
   ul a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--size-touch-target);
+    min-height: 2.25rem;
     color: var(--color-text);
     text-decoration: none;
   }
@@ -147,8 +125,25 @@ const groups = [
     text-decoration: underline;
   }
 
+  .footer-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+  }
+
   .legal {
     margin: 0;
     max-width: var(--width-prose);
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .legal a {
+    color: inherit;
   }
 </style>

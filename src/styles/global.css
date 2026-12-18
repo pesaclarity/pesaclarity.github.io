@@ -23,7 +23,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-background);
+  background: var(--color-page);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -43,15 +43,18 @@ h3 {
 }
 
 h1 {
-  font-size: var(--text-2xl);
+  font-size: var(--text-h1);
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: var(--text-xl);
+  font-size: var(--text-h2);
+  letter-spacing: -0.015em;
 }
 
 h3 {
   font-size: var(--text-lg);
+  line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
@@ -79,15 +82,21 @@ a:hover {
 
 :focus-visible {
   outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 code {
   font-size: 0.92em;
   background: var(--color-subtle);
   padding: 0.1em 0.35em;
-  border-radius: 6px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 
 .number {
@@ -177,12 +186,12 @@ code {
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--size-touch-target);
-  padding: var(--space-2) var(--space-5);
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--color-brand);
-  font-family: var(--font-display);
+  padding: var(--space-2) 1.125rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-brand);
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   line-height: 1.2;
   text-decoration: none;
   text-align: center;
@@ -194,17 +203,22 @@ code {
 }
 
 .button-primary:hover {
-  filter: brightness(1.08);
+  background: var(--color-brand-hover);
+  border-color: var(--color-brand-hover);
+}
+
+.button-primary:active {
+  background: var(--color-brand-active);
 }
 
 .button-secondary {
   background: transparent;
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-text);
 }
 
 .button-secondary:hover {
-  border-color: var(--color-text-muted);
+  background: var(--color-subtle);
 }
 
 .button-row {
@@ -850,8 +864,8 @@ main:focus {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: var(--radius-small);
-  color: var(--color-on-sdg);
+  border: 1px solid var(--color-rule-strong);
+  color: var(--color-text);
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -859,15 +873,15 @@ main:focus {
 }
 
 .sdg-1 {
-  background: var(--color-sdg-1);
+  background: none;
 }
 
 .sdg-8 {
-  background: var(--color-sdg-8);
+  background: none;
 }
 
 .sdg-10 {
-  background: var(--color-sdg-10);
+  background: none;
 }
 
 /* A page's opening: eyebrow, title and one line under it. The same on
@@ -1068,4 +1082,769 @@ main:focus {
   background: var(--color-text);
   border-color: var(--color-text);
   color: var(--color-background);
+}
+
+/* ------------------------------------------------------------------------
+ * Direction A, "Statement" (design/visual-system.md). The building blocks
+ * every rebuilt page uses: sections and bands, the five compositions, ruled
+ * lists, status labels, the lead figure, notices, steps, accordions, stacked
+ * tables, screens, bar rows and the closing next step. Mobile first; the
+ * breakpoints are 48rem, 60rem and 80rem.
+ * --------------------------------------------------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--width-content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wrap-prose {
+  max-width: calc(var(--width-prose) + 2 * var(--gutter));
+}
+
+.wrap-wide-prose {
+  max-width: calc(var(--width-wide-prose) + 2 * var(--gutter));
+}
+
+.page-section {
+  padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.page-section.tight-top {
+  padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.band {
+  background: var(--color-band);
+}
+
+.display {
+  font-size: var(--text-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  max-width: var(--width-prose);
+}
+
+.small {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.caption {
+  font-size: var(--text-caption);
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.label-text {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.figure {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.money-in {
+  color: var(--color-success-text);
+}
+
+.below-zero {
+  color: var(--color-danger-text);
+}
+
+.measure {
+  max-width: var(--width-prose);
+}
+
+.crumbs {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-4);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.crumbs li + li::before {
+  content: "›";
+  margin-right: var(--space-2);
+}
+
+.crumbs a {
+  color: var(--color-text-muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+  padding: 0 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.btn-primary {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.btn-primary:hover {
+  background: var(--color-brand-hover);
+}
+
+.btn-primary:active {
+  background: var(--color-brand-active);
+}
+
+.btn-secondary {
+  background: none;
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background: var(--color-subtle);
+}
+
+/* Compositions */
+.layout-statement,
+.layout-pair {
+  display: grid;
+  gap: var(--space-6) clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.layout-statement > *,
+.layout-pair > * {
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .layout-statement {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .layout-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.layout-article {
+  display: grid;
+  gap: var(--space-6) clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.layout-article > * {
+  min-width: 0;
+}
+
+.article-nav {
+  order: 2;
+  border-top: 1px solid var(--color-rule-strong);
+  padding-top: var(--space-3);
+}
+
+.article-aside {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .layout-article {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  .article-nav {
+    order: 0;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    max-height: calc(100dvh - var(--header-h) - var(--space-6));
+    overflow-y: auto;
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 80rem) {
+  .layout-article {
+    grid-template-columns: 13rem minmax(0, 1fr) 11rem;
+  }
+
+  .article-aside {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+  }
+}
+
+.side-links {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.side-links a {
+  display: block;
+  padding: 0.4375rem 0 0.4375rem var(--space-3);
+  border-left: 1px solid var(--color-rule);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.side-links a:hover {
+  text-decoration: underline;
+}
+
+.side-links a[aria-current="page"] {
+  border-left: 3px solid var(--color-brand-link);
+  padding-left: calc(var(--space-3) - 2px);
+  font-weight: 600;
+}
+
+.side-title {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-2);
+}
+
+/* Ruled lists: rows of title, one detail line and an end (a status, a
+   figure or ›). A row that is a link is one target. */
+.ruled {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.ruled > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px var(--space-4);
+  align-items: baseline;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.ruled-title {
+  font-weight: 600;
+}
+
+.ruled-detail {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.ruled-detail p {
+  margin: 0;
+}
+
+.ruled-end {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 30rem) {
+  .ruled > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ruled-end {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    text-align: right;
+    margin: 0;
+  }
+}
+
+.ruled > li.ruled-link {
+  display: block;
+  padding: 0;
+}
+
+.ruled-link > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--space-4);
+  align-items: center;
+  min-height: var(--size-touch-target);
+  padding: var(--space-4) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ruled-link > a > :not(.ruled-chevron) {
+  grid-column: 1;
+}
+
+.ruled-link > a:hover .ruled-title {
+  text-decoration: underline;
+}
+
+.ruled-chevron {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  font: 400 1.4rem/1 var(--font-display);
+  color: var(--color-text-muted);
+}
+
+.ruled-question .ruled-title {
+  font: 600 clamp(1.125rem, 1rem + 0.5vw, 1.375rem) / 1.25 var(--font-display);
+}
+
+/* Status labels: a word with a small mark. The mark is decoration. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.status-live {
+  color: var(--color-success-text);
+}
+
+.status-live::before {
+  background: var(--color-success);
+  border-radius: 50%;
+}
+
+.status-testing::before {
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.status-planned::before {
+  border: 1.5px dashed var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.status-android::before {
+  background: var(--color-text);
+}
+
+.status-estimate {
+  color: var(--color-warning);
+}
+
+.status-estimate::before {
+  width: 7px;
+  height: 7px;
+  background: var(--color-warning);
+  transform: rotate(45deg);
+}
+
+/* The page's one lead figure. */
+.lead-figure {
+  border-top: 1px solid var(--color-rule-strong);
+  padding-top: var(--space-3);
+}
+
+.lead-figure-value {
+  display: block;
+  font: 600 var(--text-figure) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brand-link);
+  margin: var(--space-2) 0;
+}
+
+.lead-figure-value.neutral {
+  color: var(--color-text);
+}
+
+/* Notices: a left rule, an icon and a sentence. */
+.notice {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: var(--space-3);
+  max-width: var(--width-prose);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 3px solid var(--color-text);
+}
+
+.notice > :last-child,
+.notice p {
+  margin: 0;
+}
+
+.notice-good {
+  border-color: var(--color-success);
+}
+
+.notice-good .icon {
+  color: var(--color-success-text);
+}
+
+.notice-check {
+  border-color: var(--color-warning);
+}
+
+.notice-check .icon {
+  color: var(--color-warning);
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notice .icon {
+  margin-top: 0.2em;
+}
+
+/* Numbered steps. */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  max-width: var(--width-prose);
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.steps > li::before {
+  content: counter(step);
+  font: 600 1.125rem/1.5 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps > li > * {
+  grid-column: 2;
+}
+
+.steps p:last-child {
+  margin: 0;
+}
+
+/* Accordions: details in ruled rows. */
+.accordion {
+  max-width: var(--width-wide-prose);
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.accordion details,
+details.ruled-details {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.accordion summary,
+details.ruled-details > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding-block: var(--space-2);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion summary::-webkit-details-marker,
+details.ruled-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after,
+details.ruled-details > summary::after {
+  content: "+";
+  flex: none;
+  font: 400 1.4rem/1 var(--font-display);
+  color: var(--color-text-muted);
+}
+
+.accordion details[open] > summary::after,
+details.ruled-details[open] > summary::after {
+  content: "−";
+}
+
+.accordion-body {
+  padding-bottom: var(--space-5);
+}
+
+.accordion-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Tables: ruled; on phones each row stacks as label and value. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.ruled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.ruled-table th,
+.ruled-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.ruled-table thead th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom-color: var(--color-rule-strong);
+}
+
+.ruled-table tbody th {
+  font-weight: 600;
+}
+
+.ruled-table .num {
+  text-align: right;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.ruled-table tfoot td,
+.ruled-table tfoot th {
+  font-weight: 600;
+  border-bottom-color: var(--color-rule-strong);
+}
+
+@media (max-width: 43.75rem) {
+  .ruled-table.stack thead {
+    display: none;
+  }
+
+  .ruled-table.stack tr {
+    display: grid;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .ruled-table.stack th,
+  .ruled-table.stack td {
+    display: block;
+    border: 0;
+    padding: 0.1875rem 0;
+  }
+
+  .ruled-table.stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+}
+
+/* App screens. */
+.screen-frame {
+  margin: 0;
+}
+
+.screen-frame img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-media);
+  background: var(--color-band);
+}
+
+.screen-frame figcaption {
+  max-width: 300px;
+  margin-top: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.screen-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.screen-row > .screen-frame {
+  flex: 1 1 12.5rem;
+  max-width: 300px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-5) 1.25rem;
+}
+
+.gallery .screen-frame img,
+.gallery .screen-frame figcaption {
+  max-width: 100%;
+}
+
+/* A chart as labelled rows. */
+.bar-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.bar-rows li {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr) 4.5em;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
+.bar-rows .bar {
+  display: block;
+  height: 10px;
+  background: var(--color-text-muted);
+}
+
+.bar-rows .bar-top {
+  background: var(--color-text);
+}
+
+.bar-rows .bar-value {
+  text-align: right;
+  font-weight: 600;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A sample message. */
+.sms {
+  margin: 0 0 var(--space-4);
+  padding: 0.875rem var(--space-4);
+  background: var(--color-band);
+  border-left: 2px solid var(--color-rule-strong);
+  font:
+    0.875rem/1.6 ui-monospace,
+    Menlo,
+    monospace;
+}
+
+/* A plain row of text links on long pages. */
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.section-links a {
+  display: inline-block;
+  padding-block: var(--space-2);
+}
+
+.section-links a[aria-current="page"] {
+  font-weight: 600;
+}
+
+/* The closing next step. */
+.next-step {
+  background: var(--color-band);
+  padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.next-step .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.next-step h2 {
+  margin: 0;
+}
+
+.next-step p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Prose with more room above each section. */
+.reading h2 {
+  margin-top: 1.8em;
+}
+
+.reading h3 {
+  margin-top: 1.6em;
+}
+
+.h3 {
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+a.ruled-title {
+  color: var(--color-text);
 }

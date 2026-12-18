@@ -13,13 +13,22 @@ interface Props {
   /** Only pages tagged with this area (data-pagefind-filter), if set. */
   area?: string;
   size?: "large" | "small";
+  /** In the header's search dialog: results show under the box, not over the page. */
+  inDialog?: boolean;
 }
 
-const { id, label, placeholder, area, size = "large" } = Astro.props;
+const {
+  id,
+  label,
+  placeholder,
+  area,
+  size = "large",
+  inDialog = false,
+} = Astro.props;
 ---
 
 <div
-  class:list={["search", `search-${size}`]}
+  class:list={["search", `search-${size}`, { "search-in-dialog": inDialog }]}
   data-search
   data-area={area}
   role="search"
@@ -56,7 +65,7 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
       aria-autocomplete="list"
       data-search-input
     />
-    <kbd aria-hidden="true">/</kbd>
+    {!inDialog && <kbd aria-hidden="true">/</kbd>}
   </div>
   <div class="search-panel" id={`${id}-results`} hidden data-search-panel>
     <ul class="search-results" role="list" data-search-results></ul>
@@ -159,7 +168,7 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
       const n = search.results.length;
       count.textContent =
         n === 0
-          ? "No results · searched on this device"
+          ? "No pages match that. Try fewer words, or browse Help."
           : `${n} ${n === 1 ? "result" : "results"} · searched on this device`;
       open();
     }
@@ -185,9 +194,30 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
       }
     });
     root.addEventListener("focusout", (event) => {
+      if (root.classList.contains("search-in-dialog")) return;
       if (!root.contains(event.relatedTarget as Node | null)) close();
     });
   }
+
+  // The header's search dialog. The browser returns focus to the button
+  // when it closes, and Escape closes it.
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "[data-search-dialog]",
+  );
+  const openDialog = () => {
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.querySelector<HTMLInputElement>("[data-search-input]")?.focus();
+  };
+  document
+    .querySelector("[data-search-open]")
+    ?.addEventListener("click", openDialog);
+  dialog
+    ?.querySelector("[data-search-close]")
+    ?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 
   // "/" jumps to the first search box, unless the visitor is typing.
   document.addEventListener("keydown", (event) => {
@@ -195,12 +225,13 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
       return;
     const target = event.target as HTMLElement;
     if (target.closest("input, textarea, select, [contenteditable]")) return;
-    const input = document.querySelector<HTMLInputElement>(
-      "[data-search-input]",
-    );
-    if (!input) return;
     event.preventDefault();
-    input.focus();
+    // A search box on the page first, else the header's dialog.
+    const input = [
+      ...document.querySelectorAll<HTMLInputElement>("[data-search-input]"),
+    ].find((i) => !i.closest("dialog"));
+    if (input) input.focus();
+    else openDialog();
   });
 </script>
 
@@ -220,11 +251,11 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: 3.5rem;
-    padding: 0 var(--space-4) 0 var(--space-5);
-    background: var(--color-surface);
-    border: 2px solid var(--color-border);
-    border-radius: var(--radius-pill);
+    min-height: 3.25rem;
+    padding: 0 var(--space-3) 0 var(--space-4);
+    background: var(--color-page);
+    border: 1px solid var(--color-control);
+    border-radius: var(--radius-control);
   }
 
   .search-small .search-box {
@@ -233,7 +264,8 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
   }
 
   .search-box:focus-within {
-    border-color: var(--color-text);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
   }
 
   .search-box svg {
@@ -277,8 +309,8 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
     place-items: center;
     min-width: 1.6rem;
     height: 1.8rem;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
+    border: 1px solid var(--color-rule);
+    border-radius: 4px;
     font-family: inherit;
     font-size: var(--text-sm);
     color: var(--color-text-muted);
@@ -290,12 +322,19 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
     left: 0;
     right: 0;
     top: calc(100% + var(--space-2));
-    padding: var(--space-2);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: 0 30px 60px -30px var(--color-shadow);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-floating);
+    border: 1px solid var(--color-rule);
+    box-shadow: var(--shadow-floating);
     text-align: left;
+  }
+
+  .search-in-dialog .search-panel {
+    position: static;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
   }
 
   .search-panel[hidden] {
@@ -311,15 +350,24 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
   .search-results :global(a) {
     display: grid;
     gap: 0.15rem;
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-small);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
     color: var(--color-text);
     text-decoration: none;
   }
 
-  .search-results :global(a:hover),
-  .search-results :global(a:focus-visible) {
-    background: var(--color-subtle);
+  .search-results {
+    border-top: 1px solid var(--color-rule-strong);
+    margin-top: var(--space-3);
+  }
+
+  .search-results:empty {
+    border: 0;
+    margin: 0;
+  }
+
+  .search-results :global(a:hover .search-title) {
+    text-decoration: underline;
   }
 
   .search-results :global(.search-crumb) {
@@ -338,8 +386,9 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
 
   .search-results :global(mark) {
     background: none;
-    color: var(--color-brand-link);
+    color: var(--color-text);
     font-weight: 600;
+    text-decoration: underline;
   }
 
   .search-foot {
@@ -347,8 +396,7 @@ const { id, label, placeholder, area, size = "large" } = Astro.props;
     justify-content: space-between;
     gap: var(--space-4);
     margin: var(--space-2) 0 0;
-    padding: var(--space-3) var(--space-4) var(--space-2);
-    border-top: 1px solid var(--color-border);
+    padding: var(--space-3) 0 var(--space-2);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }

@@ -1,0 +1,38 @@
+---
+/* Who wrote a guide, what it rests on, and when it was last checked. */
+interface Props {
+  sources: readonly string[];
+}
+
+const { sources } = Astro.props;
+---
+
+<aside class="source-note" aria-labelledby="sources-title">
+  <h2 id="sources-title" class="label-text">
+    Sources
+  </h2>
+  <ul class="small muted">
+    {sources.map((s) => (
+      <li set:html={s} />
+    ))}
+  </ul>
+</aside>
+
+<style>
+  .source-note {
+    margin-top: var(--space-7);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .source-note h2 {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    margin: 0 0 var(--space-2);
+  }
+
+  .source-note ul {
+    padding-left: 1.1em;
+    margin: 0;
+  }
+</style>
