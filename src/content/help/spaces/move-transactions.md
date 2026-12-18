@@ -1,7 +1,7 @@
 ---
 title: "Move transactions to another space"
 description: "When a payment lands in the wrong space, such as a sale on your personal M-Pesa line, move it. It goes with its category, and does not come back."
-order: 2
+order: 3
 updated: 2026-12-18
 appVersion: 0.7.0
 ---

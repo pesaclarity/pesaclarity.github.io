@@ -2,7 +2,8 @@
 title: "Add a space"
 description: "A space keeps one part of your life apart, such as a business, a household or a savings group, with its own accounts, plan and records."
 order: 1
-updated: 2026-11-19
+updated: 2026-12-18
+appVersion: 0.7.0
 screen: spaces
 screenCaption: "Spaces: Personal, a business and a household. All records are made up."
 ---
@@ -14,10 +15,11 @@ A space keeps one part of your life apart, such as a business, your household or
 1. On **Home**, tap the space chip at the top. **Your spaces** opens.
 2. Tap **Add a space**.
 3. Give it a name, such as Vegetable stall, and choose its kind.
-4. Tap **Add a space**.
-5. Next, choose which accounts this space reads, such as a bank used only for it.
+4. Leave **Default categories** on to start with the usual categories for that kind, or turn it off to start with only the app's own and make your own.
+5. Tap **Add a space**.
+6. Next, choose which accounts this space reads, such as a bank used only for it.
 
-A business then asks what it sells. See [Set up a business space](/help/business/set-up-a-business/).
+A business then asks what it sells, and adds categories to match, such as Packaging for products or Subcontractors for services. See [Set up a business space](/help/business/set-up-a-business/).
 
 ## Kinds of space
 
@@ -29,7 +31,7 @@ A business then asks what it sells. See [Set up a business space](/help/business
 - **Farm**: inputs, labour and harvest sales.
 - **Something else**: a project or anything to keep apart.
 
-Each kind starts with its own categories, such as rent collected, repairs and caretaker for a rental. Home for a space that is not Personal leads with its own figure, such as profit this month for a business.
+Each kind starts with its own categories, such as rent collected, repairs and caretaker for a rental. To change them later, see [Organise your categories](/help/spaces/organise-categories/). Home for a space that is not Personal leads with its own figure, such as profit this month for a business.
 
 ## Which money goes where
 
