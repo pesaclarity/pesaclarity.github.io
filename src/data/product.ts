@@ -41,8 +41,20 @@ export interface Provider {
   reads: string;
   /** Shown when some or all messages need a one-time check. */
   note?: string;
+  /**
+   * How much it reads on its own: every common message ("full"), some, then
+   * a one-time check for the rest ("some"), or very little until you check
+   * messages ("help").
+   */
+  coverage: "full" | "some" | "help";
   status: Status;
 }
+
+export const coverageLabel: Record<Provider["coverage"], string> = {
+  full: "Read in full",
+  some: "Partly",
+  help: "With your help",
+};
 
 const someCheck =
   "Other messages ask you to check them once, then the app reads that wording the same way.";
@@ -53,6 +65,7 @@ export const providers: readonly Provider[] = [
     kind: "Mobile money",
     reads:
       "Sent, received, Paybill, Till, agent deposits and withdrawals, airtime, Fuliza, M-Shwari, Ziidi, Pochi la Biashara payments in, and reversals. Two M-Pesa lines on one phone stay apart.",
+    coverage: "full",
     status: "live",
   },
   {
@@ -60,6 +73,7 @@ export const providers: readonly Provider[] = [
     kind: "Mobile money",
     reads: "Money received, and data and voice bundles.",
     note: someCheck,
+    coverage: "some",
     status: "live",
   },
   {
@@ -67,6 +81,7 @@ export const providers: readonly Provider[] = [
     kind: "Bank",
     reads:
       "Debits and credits, PesaLink, KCB to M-Pesa, Paybill confirmations, card payments and loan repayments.",
+    coverage: "full",
     status: "live",
   },
   {
@@ -74,6 +89,7 @@ export const providers: readonly Provider[] = [
     kind: "Bank",
     reads: "Money received (KES and USD) and transfers to a mobile wallet.",
     note: someCheck,
+    coverage: "some",
     status: "live",
   },
   {
@@ -81,6 +97,7 @@ export const providers: readonly Provider[] = [
     kind: "Bank",
     reads: "Card withdrawals, card payments and Paybill payments.",
     note: someCheck,
+    coverage: "some",
     status: "live",
   },
   {
@@ -88,6 +105,7 @@ export const providers: readonly Provider[] = [
     kind: "Bank",
     reads: "Deposits and card payments.",
     note: someCheck,
+    coverage: "some",
     status: "live",
   },
   {
@@ -96,6 +114,7 @@ export const providers: readonly Provider[] = [
     reads:
       "A first rule for account alerts, not yet checked against real ones.",
     note: "Expect to check most messages once.",
+    coverage: "help",
     status: "live",
   },
   {
@@ -103,18 +122,21 @@ export const providers: readonly Provider[] = [
     kind: "Bank",
     reads: "No rules yet.",
     note: "Every message asks you to check it once. Loop payouts to M-Pesa are read from the M-Pesa message.",
+    coverage: "help",
     status: "live",
   },
   {
     name: "Etica Capital",
     kind: "Savings",
     reads: "Money market fund payouts to M-Pesa.",
+    coverage: "full",
     status: "live",
   },
   {
     name: "NCBA Bank",
     kind: "Bank",
     reads: "Rules are being written.",
+    coverage: "help",
     status: "planned",
   },
 ];

@@ -397,8 +397,11 @@ test("Android downloads go to Google Play, with the Play button", () => {
 
 test("home: the promise, with Android links only to Google Play", () => {
   const home = pages.find((p) => p.name === "index.html").html;
-  assert.match(home, /<h1[^>]*>\s*See where your money goes\./);
-  assert.match(home, /class="play-store/, "the Play button");
+  assert.match(home, /<h1[^>]*>\s*Know what you can spend today/);
+  assert.ok(
+    home.includes(`href="${playListing}">Get it on Google Play<`),
+    "the Play button",
+  );
   // Every link to an app download on the home page goes to the Play listing.
   for (const [, href] of home.matchAll(/href="([^"]+)"/g)) {
     assert.doesNotMatch(href, /\.apk$|\/releases\/download\//, href);
@@ -471,20 +474,15 @@ test("Impact: linked from home and every footer, with honest goals", () => {
     const footer = html.match(/<footer\b[\s\S]*<\/footer>/)?.[0] ?? "";
     assert.ok(footer.includes(link), `${name}: the footer links to it`);
   }
-  assert.match(home, /id="why"/, "the home page has the goals section");
-  for (const html of [impact.html, home]) {
+  for (const html of [impact.html]) {
     assert.match(html, /not endorsed by or affiliated with the United Nations/);
     assert.match(html, /aims to contribute to/);
     assert.doesNotMatch(html, /\bachieves\b/);
   }
-  // The home page names each goal with its number and target.
-  for (const [n, target] of [
-    [1, "1.4"],
-    [8, "8.3"],
-    [10, "10.2"],
-  ]) {
-    assert.match(home, new RegExp(`class="sdg sdg-${n}\\b`), `goal ${n}`);
-    assert.ok(home.includes(`Target ${target}`), `target ${target}`);
+  assert.doesNotMatch(home, /\bachieves\b/);
+  // The Impact page names each goal by its target, in words, not colour.
+  for (const target of ["1.4", "8.3", "10.2"]) {
+    assert.ok(impact.html.includes(`Target ${target}`), `target ${target}`);
   }
   for (const n of [1, 8, 10]) {
     assert.ok(

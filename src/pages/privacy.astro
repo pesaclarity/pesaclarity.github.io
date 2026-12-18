@@ -1,11 +1,66 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import SectionNav from "../components/SectionNav.astro";
 import { dpo, links } from "../data/site";
+import { networkCalls, fdroidNote } from "../data/network";
 
 const version = "2.8";
 const updated = "8 December 2026";
+
+// The summary above the policy restates it; change them together.
+const stays = [
+  {
+    title: "Messages from the senders you choose",
+    text: "Read on the phone. The app has no permission to send SMS.",
+  },
+  {
+    title: "Your records",
+    text: "Encrypted, with a separate store for each space.",
+  },
+  {
+    title: "What you ask, and the answers",
+    text: "Ask works without internet.",
+  },
+  {
+    title: "Categories you confirm",
+    text: "The app learns from them on the phone only.",
+  },
+];
+const leave = [
+  {
+    title: "Export everything",
+    text: "As CSV, Excel or PDF, from Activity.",
+  },
+  {
+    title: "Delete a space, or all your data",
+    text: "On the phone, whenever you like.",
+  },
+  {
+    title: "Delete your account",
+    text: "From inside the app. It removes your account, sign-in records and vault backups from our server.",
+  },
+  {
+    title: "Ask for a copy",
+    text: "Of what our server holds about you. We answer within 30 days.",
+  },
+];
+const sections = [
+  { id: "the-short-version", label: "Short version" },
+  { id: "what-stays-on-your-phone", label: "On your phone" },
+  { id: "ask", label: "Ask" },
+  { id: "what-our-server-holds", label: "Our server" },
+  { id: "who-runs-our-server", label: "Who runs it" },
+  { id: "shared-spaces", label: "Shared spaces" },
+  { id: "firefly-iii", label: "Firefly III" },
+  { id: "exchange-rates", label: "Exchange rates" },
+  { id: "giving-f-droid-build", label: "Giving" },
+  { id: "your-choices", label: "Your choices" },
+  { id: "keeping-it-safe", label: "Keeping it safe" },
+  { id: "your-rights", label: "Your rights" },
+  { id: "this-website", label: "This website" },
+  { id: "changes", label: "Changes" },
+  { id: "questions", label: "Questions" },
+];
 ---
 
 <Base
@@ -13,37 +68,102 @@ const updated = "8 December 2026";
   description="What Pesa Clarity keeps on your phone, what its server holds, and your rights."
 >
   <PageHead
-    eyebrow="Privacy"
-    title="Privacy policy"
-    lead="What Pesa Clarity keeps on your phone, what its server holds, and your rights."
+    title="What leaves your phone"
+    lead="Very little. Your messages and records stay on your phone, encrypted. Below is everything the app does send, when it sends it, and how to turn it off. The full privacy policy follows."
   >
-    <p class="legal-version muted">
-      Version {version}, last updated {updated}.
+    <p class="meta">
+      <span>Policy version {version}</span>
+      <span>Last updated {updated}</span>
+      <a href="#policy">Read the policy</a>
     </p>
   </PageHead>
-  <SectionNav
-    label="Sections of the privacy policy"
-    items={[
-      { id: "the-short-version", label: "Short version" },
-      { id: "what-stays-on-your-phone", label: "On your phone" },
-      { id: "ask", label: "Ask" },
-      { id: "what-our-server-holds", label: "Our server" },
-      { id: "who-runs-our-server", label: "Who runs it" },
-      { id: "shared-spaces", label: "Shared spaces" },
-      { id: "firefly-iii", label: "Firefly III" },
-      { id: "exchange-rates", label: "Exchange rates" },
-      { id: "giving-f-droid-build", label: "Giving" },
-      { id: "your-choices", label: "Your choices" },
-      { id: "keeping-it-safe", label: "Keeping it safe" },
-      { id: "your-rights", label: "Your rights" },
-      { id: "this-website", label: "This website" },
-      { id: "changes", label: "Changes" },
-      { id: "questions", label: "Questions" },
-    ]}
-  />
-  <section class="section legal-body" aria-label="Privacy policy">
-    <div class="container privacy-page">
-      <div class="prose">
+
+  <section class="page-section band tight-top" aria-labelledby="stays-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="stays-title">What stays on your phone</h2>
+        <p>
+          None of this is sent to us or anyone else, unless you send it
+          yourself.
+        </p>
+      </div>
+      <ul class="ruled">
+        {stays.map((item) => (
+          <li>
+            <span class="ruled-title">{item.title}</span>
+            <span class="ruled-detail">{item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="sends-title">
+    <div class="wrap">
+      <h2 id="sends-title">What the app sends, and how to stop it</h2>
+      <div class="table-scroll">
+        <table class="ruled-table stacked">
+          <thead>
+            <tr>
+              <th scope="col">What</th>
+              <th scope="col">What it carries</th>
+              <th scope="col">When</th>
+              <th scope="col">Default</th>
+              <th scope="col">How to stop it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {networkCalls.map((c) => (
+              <tr>
+                <th scope="row">{c.what}</th>
+                <td data-label="What it carries">{c.carries}</td>
+                <td data-label="When">{c.when}</td>
+                <td data-label="Default">{c.default}</td>
+                <td data-label="How to stop it">{c.stop}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">{fdroidNote}</p>
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="leave-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="leave-title">Leave whenever you like</h2>
+        <p>Your data is yours to take or delete, without asking us.</p>
+      </div>
+      <ul class="ruled">
+        {leave.map((item) => (
+          <li>
+            <span class="ruled-title">{item.title}</span>
+            <span class="ruled-detail">{item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" id="policy" aria-labelledby="policy-title">
+    <div class="wrap wrap-prose reading policy">
+      <h2 id="policy-title" class="policy-title">
+        Privacy policy
+      </h2>
+      <p class="caption">
+        Version {version}, last updated {updated}.
+      </p>
+      <nav aria-label="Sections of the privacy policy">
+        <ul class="section-links">
+          {sections.map((item) => (
+            <li>
+              <a href={`#${item.id}`}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="policy-body">
         <h2 id="the-short-version">The short version</h2>
         <p>
           Pesa Clarity works out your budget on your phone. Your transactions,
@@ -459,28 +579,24 @@ const updated = "8 December 2026";
 </Base>
 
 <style>
-  .legal-version {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
+  .policy-title {
+    margin-bottom: var(--space-2);
   }
 
-  .legal-body {
-    border-top: 0;
-    padding-top: var(--space-6);
+  .policy nav {
+    margin-bottom: var(--space-6);
   }
 
-  h2 {
-    margin-top: var(--space-7);
-    font-size: var(--text-xl);
+  .policy-body :global(h2) {
+    font-size: var(--text-h2);
   }
 
-  h2:first-child {
+  .policy-body > :global(h2:first-child) {
     margin-top: 0;
   }
 
   dt {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     margin-top: var(--space-4);
   }
 

@@ -1363,6 +1363,11 @@ main:focus {
   border-bottom: 1px solid var(--color-rule);
 }
 
+.ruled-title,
+.ruled-detail {
+  grid-column: 1;
+}
+
 .ruled-title {
   font-weight: 600;
 }
@@ -1558,20 +1563,18 @@ main:focus {
 
 .steps > li {
   counter-increment: step;
-  display: grid;
-  grid-template-columns: 2.2em minmax(0, 1fr);
-  padding: 0.875rem 0;
+  position: relative;
+  padding: 0.875rem 0 0.875rem 2.2em;
   border-bottom: 1px solid var(--color-rule);
 }
 
 .steps > li::before {
   content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.875rem;
   font: 600 1.125rem/1.5 var(--font-display);
   font-variant-numeric: tabular-nums;
-}
-
-.steps > li > * {
-  grid-column: 2;
 }
 
 .steps p:last-child {
@@ -1671,24 +1674,24 @@ details.ruled-details[open] > summary::after {
 }
 
 @media (max-width: 43.75rem) {
-  .ruled-table.stack thead {
+  .ruled-table.stacked thead {
     display: none;
   }
 
-  .ruled-table.stack tr {
+  .ruled-table.stacked tr {
     display: grid;
     padding-block: var(--space-3);
     border-bottom: 1px solid var(--color-rule);
   }
 
-  .ruled-table.stack th,
-  .ruled-table.stack td {
+  .ruled-table.stacked th,
+  .ruled-table.stacked td {
     display: block;
     border: 0;
     padding: 0.1875rem 0;
   }
 
-  .ruled-table.stack td[data-label]::before {
+  .ruled-table.stacked td[data-label]::before {
     content: attr(data-label);
     display: block;
     font-size: var(--text-caption);
@@ -1847,4 +1850,8 @@ details.ruled-details[open] > summary::after {
 
 a.ruled-title {
   color: var(--color-text);
+}
+
+.rule-top {
+  border-top: 1px solid var(--color-rule);
 }

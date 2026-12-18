@@ -48,4 +48,8 @@ const { crumbs, title, lead, width = "content" } = Astro.props;
   .page-head .lead {
     margin-bottom: 0;
   }
+
+  .page-head :global(.meta) {
+    margin: var(--space-4) 0 0;
+  }
 </style>
