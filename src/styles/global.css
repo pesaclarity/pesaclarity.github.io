@@ -11,10 +11,6 @@ html {
   scroll-padding-top: calc(var(--header-h) + var(--subnav-h) + 1rem);
 }
 
-:root:has(.section-nav) {
-  --subnav-h: 3.5rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -627,147 +623,11 @@ main:focus {
   margin-bottom: var(--space-4);
 }
 
-/* A section's title, the same size on every page. */
-
-/*
- * Stacked cards (components/FeatureCard.astro in a .stack list). On a screen
- * tall enough, each card sticks under the header as you scroll and the next
- * one slides over it, a little lower, so they pile up. Where the browser has
- * scroll timelines and motion is welcome, a card being covered sinks back a
- * little. The page always scrolls as normal.
- */
-
-@supports (animation-timeline: view()) {
-  @media (min-height: 44rem) and (prefers-reduced-motion: no-preference) {
-    .stack > :nth-child(2) {
-      view-timeline-name: --stack-2;
-    }
-    .stack > :nth-child(3) {
-      view-timeline-name: --stack-3;
-    }
-    .stack > :nth-child(4) {
-      view-timeline-name: --stack-4;
-    }
-    .stack > :nth-child(5) {
-      view-timeline-name: --stack-5;
-    }
-    .stack > :nth-child(6) {
-      view-timeline-name: --stack-6;
-    }
-    .stack > :nth-child(7) {
-      view-timeline-name: --stack-7;
-    }
-    .stack > :nth-child(8) {
-      view-timeline-name: --stack-8;
-    }
-    .stack > :nth-child(9) {
-      view-timeline-name: --stack-9;
-    }
-    .stack > :nth-child(10) {
-      view-timeline-name: --stack-10;
-    }
-    .stack > :nth-child(1) {
-      animation-timeline: --stack-2;
-    }
-    .stack > :nth-child(2) {
-      animation-timeline: --stack-3;
-    }
-    .stack > :nth-child(3) {
-      animation-timeline: --stack-4;
-    }
-    .stack > :nth-child(4) {
-      animation-timeline: --stack-5;
-    }
-    .stack > :nth-child(5) {
-      animation-timeline: --stack-6;
-    }
-    .stack > :nth-child(6) {
-      animation-timeline: --stack-7;
-    }
-    .stack > :nth-child(7) {
-      animation-timeline: --stack-8;
-    }
-    .stack > :nth-child(8) {
-      animation-timeline: --stack-9;
-    }
-    .stack > :nth-child(9) {
-      animation-timeline: --stack-10;
-    }
-
-    .stack > :not(:last-child) {
-      animation-name: stack-sink;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-      animation-range: entry 0% entry 100%;
-    }
-  }
-}
-
-@keyframes stack-sink {
-  to {
-    transform: scale(0.94);
-    filter: brightness(0.92);
-  }
-}
-
-/* Cards in a grid rise into place as they scroll into view. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rise-in {
-      animation: rise-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(2rem);
-  }
-}
-
-/* A row of links to sibling pages, such as other help topics. */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  list-style: none;
-  margin: var(--space-5) 0 0;
-  padding: 0;
-}
-
-.chips a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--size-touch-target);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.chips a:hover {
-  border-color: var(--color-text-muted);
-}
-
-/* The page you are on, when the chips are a filter (What's new). */
-.chips a[aria-current="page"] {
-  background: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--color-background);
-}
-
 /* ------------------------------------------------------------------------
  * Direction A, "Statement" (design/visual-system.md). The building blocks
  * every rebuilt page uses: sections and bands, the five compositions, ruled
  * lists, status labels, the lead figure, notices, steps, accordions, stacked
- * tables, screens, bar rows and the closing next step. Mobile first; the
+ * tables, screens and the closing next step. Mobile first; the
  * breakpoints are 48rem, 60rem and 80rem.
  * --------------------------------------------------------------------- */
 
@@ -780,10 +640,6 @@ main:focus {
 
 .wrap-prose {
   max-width: calc(var(--width-prose) + 2 * var(--gutter));
-}
-
-.wrap-wide-prose {
-  max-width: calc(var(--width-wide-prose) + 2 * var(--gutter));
 }
 
 .page-section {
@@ -833,10 +689,6 @@ main:focus {
 
 .money-in {
   color: var(--color-success-text);
-}
-
-.below-zero {
-  color: var(--color-danger-text);
 }
 
 .measure {
@@ -945,31 +797,13 @@ main:focus {
   }
 }
 
-.layout-article {
-  display: grid;
-  gap: var(--space-6) clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.layout-article > * {
-  min-width: 0;
-}
-
 .article-nav {
   order: 2;
   border-top: 1px solid var(--color-rule-strong);
   padding-top: var(--space-3);
 }
 
-.article-aside {
-  display: none;
-}
-
 @media (min-width: 60rem) {
-  .layout-article {
-    grid-template-columns: 13rem minmax(0, 1fr);
-  }
-
   .article-nav {
     order: 0;
     position: sticky;
@@ -979,49 +813,6 @@ main:focus {
     border-top: 0;
     padding-top: 0;
   }
-}
-
-@media (min-width: 80rem) {
-  .layout-article {
-    grid-template-columns: 13rem minmax(0, 1fr) 11rem;
-  }
-
-  .article-aside {
-    display: block;
-    position: sticky;
-    top: calc(var(--header-h) + var(--space-4));
-  }
-}
-
-.side-links {
-  list-style: none;
-  margin: 0 0 var(--space-5);
-  padding: 0;
-  font-size: var(--text-sm);
-}
-
-.side-links a {
-  display: block;
-  padding: 0.4375rem 0 0.4375rem var(--space-3);
-  border-left: 1px solid var(--color-rule);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.side-links a:hover {
-  text-decoration: underline;
-}
-
-.side-links a[aria-current="page"] {
-  border-left: 3px solid var(--color-brand-link);
-  padding-left: calc(var(--space-3) - 2px);
-  font-weight: 600;
-}
-
-.side-title {
-  font-size: var(--text-caption);
-  color: var(--color-text-muted);
-  margin: 0 0 var(--space-2);
 }
 
 /* Ruled lists: rows of title, one detail line and an end (a status, a
@@ -1429,41 +1220,6 @@ details.ruled-details[open] > summary::after {
 .gallery .screen-frame img,
 .gallery .screen-frame figcaption {
   max-width: 100%;
-}
-
-/* A chart as labelled rows. */
-.bar-rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--color-rule-strong);
-}
-
-.bar-rows li {
-  display: grid;
-  grid-template-columns: 6.5em minmax(0, 1fr) 4.5em;
-  gap: var(--space-3);
-  align-items: center;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--color-rule);
-  font-size: var(--text-sm);
-}
-
-.bar-rows .bar {
-  display: block;
-  height: 10px;
-  background: var(--color-text-muted);
-}
-
-.bar-rows .bar-top {
-  background: var(--color-text);
-}
-
-.bar-rows .bar-value {
-  text-align: right;
-  font-weight: 600;
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
 }
 
 /* A sample message. */
