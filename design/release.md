@@ -57,7 +57,7 @@ These were run on 18 December 2026 against the production build. Full detail wit
 
 ## Remaining limitations
 
-1. **Screenshots are from v0.5.26.** The pages say so. Redraw them from v0.7.0 using the README's App screens steps.
+1. **Screenshots:** done after release. They are now drawn from v0.7.0 (`screenshots-main` at 17c19af).
 2. **F-Droid downloads point at `test-build`.** v0.7.0 is the first full release. Set the repository variable `APP_RELEASE_TAG` to `latest` to offer it.
 3. **New in 0.6 and 0.7 but not described yet:**
    - leakage review

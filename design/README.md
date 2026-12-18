@@ -40,7 +40,7 @@ Decision 1 was made by the owner. The rest are working assumptions taken from th
 | 1   | Visual direction                           | **Decided:** A, "Statement"                                                                             |
 | 2   | Brand colour drift                         | Assumed: align the site to `brand/tokens.json`, and add separate danger tokens                          |
 | 3   | Language                                   | Assumed: Kenyan English with British spelling, and no Kiswahili pages while the app has no Kiswahili UI |
-| 4   | Screenshots                                | **Open:** built from v0.5.26 (`src/data/screens-source.json`) while Play has 0.7.0. The pages say so    |
+| 4   | Screenshots                                | **Resolved:** drawn from v0.7.0, the Play version (`src/data/screens-source.json`)                      |
 | 5   | Which version is on Play?                  | **Resolved:** 0.7.0, updated 17 Dec 2026, read from the public listing. Copy is checked against v0.7.0  |
 | 6   | Statement analyser                         | Assumed: keep it, linked from the footer and Learn                                                      |
 | 7   | SDG colours                                | Assumed: neutral goal labels instead of red and pink chips                                              |
