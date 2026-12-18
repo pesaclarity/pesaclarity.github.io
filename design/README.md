@@ -9,7 +9,7 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 | Phase                        | Status                                                      |
 | ---------------------------- | ----------------------------------------------------------- |
 | 1. Discovery and audit       | Done, 17 Dec 2026                                           |
-| 2. Strategy and architecture | Draft complete, waiting for review                          |
+| 2. Strategy and architecture | Approved, 18 Dec 2026                                       |
 | 3. Visual exploration        | Direction A, "Statement", chosen. The visual system is next |
 | 4. Detailed screen design    | Not started                                                 |
 | 5. Build, test and release   | Not started. Nothing is merged or deployed without approval |
@@ -23,6 +23,7 @@ The Phase 1 audit is a separate report, outside this repository. Its findings ar
 | [content-model.md](content-model.md)                         | Page types, collections and the fields each one needs    |
 | [style-guide.md](style-guide.md)                             | How the site writes                                      |
 | [glossary.md](glossary.md)                                   | One name for every feature and money term                |
+| [visual-system.md](visual-system.md)                         | Direction A: tokens, type, layout, states and components |
 | [migration-plan.md](migration-plan.md)                       | What happens to each existing page, in what order        |
 
 ## Decisions
