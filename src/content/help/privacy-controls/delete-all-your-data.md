@@ -2,7 +2,7 @@
 title: "Delete all your data"
 description: "Delete every space, record and setting on your phone, and if you like your online backups and sign-in too. The app starts again from setup."
 order: 3
-updated: 2026-12-18
+updated: 2026-12-19
 appVersion: 0.7.0
 ---
 
@@ -20,7 +20,7 @@ It deletes at once: nothing is kept for 30 days, and it cannot be undone.
 
 ## Delete only your account
 
-To keep your data on the phone but remove your account, open **Settings** while signed in and tap **Delete account**. It removes your account, sign-in records and vault backups from our server. Your data on this phone stays, and so do backups saved to your own Google Drive or SD card.
+To keep your data on the phone but remove your account, open **Settings** while signed in and tap **Delete account**. It removes your account, sign-in records and vault backups from our server. Your data on this phone stays, and so do backups saved on your phone or an SD card.
 
 ## Delete one space
 

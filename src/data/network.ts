@@ -5,7 +5,9 @@
  * Each row restates the privacy policy (version 2.8, below the table on
  * /privacy/), checked against pesaclarity-app at the `playBuild` tag:
  * the update check is always on outside F-Droid
- * (features/app_status/application/update_check_choice.dart), and the
+ * (features/app_status/application/update_check_choice.dart), exchange rates
+ * load whenever the app opens (routing/app_shell.dart, ratesRefreshProvider),
+ * the patch check runs on every launch (shorebird_patch_banner.dart), and the
  * settings names come from profile_screen.dart and the Privacy screen.
  * Change the policy and this file together.
  */
@@ -58,16 +60,16 @@ export const networkCalls: readonly NetworkCall[] = [
     what: "App patches",
     carries:
       "App ID, release and patch number, platform, chip type and an installation ID, sent to Shorebird.",
-    when: "When the app checks for a patch",
+    when: "When the app opens",
     default: "On",
-    stop: "Settings › Update automatically",
+    stop: "Can't be switched off in the Google Play build. Settings › About › Update automatically decides whether a patch downloads without asking.",
   },
   {
     id: "sign-in",
     what: "Sign-in",
     carries:
-      "Your email or Google account, which our server keeps only as a keyed hash.",
-    when: "When you sign in",
+      "Your email or Google account, which our server keeps only as a keyed hash, and your phone's maker and model for your list of devices.",
+    when: "When you sign in, then now and then to keep you signed in",
     default: "Off",
     stop: "Use the app without an account, or delete your account in Settings.",
   },
@@ -93,16 +95,17 @@ export const networkCalls: readonly NetworkCall[] = [
     id: "rates",
     what: "Exchange rates",
     carries: "Your base currency's code, such as KES.",
-    when: "When you count money in other currencies",
-    default: "Only then",
-    stop: "Set your own rates.",
+    when: "When the app opens, at most every 12 hours",
+    default: "On",
+    stop: "Can't be switched off. Rates you set yourself always win.",
+    short: "Your base currency's code, to fetch exchange rates.",
   },
   {
     id: "firefly",
     what: "Firefly III",
     carries:
       "Your transactions, sent to the Firefly III server you choose, never to ours.",
-    when: "When it syncs",
+    when: "Each time the app opens, once you start sending",
     default: "Off",
     stop: "Don't turn it on, or turn it off.",
   },
@@ -110,4 +113,4 @@ export const networkCalls: readonly NetworkCall[] = [
 
 /** What the F-Droid build does differently. */
 export const fdroidNote =
-  "In the F-Droid build, the update check runs only after you say yes, and the monthly count is off until you switch it on.";
+  "The F-Droid build on our download page checks for updates and counts phones like the Google Play build. You can switch the count off in Settings › Privacy.";

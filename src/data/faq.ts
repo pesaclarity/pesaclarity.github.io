@@ -113,7 +113,8 @@ export const faqGroups: readonly FaqGroup[] = [
         q: "Does it use the internet at all?",
         a: [
           "Everything works offline. When you're online, the Google Play version checks once a day for updates and notices, and also picks up small fixes between releases. That daily check carries a random token that changes every month, so we can count how many phones use the app without knowing who you are. You can turn that off in Settings › Privacy under Count this phone in monthly totals.",
-          "Crash reports are only sent if you say yes each time. Backups, the larger Ask model and Firefly III only go online if you turn them on, and the F-Droid version doesn't count phones unless you choose to.",
+          "It also downloads exchange rates when it opens, at most every 12 hours. That request carries only your base currency's code.",
+          "Crash reports are only sent if you say yes each time. Backups, the larger Ask model and Firefly III only go online if you turn them on. The F-Droid version on our download page checks and counts like the Google Play version, and you can switch the count off the same way.",
         ],
         links: [{ href: "/security/", label: "Security" }],
       },

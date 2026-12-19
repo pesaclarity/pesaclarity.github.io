@@ -269,23 +269,25 @@ const sections = [
         <dl>
           <dt>Sign-in</dt>
           <dd>
-            Your account id, the email or Google account you sign in with, and
-            when you signed up, in and out. Our server stores your email or
-            Google account only as a keyed hash, never the address itself.
-            One-time sign-in codes are deleted within a day of expiring, and
-            sign-in records after 90 days. You can also use the app without an
-            account; it then contacts our server only for the update check and
-            any crash report you choose to send.
+            Your account id, the email or Google account you sign in with, your
+            phone's maker and model for your list of devices, and when you
+            signed up, in and out. Our server stores your email or Google
+            account only as a keyed hash, never the address itself. One-time
+            sign-in codes are deleted within a day of expiring, and sign-in
+            records after 90 days. You can also use the app without an account;
+            it then contacts our server only for the update check and any crash
+            report you choose to send.
           </dd>
           <dt>Encrypted backups</dt>
           <dd>
             If you choose our vault, backups are encrypted on your phone with
             your passphrase before upload. We hold only the encrypted file and
             cannot read it. We keep your latest 10 backups and delete older
-            ones. The server checks with Google (Android) or Apple (iPhone) that
-            each backup comes from the genuine app; neither sees the backup. You
-            can back up to your own Google Drive, your phone, an SD card or
-            Files on iPhone instead.
+            ones. On iPhone, the server checks with Apple that each backup comes
+            from the genuine app; Apple doesn't see the backup. The same check
+            for Android isn't switched on yet. You can back up to your phone, an
+            SD card or Files on iPhone instead. Backing up to Google Drive isn't
+            available yet.
           </dd>
           <dt>Model updates</dt>
           <dd>
@@ -464,10 +466,11 @@ const sections = [
 
         <h2 id="exchange-rates">Exchange rates</h2>
         <p>
-          To count money in other currencies, the app downloads today's exchange
-          rates from a public rates service. The request carries only your base
-          currency's code, such as KES; the service sees your IP address, as any
-          website does. You can set your own rates instead.
+          When the app opens, at most every 12 hours, it downloads today's
+          exchange rates from a public rates service. The request carries only
+          your base currency's code, such as KES; the service sees your IP
+          address, as any website does. This can't be switched off. Rates you
+          set yourself always take priority over the downloaded ones.
         </p>
 
         <h2 id="giving-f-droid-build">Giving (F-Droid build)</h2>
