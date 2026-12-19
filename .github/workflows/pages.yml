@@ -46,7 +46,8 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      # Checks run on the developer's machine (tool/check), not here.
+      # Checks run in check.yml on every pull request and push to main, and
+      # locally with tool/check; this job only builds.
       - name: Build
         run: npm run build
         env:
