@@ -2,8 +2,8 @@
  * Everything the Google Play version of the app sends over the network, for
  * the table on /privacy/ and the short list on the home page.
  *
- * Each row restates the privacy policy (version 2.8, below the table on
- * /privacy/), checked against pesaclarity-app at the `playBuild` tag:
+ * Each row restates the privacy policy (its version is set at the top of
+ * src/pages/privacy.astro), checked against pesaclarity-app at the `playBuild` tag:
  * the update check is always on outside F-Droid
  * (features/app_status/application/update_check_choice.dart), exchange rates
  * load whenever the app opens (routing/app_shell.dart, ratesRefreshProvider),
@@ -83,7 +83,7 @@ export const networkCalls: readonly NetworkCall[] = [
     what: "Sign-in",
     carries:
       "Your email or Google account, which our server keeps only as a keyed hash, and your phone's maker and model for your list of devices.",
-    when: "When you sign in, then now and then to keep you signed in",
+    when: "When you sign in, then now and then to keep you signed in. Until accounts open, the app says they arrive in a later update",
     default: "Off",
     stop: "Use the app without an account, or delete your account in Settings.",
   },
@@ -93,7 +93,7 @@ export const networkCalls: readonly NetworkCall[] = [
     what: "Vault backups",
     carries:
       "Backups encrypted on your phone with your passphrase. We can't open them.",
-    when: "When you back up to the vault",
+    when: "When you back up to the vault. Until the service opens, the app shows it as not available yet",
     default: "Off",
     stop: "Back up to a file you keep instead.",
     short: "Only if you choose it, encrypted on your phone first.",
