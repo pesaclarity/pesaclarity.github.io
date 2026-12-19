@@ -1,6 +1,6 @@
 # Refinement: audit and gap list
 
-Status: **for review** (19 December 2026). This document holds steps 1 and 2 of the refinement brief: the audit, and the gaps with the files and routes they touch.
+Status: **approved 19 December 2026; being built** on `claude/refinement-1797661738`. The owner decisions in 0.3 are still open. This document holds steps 1 and 2 of the refinement brief: the audit, and the gaps with the files and routes they touch.
 
 - The facts come from app tag v0.7.0, the version on Google Play.
 - The four review stubs are on branch `claude/refinement-…`: home, Personal finance, the learning centre and support and funding.

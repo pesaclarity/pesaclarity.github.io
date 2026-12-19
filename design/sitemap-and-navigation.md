@@ -1,5 +1,7 @@
 # Sitemap and navigation
 
+**Status: built in pesaclarity/pesaclarity.github.io#126,** with the page counts and "new" marks as they were planned then. The header and footer in `src/components/` are the source of truth, and the refinement's navigation proposal is in [refinement-audit.md](refinement-audit.md), section 7.
+
 ## Rules
 
 - **Never move a URL that the app or the Play listing uses.** These are `/`, `/install/` with its `#download` and `#xiaomi` anchors (`pesaclarity-app/lib/src/config/links.dart`), `/privacy/` and `/terms/`.

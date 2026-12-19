@@ -2,7 +2,7 @@
 
 The other 18 pages, in direction A, "Statement". They extend the batch 1 prototype, which now holds all 27 pages and is the source for final copy. This file records what the prototype can't show. The shared header, footer, evidence rule and common states are as set out in `screens-batch-1.md`.
 
-**Status: for review.** Batch 1 was approved on 18 December 2026.
+**Status: approved and built** (pesaclarity/pesaclarity.github.io#126). The evidence below names the version checked at the time; the site now follows the version in `playBuild` (`src/data/product.ts`).
 
 ## Patterns added in this batch
 

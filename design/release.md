@@ -1,6 +1,6 @@
 # Release readiness
 
-The redesign in direction A, ready for review on `claude/website-redesign-impl-1797579612`. Nothing is merged or deployed. Merging to `main` deploys it, so it waits for the owner's approval.
+The redesign in direction A, built on `claude/website-redesign-impl-1797579612`, approved, and merged and deployed in pesaclarity/pesaclarity.github.io#126.
 
 ## What changes
 

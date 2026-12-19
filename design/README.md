@@ -1,20 +1,20 @@
 # Website redesign
 
-These documents plan the redesign of pesaclarity.github.io. They are not built into the site: Astro only reads `src/`, so nothing here appears on a page.
+These documents plan the redesign of pesaclarity.github.io. They are not built into the site: Astro only reads `src/`, so nothing here appears on a page. They record decisions; where they disagree with the code, the code in `src/` is right. The refinement that followed is in [refinement-audit.md](refinement-audit.md).
 
 The Phase 1 audit is a separate report, outside this repository. Its findings are summarised where they matter in these files.
 
 ## Where things stand
 
-| Phase                        | Status                                                                      |
-| ---------------------------- | --------------------------------------------------------------------------- |
-| 1. Discovery and audit       | Done, 17 Dec 2026                                                           |
-| 2. Strategy and architecture | Approved, 18 Dec 2026                                                       |
-| 3. Visual exploration        | Approved, 18 Dec 2026: direction A and [visual-system.md](visual-system.md) |
-| 4. Detailed screen design    | Approved, 18 Dec 2026: batch 1 (9 pages) and batch 2 (18 pages)             |
-| 5. Implementation            | Done, 18 Dec 2026, on `claude/website-redesign-impl-1797579612`             |
-| 6. Verification              | Approved, 18 Dec 2026                                                       |
-| 7. Release readiness         | [release.md](release.md). Nothing is merged or deployed without approval    |
+| Phase                        | Status                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
+| 1. Discovery and audit       | Done, 17 Dec 2026                                                                          |
+| 2. Strategy and architecture | Approved, 18 Dec 2026                                                                      |
+| 3. Visual exploration        | Approved, 18 Dec 2026: direction A and [visual-system.md](visual-system.md)                |
+| 4. Detailed screen design    | Approved, 18 Dec 2026: batch 1 (9 pages) and batch 2 (18 pages)                            |
+| 5. Implementation            | Done, 18 Dec 2026, on `claude/website-redesign-impl-1797579612`                            |
+| 6. Verification              | Approved, 18 Dec 2026                                                                      |
+| 7. Release readiness         | Merged and deployed in pesaclarity/pesaclarity.github.io#126; see [release.md](release.md) |
 
 ## The files
 

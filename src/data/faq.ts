@@ -2,7 +2,23 @@
  * The practical FAQ (/faq/), checked against the Google Play build
  * (product.ts `playBuild`). Answers are plain text; links go in `links`.
  */
-import { playBuild } from "./product";
+import { playBuild, providers } from "./product";
+
+/** "a, b and c". */
+const list = (xs: readonly string[]) =>
+  xs.length < 2
+    ? xs.join("")
+    : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
+
+// The banks and wallets, from `providers`, so the answer can't fall behind.
+const providerNames = providers.map((p) =>
+  p.name === "M-Pesa"
+    ? "M-Pesa (including Fuliza, M-Shwari, Ziidi and Pochi la Biashara)"
+    : p.name,
+);
+const fullCoverage = providers
+  .filter((p) => p.coverage === "full")
+  .map((p) => p.name);
 
 export interface Faq {
   id: string;
@@ -133,8 +149,8 @@ export const faqGroups: readonly FaqGroup[] = [
         id: "which",
         q: "Which banks and wallets does it read?",
         a: [
-          "In Kenya, it reads M-Pesa (including Fuliza, M-Shwari, Ziidi and Pochi la Biashara), Airtel Money, KCB, Equity, Co-operative Bank, Standard Chartered, I&M, NCBA Loop and Etica Capital.",
-          "M-Pesa and KCB messages are read in full. For the rest, the app asks you to check some or all of their messages once, and after that it reads the same wording on its own.",
+          `In Kenya, it reads ${list(providerNames)}.`,
+          `${list(fullCoverage)} messages are read in full. For the rest, the app asks you to check some or all of their messages once, and after that it reads the same wording on its own.`,
         ],
         links: [
           { href: "/features/#works-with", label: "What each one reads" },

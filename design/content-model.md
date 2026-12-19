@@ -1,5 +1,7 @@
 # Content model
 
+**Status: a plan, built in part.** Some fields and components below, such as `since`, were never added. The schema in `src/content.config.ts` and the types in `src/data/*.ts` are the source of truth.
+
 The site stays Astro and fully static on GitHub Pages. This file says which kinds of page exist, where their content lives, and which fields each one must have. It extends what is already in `src/content.config.ts` and `src/data/`; nothing is migrated to a new framework.
 
 ## Principles
