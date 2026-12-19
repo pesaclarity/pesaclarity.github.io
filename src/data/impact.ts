@@ -28,7 +28,7 @@ export const problems: readonly Problem[] = [
   },
   {
     title: "Without giving your data away",
-    body: "You don't need a bank login or an account, there are no ads, and your data is never sold. Every feature is free for everyone.",
+    body: "You don't need a bank login or an account, there are no ads, and your data is never sold. Everything that runs on your phone is free for everyone, for good.",
   },
 ];
 
@@ -76,8 +76,8 @@ export const goals: readonly Goal[] = [
     wording:
       "By 2030, empower and promote the social, economic and political inclusion of all, irrespective of age, sex, disability, race, ethnicity, origin, religion or economic or other status",
     source: "https://sdgs.un.org/goals/goal10",
-    how: "Every feature is free for everyone, it runs on older 32-bit phones, is built for 2 GB Android Go phones and works without internet, and its plans fit money that doesn't come monthly.",
-    features: "Free for everyone, 32-bit builds, works offline, My plan",
+    how: "Everything that runs on the phone is free for everyone, it runs on older 32-bit phones, is built for 2 GB Android Go phones and works without internet, and its plans fit money that doesn't come monthly.",
+    features: "Free on every phone, 32-bit builds, works offline, My plan",
     href: withBase("/install/"),
   },
 ];

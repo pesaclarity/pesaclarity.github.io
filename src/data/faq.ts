@@ -223,7 +223,7 @@ export const faqGroups: readonly FaqGroup[] = [
         id: "free",
         q: "Is it really free?",
         a: [
-          "Yes. Every feature is free for everyone and there are no ads. You can support the project if you'd like to, but giving never unlocks anything extra.",
+          "Yes. Everything that runs on your phone is free for everyone, for good, with no ads. Features that run on our servers, such as syncing a shared space through our server or backing up to our vault, will need a yearly licence when they open. You can support the project if you'd like to, but giving never unlocks anything extra.",
         ],
         links: [{ href: "/sponsor/", label: "Support and funding" }],
       },

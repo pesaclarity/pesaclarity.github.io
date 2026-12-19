@@ -5,8 +5,8 @@
  * impact will be measured, giving in the app, privacy and other ways to
  * help. Giving unlocks nothing.
  *
- * Review stub: `.owner-note` paragraphs mark copy that waits on an owner
- * decision (design/refinement-audit.md, 0.3). None ships.
+ * The owner's decisions behind this page (licence, publisher, funding asks)
+ * are recorded in design/refinement-audit.md, 0.3.
  */
 import Base from "../layouts/Base.astro";
 import Shot from "../components/Shot.astro";
@@ -54,7 +54,7 @@ const measures = [
 <Base
   search={{ area: "About", crumb: "Support and funding" }}
   title="Support and funding"
-  description="Pesa Clarity is free and open source, with no ads and no investors. How to give by M-Pesa, how organisations can fund the work, how the project is run and how we'll measure what it changes."
+  description="Everything Pesa Clarity does on your phone is free, for good, with no ads and no investors. How to give by M-Pesa, how organisations can fund the work, how the project is run and how we'll measure what it changes."
 >
   <section class="page-section" aria-labelledby="page-title">
     <div class="wrap layout-statement">
@@ -68,9 +68,10 @@ const measures = [
         </nav>
         <h1 id="page-title">Support and funding</h1>
         <p class="lead">
-          Pesa Clarity is free and open source, with no ads, no investors and no
-          selling of data. People who use it can give a little, and
-          organisations that share the goal can fund larger pieces of work.
+          Everything Pesa Clarity does on your phone is free, for good, with no
+          ads, no investors and no selling of data. People who use it can give a
+          little, and organisations that share the goal can fund larger pieces
+          of work.
         </p>
         <div class="actions">
           {sponsor.url ? (
@@ -99,10 +100,8 @@ const measures = [
             </li>
           ))}
         </ul>
-        <p class="owner-note">
-          Owner input: keep or drop the promise to post each year what came in
-          and what it paid for. It shipped without sign-off, so it's off this
-          draft.
+        <p class="small">
+          Each year we'll post what came in and what it paid for.
         </p>
       </div>
     </div>
@@ -118,8 +117,21 @@ const measures = [
         <h2 id="org-title">Funding from organisations</h2>
         <p>
           We don't have institutional funders yet. We're open to funding that
-          keeps the app free and your records on your phone, in any of these
-          forms.
+          keeps the app free on every phone and your records on that phone, in
+          any of these forms.
+        </p>
+        <h3 class="h3">Pieces of work we'd ask funders to pay for</h3>
+        <ul>
+          <li>
+            A year of running costs: the App Store account and our servers
+          </li>
+          <li>Reading more banks, wallets and Saccos</li>
+          <li>An independent security audit</li>
+          <li>A review of the lessons by a qualified professional</li>
+        </ul>
+        <p>
+          Tell us which piece interests you and we'll send the costs and the
+          timeline.
         </p>
         <p>
           <a
@@ -128,10 +140,6 @@ const measures = [
           >
             Write to us about funding
           </a>
-        </p>
-        <p class="owner-note">
-          Owner input: what to ask for (pieces of work, amounts, period) and who
-          answers. The button uses the support inbox for now.
         </p>
       </div>
       <ul class="ruled">
@@ -153,11 +161,10 @@ const measures = [
           The mission is to help people see where their money goes and plan with
           what they have, especially when income doesn't arrive monthly.
         </p>
-        <p class="owner-note">
-          Owner input: who owns and publishes the project, whether there's a
-          legal entity, and who decides what's built. The independence lines
-          opposite are a proposal, and paid plans (decision 0032) must be
-          settled before this section can say "free for good".
+        <p>
+          Pesa Clarity is run by an independent developer, with help from
+          contributors on GitHub. There's no registered organisation behind it
+          yet. One is planned, so institutions can fund the work directly.
         </p>
       </div>
       <dl class="facts">
@@ -181,8 +188,15 @@ const measures = [
         <div>
           <dt>Priorities</dt>
           <dd>
-            Work is planned in the open on GitHub, and anyone can see and
-            discuss what's next.
+            The maintainer decides what's built. Decisions and the roadmap are
+            public on GitHub, and anyone can discuss what's next.
+          </dd>
+        </div>
+        <div>
+          <dt>Free and paid</dt>
+          <dd>
+            Everything on your phone is free, for good. Features that run on our
+            servers, and cost us to run, will need a yearly licence.
           </dd>
         </div>
       </dl>
@@ -327,18 +341,5 @@ const measures = [
   .facts dd {
     margin: var(--space-1) 0 0;
     color: var(--color-text-muted);
-  }
-
-  /* Review stub only: copy waiting on an owner decision. */
-  .owner-note {
-    margin-top: var(--space-4);
-    padding: var(--space-3);
-    border: 1px dashed var(--color-rule-strong);
-    font-size: var(--text-sm);
-  }
-
-  .owner-note::before {
-    content: "Draft · ";
-    font-weight: 600;
   }
 </style>

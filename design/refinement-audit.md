@@ -34,6 +34,17 @@ Each item was checked against v0.7.0.
 
 ### 0.3 Decisions only the owner can make
 
+**Decided 19 December 2026** (all six as recommended):
+
+1. Everything that runs on the phone is free, for good, business tools and currencies included. A yearly licence applies only to features that run on our servers (server sync for shared spaces, vault storage). App decision 0032 should be narrowed to match.
+2. The site says an independent developer runs the project, with contributors; no registered organisation yet, one planned. The privacy policy's data protection officer stays.
+3. Funders are asked for pieces of work (running costs, more banks and Saccos, a security audit, a lesson review), with costs sent on request, through the support inbox. The yearly report of what came in and what it paid for stays.
+4. Lessons show "Not yet reviewed by a professional" until a named, qualified reviewer is added (`reviewedBy`).
+5. The regulators' sites (CBK, KRA, KNBS, ODPC) are allowed in this environment.
+6. The header stays; the footer becomes Product, Learn and help, Community, About and Legal.
+
+The original questions follow.
+
 1. **Free for good, or a paid plan?** App decision 0032 (Proposed) plans a paid annual licence for shared spaces with server sync, business tools and many currencies. Server group sync is already in v0.7.0, hidden and licence-gated. The site says "Free and open, for good" and "Every feature is free for everyone". The funding and independence copy can't be written honestly until this is settled.
 2. **Who publishes the project.** Governance and ownership: who owns the project, whether there is a legal entity, and who the site names as publisher and data protection officer. This is decision 11, still open. The funding page needs it.
 3. **What institutions are asked for.** Funding needs (budget lines, amounts, period), a contact route for institutions, and whether to keep the line "Each year we will post what came in and what it paid for", which shipped without approval.

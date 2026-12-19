@@ -9,7 +9,7 @@ export const site = {
   name: "Pesa Clarity",
   promise: "Understand your money",
   description:
-    "Pesa Clarity reads your M-Pesa and bank SMS on your phone and keeps the books for your own money, a shop or service work. Your records stay on your phone. Free, no ads, open source.",
+    "Pesa Clarity reads your M-Pesa and bank SMS on your phone and keeps the books for your own money, a shop or service work. Your records stay on your phone. Free on your phone, no ads, open source.",
   locale: "en_KE",
 } as const;
 
