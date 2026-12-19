@@ -16,6 +16,7 @@ import { featurePages, type FeatureLabel } from "../../data/features";
 import {
   coverageLabel,
   doesNot,
+  labels,
   playBuild,
   providers,
 } from "../../data/product";
@@ -101,22 +102,10 @@ const everywhere: readonly {
   },
 ];
 
-const labels: readonly { status: FeatureLabel; body: string }[] = [
-  { status: "live", body: "In the version you get from Google Play today." },
-  {
-    status: "testing",
-    body: "In test builds on GitHub, not yet on Google Play.",
-  },
-  {
-    status: "planned",
-    body: "Being built, or shown in the app as coming soon.",
-  },
-  { status: "android", body: "Works on Android phones, not iPhone." },
-  {
-    status: "estimate",
-    body: "A figure to check with someone else, such as KRA.",
-  },
-];
+const labelList = (Object.keys(labels) as FeatureLabel[]).map((status) => ({
+  status,
+  body: labels[status].meaning,
+}));
 ---
 
 <Base
@@ -279,7 +268,7 @@ const labels: readonly { status: FeatureLabel; body: string }[] = [
         </p>
       </div>
       <ul class="ruled">
-        {labels.map((l) => (
+        {labelList.map((l) => (
           <li>
             <span class="ruled-title">
               <StatusLabel status={l.status} />

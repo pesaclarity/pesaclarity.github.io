@@ -5,9 +5,9 @@
  * Evidence for each page is listed in the spec. Screen keys are in site.ts.
  */
 import type { ScreenKey } from "./site";
-import type { Status } from "./product";
+import type { FeatureLabel } from "./product";
 
-export type FeatureLabel = Status | "android" | "estimate";
+export type { FeatureLabel };
 
 export interface FeatureRow {
   title: string;
