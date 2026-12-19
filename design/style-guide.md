@@ -54,7 +54,7 @@ Plain, calm, specific. Write the way a careful friend who understands money woul
 
 - Dates: **17 December 2026**; short form **17 Dec 2026** in tables. No ordinals ("17th") and no numeric dates (17/12/26) in copy.
 - Times: 7:42 pm.
-- Versions: "version 0.5.26" in prose, "v0.5.26" in tables and release notes.
+- Versions: "version 0.7.0" in prose, "v0.7.0" in tables and release notes.
 
 ## Claims
 

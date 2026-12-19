@@ -1,6 +1,6 @@
 ---
 title: Setting aside money for bills
-description: Add your bills to Plan so rent and school fees come off what's safe to spend before the money is gone. A worked example with made-up figures.
+description: Add your bills to Plan so rent and school fees come off what's safe to spend before the money is gone. A worked example with example figures.
 question: How do I stop spending the rent money?
 order: 2
 updated: 2026-12-18

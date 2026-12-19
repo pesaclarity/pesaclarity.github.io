@@ -2,7 +2,23 @@
  * The practical FAQ (/faq/), checked against the Google Play build
  * (product.ts `playBuild`). Answers are plain text; links go in `links`.
  */
-import { playBuild } from "./product";
+import { playBuild, providers } from "./product";
+
+/** "a, b and c". */
+const list = (xs: readonly string[]) =>
+  xs.length < 2
+    ? xs.join("")
+    : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
+
+// The banks and wallets, from `providers`, so the answer can't fall behind.
+const providerNames = providers.map((p) =>
+  p.name === "M-Pesa"
+    ? "M-Pesa (including Fuliza, M-Shwari, Ziidi and Pochi la Biashara)"
+    : p.name,
+);
+const fullCoverage = providers
+  .filter((p) => p.coverage === "full")
+  .map((p) => p.name);
 
 export interface Faq {
   id: string;
@@ -104,7 +120,7 @@ export const faqGroups: readonly FaqGroup[] = [
         id: "who-sees",
         q: "Who sees my money?",
         a: [
-          "Only you. Your messages are read on your phone and your records stay there, encrypted, so your transactions never reach our server. You don't even need an account to use the app.",
+          "Only you, unless you choose otherwise. Your messages are read on your phone and your records stay there, encrypted, so your transactions never reach our server. If you share a space, the people in it see that space. If you turn on Firefly III sync, your transactions go to the server you choose. You don't even need an account to use the app.",
         ],
         links: [{ href: "/privacy/", label: "Privacy policy" }],
       },
@@ -112,7 +128,7 @@ export const faqGroups: readonly FaqGroup[] = [
         id: "internet",
         q: "Does it use the internet at all?",
         a: [
-          "Everything works offline. When you're online, the Google Play version checks once a day for updates and notices, and also picks up small fixes between releases. That daily check carries a random token that changes every month, so we can count how many phones use the app without knowing who you are. You can turn that off in Settings › Privacy under Count this phone in monthly totals.",
+          "Everything works offline. When you're online, the Google Play version checks once a day for updates and notices, and also picks up small fixes between releases. That daily check carries a random number that changes every month, so we can count how many phones use the app without knowing who you are. You can turn that off in Settings › Privacy under Count this phone in monthly totals.",
           "It also downloads exchange rates when it opens, at most every 12 hours. That request carries only your base currency's code.",
           "Crash reports are only sent if you say yes each time. Backups, the larger Ask model and Firefly III only go online if you turn them on. The F-Droid version on our download page checks and counts like the Google Play version, and you can switch the count off the same way.",
         ],
@@ -133,8 +149,8 @@ export const faqGroups: readonly FaqGroup[] = [
         id: "which",
         q: "Which banks and wallets does it read?",
         a: [
-          "In Kenya, it reads M-Pesa (including Fuliza, M-Shwari, Ziidi and Pochi la Biashara), Airtel Money, KCB, Equity, Co-operative Bank, Standard Chartered, I&M, NCBA Loop and Etica Capital.",
-          "M-Pesa and KCB messages are read in full. For the rest, the app asks you to check some or all of their messages once, and after that it reads the same wording on its own.",
+          `In Kenya, it reads ${list(providerNames)}.`,
+          `${list(fullCoverage)} messages are read in full. For the rest, the app asks you to check some or all of their messages once, and after that it reads the same wording on its own.`,
         ],
         links: [
           { href: "/features/#works-with", label: "What each one reads" },
@@ -207,9 +223,9 @@ export const faqGroups: readonly FaqGroup[] = [
         id: "free",
         q: "Is it really free?",
         a: [
-          "Yes. Every feature is free for everyone and there are no ads. You can support the project if you'd like to, but giving never unlocks anything extra.",
+          "Yes. Everything that runs on your phone is free for everyone, for good, with no ads. Features that run on our servers, such as syncing a shared space through our server or backing up to our vault, will need a yearly licence when they open. You can support the project if you'd like to, but giving never unlocks anything extra.",
         ],
-        links: [{ href: "/sponsor/", label: "Sponsor" }],
+        links: [{ href: "/sponsor/", label: "Support and funding" }],
       },
       {
         id: "open",

@@ -29,7 +29,7 @@ The F-Droid build:
 - signs in with an email code only;
 - backs up to the Pesa Clarity vault, your phone or an SD card;
 - has no statement import;
-- is the only build that asks, now and then, whether you would like to give a small gift. Giving never unlocks anything: every feature is free in every build.
+- is the only build that asks, now and then, whether you would like to give a small gift. Giving never unlocks anything: everything that runs on your phone is free in every build.
 
 If the app says accounts arrive in a later update, sign-in and the vault are not open yet. The app works fully without an account.
 

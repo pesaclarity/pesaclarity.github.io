@@ -111,19 +111,22 @@ for (const { name, html } of pages) {
     assert.equal(inline.length, 1, "one inline script, the theme switch");
     assert.equal(inline[0][1], "", "the theme script has no attributes");
     assert.match(inline[0][2], /data-theme-switch/);
-    // Any other script is the search, the docs' controls, the analyser or
-    // the home demo: files of this site, each on the pages that use it.
+    // Any other script is the search, the docs' controls, the analyser, the
+    // home demo or a calculator: files of this site, each on the pages that
+    // use it.
     for (const [, attrs, body] of scripts.filter((s) => /\ssrc=/.test(s[1]))) {
       assert.match(
         attrs,
         new RegExp(
-          `src="${base}/_astro/(Search|DocBody|analyse|Demo)[^"]+\\.js"`,
+          `src="${base}/_astro/(Search|DocBody|analyse|Demo|CalcScript)[^"]+\\.js"`,
         ),
       );
       assert.equal(body.trim(), "");
       if (/DocBody/.test(attrs)) assert.match(name, /^docs\/[^/]+\/[^/]+\//);
       else if (/analyse/.test(attrs)) assert.equal(name, "analyse/index.html");
       else if (/Demo/.test(attrs)) assert.equal(name, "index.html");
+      else if (/CalcScript/.test(attrs))
+        assert.match(name, /^learn\/calculators\/[^/]+\/index\.html$/);
       else assert.match(html, /data-search-input/);
     }
     assert.doesNotMatch(html, /\son[a-z]+="/i);
@@ -202,7 +205,7 @@ test("the Content-Security-Policy allows the theme script and search", () => {
   assert.deepEqual(directives["object-src"], ["'none'"]);
 });
 
-test("search: Pagefind's index is built, and help and docs are in it", () => {
+test("search: Pagefind's index is built, and every public page is in it", () => {
   for (const file of ["pagefind/pagefind.js", "pagefind/pagefind-entry.json"]) {
     assert.ok(existsSync(join(dist, file)), `${file} is missing`);
   }
@@ -211,6 +214,26 @@ test("search: Pagefind's index is built, and help and docs are in it", () => {
   assert.ok(names.includes("help/index.html"), "the common questions");
   assert.ok(names.some((n) => /^help\/[^/]+\/[^/]+\/index\.html$/.test(n)));
   assert.ok(names.includes("docs/parser-packs/write-a-parser-pack/index.html"));
+  // Every public page is searchable, except release notes and the 404.
+  for (const name of [
+    "index.html",
+    "features/index.html",
+    "features/services/index.html",
+    "learn/index.html",
+    "learn/budget-on-changing-income/index.html",
+    "privacy/index.html",
+    "install/index.html",
+    "about/index.html",
+    "sponsor/index.html",
+    "open-source/index.html",
+  ]) {
+    assert.ok(names.includes(name), `${name} is in search`);
+  }
+  assert.ok(!names.includes("404.html"), "the 404 page stays out");
+  for (const { name, html } of indexed) {
+    const bodies = html.match(/\sdata-pagefind-body/g).length;
+    assert.equal(bodies, 1, `${name} is indexed once`);
+  }
   // The script loads Pagefind from this site, never from another server.
   const assets = join(dist, "_astro");
   const search = readdirSync(assets).find((f) => /^Search.*\.js$/.test(f));
@@ -383,9 +406,10 @@ test("Android downloads go to Google Play, with the Play button", () => {
 
 test("home: the promise, with Android links only to Google Play", () => {
   const home = pages.find((p) => p.name === "index.html").html;
-  assert.match(home, /<h1[^>]*>\s*Know what you can spend today/);
+  assert.match(home, /<h1[^>]*>\s*Understand your money/);
   assert.ok(
-    home.includes(`href="${playListing}">Get it on Google Play<`),
+    home.includes(`href="${playListing}"`) &&
+      /<a [^>]*play\.google\.com[^>]*>Get it on Google Play</.test(home),
     "the Play button",
   );
   // Every link to an app download on the home page goes to the Play listing.
@@ -478,9 +502,32 @@ test("Impact: linked from home and every footer, with honest goals", () => {
   }
 });
 
+test("every calculator labels its inputs and says how it works and what it assumes", () => {
+  const calcs = pages.filter((p) =>
+    /^learn\/calculators\/[^/]+\/index\.html$/.test(p.name),
+  );
+  assert.equal(calcs.length, 5, "five calculators");
+  for (const { name, html } of calcs) {
+    const inputs = [...html.matchAll(/<input[^>]*\sid="(in-[a-z0-9-]+)"/gi)];
+    assert.ok(inputs.length >= 3, `${name}: inputs`);
+    for (const [, id] of inputs)
+      assert.match(html, new RegExp(`<label for="${id}"`), `${name}: ${id}`);
+    assert.match(html, /aria-live="polite"/, `${name}: results announced`);
+    assert.match(html, /id="how-title"/, `${name}: how it works`);
+    assert.match(html, /What it assumes/, `${name}: assumptions`);
+    assert.match(
+      html,
+      /aren't\s+financial, tax or legal advice/,
+      `${name}: not advice`,
+    );
+  }
+});
+
 test("every Learn guide names who wrote it, when it was checked and its sources", () => {
-  const guides = pages.filter((p) =>
-    /^learn\/[^/]+\/index\.html$/.test(p.name),
+  const guides = pages.filter(
+    (p) =>
+      /^learn\/[^/]+\/index\.html$/.test(p.name) &&
+      p.name !== "learn/calculators/index.html",
   );
   assert.ok(guides.length >= 3, "the guides are built");
   for (const { name, html } of guides) {

@@ -13,6 +13,7 @@ import {
   learnArticles,
   learnNav,
   learnUrl,
+  pathways,
   type LearnArticle,
 } from "../../lib/learn";
 
@@ -41,40 +42,73 @@ let html = withBaseHtml(rendered.html);
 const firstPara = html.match(/^\s*<p>[\s\S]*?<\/p>/)?.[0] ?? "";
 html = html.slice(firstPara.length);
 
+const lesson = data.kind === "lesson";
+const pathway = pathways.find((p) => p.id === data.pathway);
+const minutes = data.minutes ?? minutesToRead(article.body ?? "");
+
 const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md`;
 ---
 
 <Article
   title={data.title}
   description={data.description}
-  navTitle="Learn"
+  navTitle="Financial learning"
   nav={learnNav(articles, article.id)}
-  crumbs={[{ href: withBase("/learn/"), label: "Learn" }]}
+  crumbs={[{ href: withBase("/learn/"), label: "Financial learning" }]}
   toc={tocOf(rendered.metadata?.headings as never)}
   meta={[
+    ...(pathway ? [pathway.title] : []),
     `By ${data.author.replace(/^The/, "the")}`,
+    ...(data.published ? [`Published ${longDate(data.published)}`] : []),
     `Checked ${longDate(data.updated)}`,
+    ...(lesson
+      ? [
+          data.reviewedBy
+            ? `Reviewed by ${data.reviewedBy}`
+            : "Not yet reviewed by a professional",
+        ]
+      : []),
     ...(data.appVersion ? [`Version ${data.appVersion}`] : []),
-    `${minutesToRead(article.body ?? "")} minute read`,
+    lesson ? `About ${minutes} minutes` : `${minutes} minute read`,
   ]}
   prev={near(articles[at - 1])}
   next={near(articles[at + 1])}
-  crumb="Learn"
-  area="Help"
+  crumb="Financial learning"
+  area="Learn"
 >
   <div slot="lead" class="lead" set:html={firstPara} />
+  {lesson && data.objectives.length > 0 && (
+    <section class="objectives" aria-labelledby="objectives-title">
+      <h2 id="objectives-title" class="label-text">
+        By the end you'll be able to
+      </h2>
+      <ul>
+        {data.objectives.map((o) => (
+          <li>{o}</li>
+        ))}
+      </ul>
+    </section>
+  )}
   <div class="prose-steps" set:html={html} />
   <Fragment slot="end">
     <SourceNote sources={data.sources} note={data.sourceNote} />
-    <div class="try">
-      <p>
-        <strong>See it with your own messages.</strong> The app is free, has no
-        ads and is open source.
+    {lesson && (
+      <p class="not-advice">
+        This lesson explains general ideas with example figures. It isn't
+        financial, tax or legal advice for your situation.
       </p>
-      <a class="btn btn-primary" href={links.play}>
-        Get it on Google Play
-      </a>
-    </div>
+    )}
+    {!lesson && (
+      <div class="try">
+        <p>
+          <strong>See it with your own messages.</strong> The app is free, has
+          no ads and is open source.
+        </p>
+        <a class="btn btn-primary" href={links.play}>
+          Get it on Google Play
+        </a>
+      </div>
+    )}
     <p class="updated">
       <span>Updated {longDate(data.updated)}</span>
       <a href={editUrl}>Something wrong on this page?</a>
@@ -85,6 +119,52 @@ const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md
 <style>
   .lead :global(p) {
     margin: 0;
+  }
+
+  .objectives {
+    margin: var(--space-6) 0;
+    padding: var(--space-4) 0;
+    border-block: 1px solid var(--color-rule-strong);
+  }
+
+  .objectives h2 {
+    margin: 0 0 var(--space-2);
+  }
+
+  .objectives ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .objectives li + li {
+    margin-top: var(--space-1);
+  }
+
+  .not-advice {
+    margin: var(--space-5) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .prose-steps :global(details) {
+    border-top: 1px solid var(--color-rule);
+    padding: var(--space-3) 0;
+  }
+
+  .prose-steps :global(details:last-of-type) {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .prose-steps :global(summary) {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: var(--size-touch-target);
+    display: list-item;
+    padding-block: var(--space-2);
+  }
+
+  .prose-steps :global(details > p) {
+    margin: var(--space-2) 0 0;
   }
 
   .try {

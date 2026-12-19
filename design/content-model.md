@@ -1,5 +1,7 @@
 # Content model
 
+**Status: a plan, built in part.** Some fields and components below, such as `since`, were never added. The schema in `src/content.config.ts` and the types in `src/data/*.ts` are the source of truth.
+
 The site stays Astro and fully static on GitHub Pages. This file says which kinds of page exist, where their content lives, and which fields each one must have. It extends what is already in `src/content.config.ts` and `src/data/`; nothing is migrated to a new framework.
 
 ## Principles
@@ -39,7 +41,7 @@ Each workflow already has `goal`, `how`, `where`, `status` and `screen`. Add:
 | `since`    | release tag, such as `"v0.5.26"`         | Lets a test fail if a feature is shown as live before its release   |
 | `evidence` | path in `pesaclarity-app`                | So a reviewer can check the claim                                   |
 
-`status` keeps its existing values: `live`, `testing`, `planned`. The label in words always shows: "On Google Play", "In testing" or "Planned".
+`status` keeps its existing values: `live`, `testing`, `planned`. The label in words always shows: "On Google Play", "In testing" or "Planned". The words and what each means are written once, in `labels` in `src/data/product.ts`; StatusLabel and the list on /features/ read them from there.
 
 ### Network calls (`data/network.ts`, new)
 

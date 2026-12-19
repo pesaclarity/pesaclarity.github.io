@@ -7,9 +7,9 @@ const org = "https://github.com/pesaclarity";
 
 export const site = {
   name: "Pesa Clarity",
-  promise: "See where your money goes. Know what's left.",
+  promise: "Understand your money",
   description:
-    "Pesa Clarity reads your M-Pesa and bank SMS on your phone and shows what came in, where it went and what is safe to spend. Free, no ads, open source.",
+    "Pesa Clarity reads your M-Pesa and bank SMS on your phone and keeps the books for your own money, a shop or service work. Your records stay on your phone. Free on your phone, no ads, open source.",
   locale: "en_KE",
 } as const;
 
@@ -398,7 +398,7 @@ export const gallery: readonly {
 }[] = [
   {
     id: "personal",
-    title: "Personal money",
+    title: "Personal finance",
     lead: "The tabs you use every day, showing what's safe to spend, where your money went and what's coming up.",
     screens: [
       "home",

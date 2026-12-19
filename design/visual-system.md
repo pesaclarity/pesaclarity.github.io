@@ -2,7 +2,7 @@
 
 This is the website's design system for direction A. It extends the brand in `pesaclarity/docs` (BRAND.md, `brand/tokens.json`, `brand/ui-rules.md`); it doesn't replace it. The logo, wordmark, typefaces and Pesa Red are unchanged.
 
-**Status: proposed, waiting for the owner's approval.** Nothing here is in `src/` yet. A rendered specimen accompanies this file for review.
+**Status: approved and built** (pesaclarity/pesaclarity.github.io#126). The tokens are in `src/styles/tokens.css` and the shared classes in `src/styles/global.css`; where this file and they differ, they're right.
 
 ## The idea
 

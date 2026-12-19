@@ -20,6 +20,12 @@ interface Props {
   noindex?: boolean;
   /** A strict Content-Security-Policy as a meta tag (GitHub Pages sends no headers). */
   strictCsp?: boolean;
+  /**
+   * Put the whole page in site search, under this area and breadcrumb.
+   * Pages that mark their own searchable part (articles, help, the FAQ)
+   * leave it out.
+   */
+  search?: { area: string; crumb: string };
 }
 
 const {
@@ -27,6 +33,7 @@ const {
   description = site.description,
   noindex = false,
   strictCsp = false,
+  search,
 } = Astro.props;
 const themeHash = createHash("sha256").update(themeScript).digest("base64");
 const csp = `default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-${themeHash}'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'`;
@@ -84,7 +91,13 @@ const ogImage = new URL(withBase("/og.png"), Astro.site);
       Skip to content
     </a>
     <Header />
-    <main id="main" tabindex="-1">
+    <main
+      id="main"
+      tabindex="-1"
+      data-pagefind-body={search ? "" : undefined}
+      data-pagefind-filter={search ? `area:${search.area}` : undefined}
+      data-pagefind-meta={search ? `crumb:${search.crumb}` : undefined}
+    >
       <slot />
     </main>
     <Footer />

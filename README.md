@@ -1,10 +1,10 @@
 # pesaclarity.github.io
 
-The public website for [Pesa Clarity](https://github.com/pesaclarity), a free, ad-free, open-source app for Android and iPhone that turns M-Pesa and bank messages into a daily plan, with all analysis on the phone. The site says what Pesa Clarity is, what it believes, exactly what stays on the phone, why it is open source, and how to install it from Google Play or contribute. It also carries the help centre, the developer docs (copied from each repository) and the release notes of every part. It has no app features, no accounts, no cookies and no analytics. Its only scripts are one small inline script for the colour theme switch (System, Light or Dark), kept in the browser, and search on the help and docs pages, which runs in the browser from an index built with the site.
+The public website for [Pesa Clarity](https://github.com/pesaclarity), a free, ad-free, open-source app for Android and iPhone that turns M-Pesa and bank messages into a daily plan, with all analysis on the phone. The site says what Pesa Clarity is, what it believes, exactly what stays on the phone, why it is open source, and how to install it from Google Play or contribute. It also carries the help centre, the developer docs (copied from each repository) and the release notes of every part. It has no accounts, no cookies and no analytics. Its scripts are one small inline script for the colour theme switch (System, Light or Dark), kept in the browser, and files of the site itself: search across every public page, from an index built with the site; the home page demo; the statement analyser; the calculators; and the docs' copy buttons. Nothing typed into any of them leaves the browser.
 
 Codename **dirisha**, Swahili for "window": the project's window to the public.
 
-Status: **pre-alpha**. The spec and brand live in [pesaclarity/docs](https://github.com/pesaclarity/docs).
+Status: **live** at [pesaclarity.github.io](https://pesaclarity.github.io), describing the version on Google Play (`playBuild` in `src/data/product.ts`). The spec and brand live in [pesaclarity/docs](https://github.com/pesaclarity/docs).
 
 ## Quick start
 
@@ -35,12 +35,13 @@ public/screens/      app screens, 780 × 1688 WebP (<name>-dark.webp for dark mo
 src/styles/tokens.css  every design token (colours light and dark, type, radii, sizes)
 src/styles/global.css  base styles and the shared classes of the design (design/visual-system.md)
 src/data/product.ts  playBuild (the version on Google Play), the banks and wallets read, what the app does not do
-src/data/features.ts the five "What it does" pages: rows, labels, screens
+src/data/features.ts the five product pages: workflows, rows, labels, screens
 src/data/site.ts     links, downloads, the support address and the screens
 src/data/faq.ts      the FAQ; src/data/network.ts: everything the app sends, for Privacy
 src/data/help.ts     help topics; src/data/docs.ts: docs sections
 src/content/help/    help articles, Markdown, one folder per topic
-src/content/learn/   Learn guides, Markdown, with author, checked version and sources
+src/content/learn/   lessons (three pathways) and guides, Markdown, with author, dates and sources
+src/lib/calc.mjs     the calculators' sums; src/lib/calculators.ts: their inputs, method and assumptions
 src/content/docs/    developer docs, copied from the other repositories (do not edit here)
 src/data/changes/    each product's CHANGELOG.md, copied the same way
 src/data/sources.lock.json  the commit each repository was copied from, and file hashes
@@ -55,13 +56,13 @@ tool/sources.json    what tool/sync-sources.mjs copies, and from where
 tool/app-screens.*   turns the app's screenshots into public/screens/ (below)
 ```
 
-Design follows [BRAND.md](https://github.com/pesaclarity/docs/blob/main/BRAND.md) and `brand/tokens.json`. Fonts are self-hosted from `@fontsource`; nothing is fetched from a font CDN. Dark mode follows `prefers-color-scheme`.
+Design follows [BRAND.md](https://github.com/pesaclarity/docs/blob/main/BRAND.md) and `brand/tokens.json`. Fonts are self-hosted from `@fontsource`; nothing is fetched from a font CDN. Light and dark follow the system setting unless the theme switch picks one; higher-contrast colours follow `prefers-contrast: more`, and forced colours are respected.
 
 ## Configuration
 
 `SITE_URL` sets the absolute URL used for canonical links, Open Graph and the sitemap. The domain is not decided yet, so it defaults to `https://pesaclarity.github.io`. See `.env.example`.
 
-Android download buttons point to the app's [Google Play listing](https://play.google.com/store/apps/details?id=com.pesaclarity.app) (`links.play` and `downloads.android` in `src/data/site.ts`) and read "Get it on Google Play" as a plain button in the site's own style. Play users install and update the app only from Play. The F-Droid build, the iPhone test build and a small "APK for testers" link on the install page point to GitHub Releases. They use the `test-build` pre-release until the first full release; set `APP_RELEASE_TAG` at build time to a tag such as `v0.2.0`, or `latest`, to change that. When it builds, the site reads that release from the GitHub API and shows its version and date under the buttons (`src/data/release.mjs`); with no network it shows none. The app's APK workflow triggers a rebuild (`repository_dispatch` of type `app-build`) after each build it publishes.
+Android download buttons point to the app's [Google Play listing](https://play.google.com/store/apps/details?id=com.pesaclarity.app) (`links.play` and `downloads.android` in `src/data/site.ts`) and read "Get it on Google Play" as a plain button in the site's own style. Play users install and update the app only from Play. The F-Droid build, the iPhone test build and a small "APK for testers" link on the install page point to GitHub Releases. They use the `test-build` pre-release unless the `APP_RELEASE_TAG` repository variable names a tag such as `v0.7.0`, or `latest`. When it builds, the site reads that release from the GitHub API and shows its version and date under the buttons (`src/data/release.mjs`); with no network it shows none. The app's APK workflow triggers a rebuild (`repository_dispatch` of type `app-build`) after each build it publishes.
 
 ## App screens
 
@@ -92,9 +93,14 @@ The workflow uses its own `GITHUB_TOKEN`, so Settings › Actions › General mu
 
 Help articles are Markdown in `src/content/help/<topic>/<article>.md`, with `title`, `description`, `order` and `updated` in the front matter, optionally an app `screen` from `src/data/site.ts`, and `appVersion` once every step has been checked against that version of the app. The article then says "Checked against version …", and warns when Google Play has moved on. Leave `appVersion` out rather than guess. Write them from the app's own screens, using the button and screen names the app shows (check them in `pesaclarity-app`'s `lib/`), and only made-up records. The topics are in `src/data/help.ts`. The support address is `support` in `src/data/site.ts`, the only place it is written.
 
-## Learn guides
+## Financial learning
 
-Guides are Markdown in `src/content/learn/<slug>.md`. Besides `title`, `question`, `description` and `updated`, each names its `author` (default "The Pesa Clarity team"), the `appVersion` its sums were checked against, its `sources` (label and link) and a `sourceNote`. The page shows who wrote it, when it was checked, which version and where its figures come from. Every figure is made up and every sum must add up: check them by hand when you change one.
+Lessons and guides are Markdown in `src/content/learn/<slug>.md`. Besides `title`, `question`, `description` and `updated`, each names its `author` (default "The Pesa Clarity team"), its `sources` (label and link) and a `sourceNote`.
+
+- A **lesson** (`kind: lesson`) teaches a money skill and doesn't need the app. It also has a `pathway` (`personal`, `independent` or `business`), `objectives`, `minutes` and `published`, and ends with "Try it yourself" and "Check your understanding" (questions with answers in `<details>`). Lessons use no Kenyan fee, rate or tax figure unless a source for it is cited.
+- A **guide** (the default) explains a figure the app shows, with the `appVersion` its sums were checked against.
+
+Every figure is an example and every sum must add up: check them by hand when you change one. The calculators at `/learn/calculators/` use the sums in `src/lib/calc.mjs`, which `tests/calc.test.mjs` checks against the lessons' examples.
 
 ## When Google Play gets a new version
 
@@ -123,11 +129,11 @@ A version with no date in its changelog heading takes the date of its tag on Git
 
 ## Search
 
-Search on the help and docs pages uses [Pagefind](https://pagefind.app). `npm run build` runs `pagefind --site dist` after Astro, which indexes the parts of pages marked `data-pagefind-body` (help articles, the common questions, the security page and the docs) into `dist/pagefind/`. In the browser, `src/components/Search.astro` loads that index from this site when someone types; nothing typed leaves the page. Pagefind runs WebAssembly, so the Content-Security-Policy in `netlify.toml` allows `script-src 'self' 'wasm-unsafe-eval'` plus the theme script's hash, and `tests/dist.test.mjs` checks exactly that. Without scripts the search box stays hidden and the topic and section lists stand in.
+Search uses [Pagefind](https://pagefind.app). `npm run build` runs `pagefind --site dist` after Astro, which indexes the parts of pages marked `data-pagefind-body` into `dist/pagefind/`: articles and docs mark their own, and every other public page passes `search={{ area, crumb }}` to `Base.astro`. Release notes and the 404 page stay out. In the browser, `src/components/Search.astro` loads that index from this site when someone types; nothing typed leaves the page. Pagefind runs WebAssembly, so the Content-Security-Policy in `netlify.toml` allows `script-src 'self' 'wasm-unsafe-eval'` plus the theme script's hash, and `tests/dist.test.mjs` checks exactly that. Without scripts the search box stays hidden and the topic and section lists stand in.
 
 ## Deploying
 
-The build is plain static files in `dist/` served from the site root, so any static host works. No deploy workflow is included.
+The build is plain static files in `dist/` served from the site root, so any static host works. The site is deployed to GitHub Pages by `.github/workflows/pages.yml`.
 
 - **Netlify:** import the repository; `netlify.toml` sets the build, Node 24 and security headers, and Netlify's `URL` is used as the site address unless `SITE_URL` is set.
 - **Cloudflare Pages:** build command `npm run build`, output directory `dist`, environment variables `NODE_VERSION=24` and `SITE_URL=<your domain>`.
@@ -140,6 +146,7 @@ Most hosts serve `404.html` for missing paths automatically.
 
 - **Star [the app](https://github.com/pesaclarity/pesaclarity-app)** so more people find a private money app that runs on their phone.
 - Help with copy, accessibility and Swahili translations is welcome.
+- **[Support the project](https://pesaclarity.github.io/sponsor/)** with a gift by M-Pesa.
 - **Pick a first issue:** [good first issues](https://github.com/pesaclarity/pesaclarity.github.io/issues?q=is%3Aopen+label%3A%22good+first+issue%22) or [help wanted](https://github.com/pesaclarity/pesaclarity.github.io/issues?q=is%3Aopen+label%3A%22help+wanted%22).
 - **Read [CONTRIBUTING.md](CONTRIBUTING.md)** before your first pull request. Never include real messages, statements or phone numbers.
 

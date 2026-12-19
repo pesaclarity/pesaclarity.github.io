@@ -12,7 +12,7 @@ import Search from "./Search.astro";
 const nav = [
   {
     href: withBase("/features/"),
-    label: "What it does",
+    label: "Product",
     also: [withBase("/screens/")],
   },
   {
@@ -84,7 +84,7 @@ const install = withBase("/install/");
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
           </svg>
-          Menu
+          <span class="menu-word">Menu</span>
         </summary>
         <nav class="menu-panel" aria-label="Main">
           <ul>
@@ -318,6 +318,22 @@ const install = withBase("/install/");
   .search-dialog-head h2 {
     font-size: var(--text-lg);
     margin: 0;
+  }
+
+  /* At 320 px the word would push the header past the screen's edge. */
+  @media (max-width: 22.5rem) {
+    .header-inner {
+      gap: var(--space-3);
+    }
+
+    .menu-word {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   @media (max-width: 47.99rem) {

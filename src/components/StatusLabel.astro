@@ -4,19 +4,13 @@
  * label in words (Android only, Estimate). The mark is decoration; the word
  * carries the meaning.
  */
-import { statusLabel, type Status } from "../data/product";
+import { labels, type FeatureLabel } from "../data/product";
 
-type Extra = "android" | "estimate";
 interface Props {
-  status: Status | Extra;
+  status: FeatureLabel;
 }
 
 const { status } = Astro.props;
-const words: Record<Status | Extra, string> = {
-  ...statusLabel,
-  android: "Android only",
-  estimate: "Estimate",
-};
 ---
 
-<span class:list={["status", `status-${status}`]}>{words[status]}</span>
+<span class:list={["status", `status-${status}`]}>{labels[status].word}</span>

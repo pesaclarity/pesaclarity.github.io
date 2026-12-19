@@ -1,21 +1,60 @@
 ---
 /*
- * Support the project (design/screens-batch-2.md): give by M-Pesa through
- * CitaPay (or SPONSOR_URL), what gifts pay for, giving in the app, privacy,
- * and other ways to help. Giving unlocks nothing.
+ * Support and funding: individual gifts by M-Pesa through CitaPay (or
+ * SPONSOR_URL), funding from organisations, how the project is run, how
+ * impact will be measured, giving in the app, privacy and other ways to
+ * help. Giving unlocks nothing.
+ *
+ * The owner's decisions behind this page (licence, publisher, funding asks)
+ * are recorded in design/refinement-audit.md, 0.3.
  */
 import Base from "../layouts/Base.astro";
 import Shot from "../components/Shot.astro";
-import { links, sponsor, sponsorCosts } from "../data/site";
+import { links, sponsor, sponsorCosts, supportMail } from "../data/site";
 import { withBase } from "../lib/paths";
 
 const amounts = sponsor.amounts.map((a) => a.toLocaleString("en-KE"));
 const amountWords = `${amounts.slice(0, -1).join(", ")} or ${amounts.at(-1)}`;
+
+const routes = [
+  {
+    title: "Grants",
+    body: "For work with a clear outcome, such as support for more banks and Saccos, an iPhone release, or translation into Kiswahili.",
+  },
+  {
+    title: "Research",
+    body: "Studies of how people with uneven income manage money, designed so no one's records leave their phone without their consent.",
+  },
+  {
+    title: "Technology partners",
+    body: "Services given in kind, such as app store accounts, testing devices or hosting for the parts that run online.",
+  },
+  {
+    title: "Community and education",
+    body: "Savings groups, Saccos, training programmes and schools that want to use the lessons or the app with the people they serve.",
+  },
+];
+
+const measures = [
+  {
+    title: "What we want to change",
+    body: "People with uneven income know what's safe to spend, run short less often, and keep proper books for their business.",
+  },
+  {
+    title: "What we can count",
+    body: "Installs from the app stores, releases, banks and wallets read, lessons published, and issues and contributions on GitHub. None of it needs anyone's records.",
+  },
+  {
+    title: "What we'd have to ask",
+    body: "Whether people feel more in control, run short less often or save more can only come from surveys and studies people choose to join.",
+  },
+];
 ---
 
 <Base
-  title="Support the project"
-  description="Pesa Clarity is free, with no ads and no investors. A small gift helps get it onto the App Store and keeps it running."
+  search={{ area: "About", crumb: "Support and funding" }}
+  title="Support and funding"
+  description="Everything Pesa Clarity does on your phone is free, for good, with no ads and no investors. How to give by M-Pesa, how organisations can fund the work, how the project is run and how we'll measure what it changes."
 >
   <section class="page-section" aria-labelledby="page-title">
     <div class="wrap layout-statement">
@@ -27,33 +66,32 @@ const amountWords = `${amounts.slice(0, -1).join(", ")} or ${amounts.at(-1)}`;
             </li>
           </ol>
         </nav>
-        <h1 id="page-title">
-          Pesa Clarity is free, and you can help keep it that way
-        </h1>
+        <h1 id="page-title">Support and funding</h1>
         <p class="lead">
-          There are no ads, no investors and no selling of data. People who find
-          the app useful pay for the rest. Giving never unlocks anything,
-          because every feature is free for everyone.
+          Everything Pesa Clarity does on your phone is free, for good, with no
+          ads, no investors and no selling of data. People who use it can give a
+          little, and organisations that share the goal can fund larger pieces
+          of work.
         </p>
-        {sponsor.url ? (
-          <div class="actions">
+        <div class="actions">
+          {sponsor.url ? (
             <a class="btn btn-primary" href={sponsor.url}>
               Give with <span class="nowrap">M-Pesa</span>
             </a>
-          </div>
-        ) : (
-          <p data-sponsor="soon">
-            Giving by <span class="nowrap">M-Pesa</span> opens here soon.
-          </p>
-        )}
+          ) : (
+            <p data-sponsor="soon">
+              Giving by <span class="nowrap">M-Pesa</span> opens here soon.
+            </p>
+          )}
+          <a href="#organisations">Fund it as an organisation</a>
+        </div>
         <p class="caption">
-          One-time gifts of {amountWords} shillings, or any amount, paid through{" "}
-          {sponsor.provider}. <span class="nowrap">M-Pesa</span> asks for your
-          PIN as usual.
+          One-time gifts of {amountWords} shillings, or any amount, through{" "}
+          {sponsor.provider}. Giving never unlocks anything.
         </p>
       </div>
       <div>
-        <h2 class="h3">What your gift pays for</h2>
+        <h2 class="h3">What money pays for today</h2>
         <ul class="ruled">
           {sponsorCosts.map((c) => (
             <li>
@@ -62,10 +100,130 @@ const amountWords = `${amounts.slice(0, -1).join(", ")} or ${amounts.at(-1)}`;
             </li>
           ))}
         </ul>
-        <p class="small muted after">
-          Each year we will post what came in and what it paid for.
+        <p class="small">
+          Each year we'll post what came in and what it paid for.
         </p>
       </div>
+    </div>
+  </section>
+
+  <section
+    id="organisations"
+    class="page-section band"
+    aria-labelledby="org-title"
+  >
+    <div class="wrap layout-statement">
+      <div>
+        <h2 id="org-title">Funding from organisations</h2>
+        <p>
+          We don't have institutional funders yet. We're open to funding that
+          keeps the app free on every phone and your records on that phone, in
+          any of these forms.
+        </p>
+        <h3 class="h3">Pieces of work we'd ask funders to pay for</h3>
+        <ul>
+          <li>
+            A year of running costs: the App Store account and our servers
+          </li>
+          <li>Reading more banks, wallets and Saccos</li>
+          <li>An independent security audit</li>
+          <li>A review of the lessons by a qualified professional</li>
+        </ul>
+        <p>
+          Tell us which piece interests you and we'll send the costs and the
+          timeline.
+        </p>
+        <p>
+          <a
+            class="btn btn-secondary"
+            href={supportMail("Funding Pesa Clarity")}
+          >
+            Write to us about funding
+          </a>
+        </p>
+      </div>
+      <ul class="ruled">
+        {routes.map((r) => (
+          <li>
+            <span class="ruled-title">{r.title}</span>
+            <span class="ruled-detail">{r.body}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="run-title">
+    <div class="wrap layout-statement">
+      <div>
+        <h2 id="run-title">How the project is run</h2>
+        <p>
+          The mission is to help people see where their money goes and plan with
+          what they have, especially when income doesn't arrive monthly.
+        </p>
+        <p>
+          Pesa Clarity is run by an independent developer, with help from
+          contributors on GitHub. There's no registered organisation behind it
+          yet. One is planned, so institutions can fund the work directly.
+        </p>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Open source</dt>
+          <dd>
+            The app's code is public under the{" "}
+            <a href={`${links.github}/pesaclarity-app/blob/main/LICENSE`}>
+              GNU Affero General Public Licence, version 3
+            </a>
+            , so anyone can check what it does.
+          </dd>
+        </div>
+        <div>
+          <dt>Independence</dt>
+          <dd>
+            Funders don't decide what the app shows you, can't buy a place in
+            it, and never see anyone's records.
+          </dd>
+        </div>
+        <div>
+          <dt>Priorities</dt>
+          <dd>
+            The maintainer decides what's built. Decisions and the roadmap are
+            public on GitHub, and anyone can discuss what's next.
+          </dd>
+        </div>
+        <div>
+          <dt>Free and paid</dt>
+          <dd>
+            Everything on your phone is free, for good. Features that run on our
+            servers, and cost us to run, will need a yearly licence.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="impact-title">
+    <div class="wrap layout-statement">
+      <div>
+        <h2 id="impact-title">How we'll measure what it changes</h2>
+        <p>
+          The app doesn't send anyone's records anywhere, so we can't watch how
+          people use it. That shapes what we can claim. We haven't measured
+          results yet, and we won't report any until we have the evidence.
+        </p>
+        <p>
+          <a href={withBase("/impact/")}>The problem and the goals it serves</a>
+        </p>
+      </div>
+      <ol class="ruled">
+        {measures.map((m) => (
+          <li>
+            <span class="ruled-title">{m.title}</span>
+            <span class="ruled-detail">{m.body}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -165,5 +323,23 @@ const amountWords = `${amounts.slice(0, -1).join(", ")} or ${amounts.at(-1)}`;
 
   .nowrap {
     white-space: nowrap;
+  }
+
+  .facts {
+    margin: 0;
+  }
+
+  .facts > div {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .facts dt {
+    font-weight: 600;
+  }
+
+  .facts dd {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
   }
 </style>

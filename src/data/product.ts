@@ -23,6 +23,36 @@ export const statusLabel: Record<Status, string> = {
   planned: "Planned",
 };
 
+/** Every label a feature can carry: the three statuses and two others. */
+export type FeatureLabel = Status | "android" | "estimate";
+
+/**
+ * The one place the labels are worded. StatusLabel shows `word`; the
+ * "How we label each feature" list on /features/ shows `meaning`.
+ */
+export const labels: Record<FeatureLabel, { word: string; meaning: string }> = {
+  live: {
+    word: statusLabel.live,
+    meaning: "In the version you get from Google Play today.",
+  },
+  testing: {
+    word: statusLabel.testing,
+    meaning: "In test builds on GitHub, not yet on Google Play.",
+  },
+  planned: {
+    word: statusLabel.planned,
+    meaning: "Being built, or shown in the app as coming soon.",
+  },
+  android: {
+    word: "Android only",
+    meaning: "Works on Android phones, not iPhone.",
+  },
+  estimate: {
+    word: "Estimate",
+    meaning: "A figure to check with someone else, such as KRA.",
+  },
+};
+
 /**
  * The version on Google Play, read from the listing. GitHub's "latest"
  * release can be ahead of Play, so the site never infers this from it.
@@ -51,8 +81,8 @@ export interface Provider {
 }
 
 export const coverageLabel: Record<Provider["coverage"], string> = {
-  full: "Read in full",
-  some: "Partly",
+  full: "Full coverage",
+  some: "Partial coverage",
   help: "With your help",
 };
 

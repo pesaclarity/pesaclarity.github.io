@@ -2,8 +2,8 @@
  * Everything the Google Play version of the app sends over the network, for
  * the table on /privacy/ and the short list on the home page.
  *
- * Each row restates the privacy policy (version 2.8, below the table on
- * /privacy/), checked against pesaclarity-app at the `playBuild` tag:
+ * Each row restates the privacy policy (its version is set at the top of
+ * src/pages/privacy.astro), checked against pesaclarity-app at the `playBuild` tag:
  * the update check is always on outside F-Droid
  * (features/app_status/application/update_check_choice.dart), exchange rates
  * load whenever the app opens (routing/app_shell.dart, ratesRefreshProvider),
@@ -12,9 +12,18 @@
  * Change the policy and this file together.
  */
 
+/** Who receives a connection, for the diagram on /privacy/. */
+export type Receiver =
+  | "Our server"
+  | "Shorebird"
+  | "GitHub"
+  | "A public rates service"
+  | "Your Firefly III server";
+
 export interface NetworkCall {
   id: string;
   what: string;
+  to: Receiver;
   carries: string;
   when: string;
   default: string;
@@ -26,6 +35,7 @@ export interface NetworkCall {
 export const networkCalls: readonly NetworkCall[] = [
   {
     id: "update-check",
+    to: "Our server",
     what: "Update check",
     carries:
       "The app's version, build and platform. No account, device or phone id.",
@@ -36,6 +46,7 @@ export const networkCalls: readonly NetworkCall[] = [
   },
   {
     id: "monthly-count",
+    to: "Our server",
     what: "Monthly count",
     carries:
       "A random number your phone makes each month, sent with the update check. It isn't made from anything about you.",
@@ -47,6 +58,7 @@ export const networkCalls: readonly NetworkCall[] = [
   },
   {
     id: "crash-reports",
+    to: "Our server",
     what: "Crash reports",
     carries:
       "The app and system version, the chip type and details of the fault. You see it all first.",
@@ -57,6 +69,7 @@ export const networkCalls: readonly NetworkCall[] = [
   },
   {
     id: "patches",
+    to: "Shorebird",
     what: "App patches",
     carries:
       "App ID, release and patch number, platform, chip type and an installation ID, sent to Shorebird.",
@@ -66,25 +79,28 @@ export const networkCalls: readonly NetworkCall[] = [
   },
   {
     id: "sign-in",
+    to: "Our server",
     what: "Sign-in",
     carries:
       "Your email or Google account, which our server keeps only as a keyed hash, and your phone's maker and model for your list of devices.",
-    when: "When you sign in, then now and then to keep you signed in",
+    when: "When you sign in, then now and then to keep you signed in. Until accounts open, the app says they arrive in a later update",
     default: "Off",
     stop: "Use the app without an account, or delete your account in Settings.",
   },
   {
     id: "vault",
+    to: "Our server",
     what: "Vault backups",
     carries:
       "Backups encrypted on your phone with your passphrase. We can't open them.",
-    when: "When you back up to the vault",
+    when: "When you back up to the vault. Until the service opens, the app shows it as not available yet",
     default: "Off",
     stop: "Back up to a file you keep instead.",
     short: "Only if you choose it, encrypted on your phone first.",
   },
   {
     id: "ask-model",
+    to: "GitHub",
     what: "The larger Ask model",
     carries: "One download request to GitHub, which sees your IP address.",
     when: "Once, when you ask for it",
@@ -93,6 +109,7 @@ export const networkCalls: readonly NetworkCall[] = [
   },
   {
     id: "rates",
+    to: "A public rates service",
     what: "Exchange rates",
     carries: "Your base currency's code, such as KES.",
     when: "When the app opens, at most every 12 hours",
@@ -102,6 +119,7 @@ export const networkCalls: readonly NetworkCall[] = [
   },
   {
     id: "firefly",
+    to: "Your Firefly III server",
     what: "Firefly III",
     carries:
       "Your transactions, sent to the Firefly III server you choose, never to ours.",

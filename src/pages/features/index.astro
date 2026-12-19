@@ -16,6 +16,7 @@ import { featurePages, type FeatureLabel } from "../../data/features";
 import {
   coverageLabel,
   doesNot,
+  labels,
   playBuild,
   providers,
 } from "../../data/product";
@@ -55,7 +56,7 @@ const everywhere: readonly {
   {
     id: "control",
     title: "App lock",
-    body: "A PIN or your fingerprint, a time to lock after, and balances hidden on open.",
+    body: "A PIN, your fingerprint or Face ID, a time to lock after, and balances hidden on open.",
     href: "/help/privacy-controls/app-lock/",
     label: "live",
   },
@@ -101,27 +102,16 @@ const everywhere: readonly {
   },
 ];
 
-const labels: readonly { status: FeatureLabel; body: string }[] = [
-  { status: "live", body: "In the version you get from Google Play today." },
-  {
-    status: "testing",
-    body: "In test builds on GitHub, not yet on Google Play.",
-  },
-  {
-    status: "planned",
-    body: "Being built, or shown in the app as coming soon.",
-  },
-  { status: "android", body: "Works on Android phones, not iPhone." },
-  {
-    status: "estimate",
-    body: "A figure to check with someone else, such as KRA.",
-  },
-];
+const labelList = (Object.keys(labels) as FeatureLabel[]).map((status) => ({
+  status,
+  body: labels[status].meaning,
+}));
 ---
 
 <Base
-  title="What it does"
-  description="What Pesa Clarity does for personal money, shops, service businesses, households and savings groups, with each feature marked as on Google Play, in testing or planned."
+  search={{ area: "Product", crumb: "Product" }}
+  title="Product"
+  description="What Pesa Clarity does for personal finance, shops, service businesses, households and savings groups, with each feature marked as on Google Play, in testing or planned."
 >
   <PageHead
     title="What Pesa Clarity does"
@@ -278,7 +268,7 @@ const labels: readonly { status: FeatureLabel; body: string }[] = [
         </p>
       </div>
       <ul class="ruled">
-        {labels.map((l) => (
+        {labelList.map((l) => (
           <li>
             <span class="ruled-title">
               <StatusLabel status={l.status} />
@@ -292,7 +282,7 @@ const labels: readonly { status: FeatureLabel; body: string }[] = [
 
   <NextStep
     title="Start with your own money"
-    text="Most people start with Personal money, then add a space for a shop or a group."
+    text="Most people start with Personal finance, then add a space for a shop or a group."
     href={links.play}
     label="Get it on Google Play"
     primary

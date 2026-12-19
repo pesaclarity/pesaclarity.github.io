@@ -1,6 +1,6 @@
 # Glossary
 
-One name for each thing. App names are checked against the Google Play build (`v0.5.26`) and must match its capitalisation. When the app renames something, this file changes first, then the pages.
+One name for each thing. App names are checked against the Google Play build (`playBuild` in `src/data/product.ts`) and must match its capitalisation. When the app renames something, this file changes first, then the pages.
 
 ## App features and screens
 
@@ -43,7 +43,7 @@ One name for each thing. App names are checked against the Google Play build (`v
 | Use                             | Not                          | Meaning                                                |
 | ------------------------------- | ---------------------------- | ------------------------------------------------------ |
 | **Google Play**                 | Play Store, the store        | Where the Android app is released                      |
-| **the Google Play version**     | the stable build, production | The build on Google Play (now 0.5.26)                  |
+| **the Google Play version**     | the stable build, production | The build on Google Play (`playBuild`)                 |
 | **test builds**, **In testing** | beta, preview, nightly       | Builds on GitHub, not on Google Play                   |
 | **the F-Droid version**         | FOSS build, F-Droid app      | The build without Google libraries. Not published yet  |
 | **iPhone**                      | iOS app, Apple version       | The iPhone app. Test builds only; not in the App Store |

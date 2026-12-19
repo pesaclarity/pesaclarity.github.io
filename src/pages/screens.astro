@@ -22,23 +22,27 @@ const version = source.label.replace(/^v/, "");
 
 // The "What it does" page for each group.
 const pageFor: Record<string, { href: string; label: string } | undefined> = {
-  personal: { href: "/features/personal/", label: "Personal money" },
-  "product-sellers": { href: "/features/retail/", label: "For your shop" },
+  personal: { href: "/features/personal/", label: "Personal finance" },
+  "product-sellers": { href: "/features/retail/", label: "Shops and retail" },
   "service-businesses": {
     href: "/features/services/",
-    label: "For your services",
+    label: "Independent work and services",
   },
-  consulting: { href: "/features/services/", label: "For your services" },
+  consulting: {
+    href: "/features/services/",
+    label: "Independent work and services",
+  },
   everywhere: { href: "/features/spaces/", label: "Other spaces" },
 };
 ---
 
 <Base
+  search={{ area: "Product", crumb: "Screens" }}
   title="Screens"
-  description="Every Pesa Clarity screen, captioned with what it helps you decide, for personal money, shops, service businesses and consulting. Made-up records only."
+  description="Every Pesa Clarity screen, captioned with what it helps you decide, for personal finance, shops, service businesses and consulting. Made-up records only."
 >
   <PageHead
-    crumbs={[{ href: withBase("/features/"), label: "What it does" }]}
+    crumbs={[{ href: withBase("/features/"), label: "Product" }]}
     title="Look around the app"
     lead={`${count} screens, drawn by the app itself with made-up records. Tap any screen to see it full size.`}
   >
@@ -73,7 +77,7 @@ const pageFor: Record<string, { href: string; label: string } | undefined> = {
           {pageFor[g.id] && (
             <p class="small">
               <a href={withBase(pageFor[g.id]!.href)}>
-                What it does: {pageFor[g.id]!.label}
+                Product: {pageFor[g.id]!.label}
               </a>
             </p>
           )}

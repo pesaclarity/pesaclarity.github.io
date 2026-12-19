@@ -1,0 +1,156 @@
+---
+/*
+ * What stays on the phone and where each connection goes, drawn from
+ * src/data/network.ts so the diagram can't disagree with the table under
+ * it. Lines are decoration; the lists carry the meaning.
+ */
+import { networkCalls, type Receiver } from "../data/network";
+
+const order: Receiver[] = [
+  "Our server",
+  "Shorebird",
+  "GitHub",
+  "A public rates service",
+  "Your Firefly III server",
+];
+const groups = order
+  .map((to) => ({ to, calls: networkCalls.filter((c) => c.to === to) }))
+  .filter((g) => g.calls.length > 0);
+const optional = (d: string) => d !== "On";
+---
+
+<figure class="flow">
+  <div class="flow-phone">
+    <p class="label-text">On your phone</p>
+    <p class="flow-title">Stays here</p>
+    <ul>
+      <li>Your messages, and the records made from them</li>
+      <li>Budgets, plans, goals and debts</li>
+      <li>Ask and its conversations</li>
+      <li>Each space's records, locked on this phone</li>
+    </ul>
+  </div>
+  <div class="flow-lines" aria-hidden="true"></div>
+  <ul class="flow-out">
+    {groups.map((g) => (
+      <li>
+        <p class="flow-to">{g.to}</p>
+        <ul>
+          {g.calls.map((c) => (
+            <li>
+              {c.what}
+              <span class="flow-when">
+                {optional(c.default)
+                  ? c.default === "Off"
+                    ? " · only if you turn it on"
+                    : " · only if you say yes"
+                  : " · automatic"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <figcaption class="caption">
+    Where the app connects to, in the Google Play version. None of these carries
+    your records, except backups (encrypted on your phone first) and Firefly III
+    (your own server). The table below says what each one carries.
+  </figcaption>
+</figure>
+
+<style>
+  .flow {
+    display: grid;
+    gap: var(--space-5);
+    margin: var(--space-6) 0;
+  }
+
+  @media (min-width: 56rem) {
+    .flow {
+      grid-template-columns: minmax(0, 5fr) 3rem minmax(0, 7fr);
+      align-items: center;
+    }
+
+    .flow figcaption {
+      grid-column: 1 / -1;
+    }
+
+    .flow-lines {
+      align-self: stretch;
+      background:
+        linear-gradient(var(--color-rule-strong), var(--color-rule-strong)) left
+          50% / 100% 1px no-repeat,
+        linear-gradient(var(--color-rule-strong), var(--color-rule-strong))
+          right center / 1px 80% no-repeat;
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    .flow-lines {
+      height: 2rem;
+      background: linear-gradient(
+          var(--color-rule-strong),
+          var(--color-rule-strong)
+        )
+        center / 1px 100% no-repeat;
+    }
+  }
+
+  .flow-phone {
+    padding: var(--space-5);
+    border: 2px solid var(--color-text);
+    border-radius: var(--radius-media);
+  }
+
+  .flow-phone p {
+    margin: 0;
+  }
+
+  .flow-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    margin-top: var(--space-1) !important;
+  }
+
+  .flow-phone ul {
+    margin: var(--space-4) 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .flow-out {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-rule-strong);
+  }
+
+  .flow-out > li {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  @media (min-width: 40rem) {
+    .flow-out > li {
+      grid-template-columns: 11rem 1fr;
+    }
+  }
+
+  .flow-to {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .flow-out ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flow-when {
+    color: var(--color-text-muted);
+  }
+</style>

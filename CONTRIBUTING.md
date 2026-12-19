@@ -4,7 +4,7 @@ Thank you for helping. The code of conduct, security policy and general contribu
 
 ## Scope
 
-The site explains what Pesa Clarity is. Changes that add app features, accounts, forms that collect data, analytics, cookies, third-party scripts, embeds or external font and asset hosts will not be accepted. Copy follows the voice in [BRAND.md](https://github.com/pesaclarity/docs/blob/main/BRAND.md): plain, calm, specific, Kenyan English, no emoji. Claims about privacy or features must match the [product spec](https://github.com/pesaclarity/docs/blob/main/spec/PRODUCT-SPEC.md).
+The site explains what Pesa Clarity is. Changes that add app features, accounts, forms that collect data, analytics, cookies, third-party scripts, embeds or external font and asset hosts will not be accepted. Copy follows the voice in [BRAND.md](https://github.com/pesaclarity/docs/blob/main/BRAND.md): plain, calm, specific, Kenyan English, no emoji. Claims about privacy or features must match the app at the version on Google Play (`playBuild` in `src/data/product.ts`): check them with `git show <tag>:<path>` in pesaclarity-app, never against `main` or a test build.
 
 ## Setup
 
@@ -13,9 +13,9 @@ npm ci
 npm run dev
 ```
 
-## Checks run on your machine
+## Checks
 
-GitHub only builds and deploys the site; the checks run locally. Once, after cloning:
+The Check workflow runs `tool/check` on every pull request and on `main`. Run it on your machine too, before you push. Once, after cloning:
 
 ```sh
 tool/setup-hooks
