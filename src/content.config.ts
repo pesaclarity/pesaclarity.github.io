@@ -50,6 +50,19 @@ const learn = defineCollection({
     updated: z.coerce.date(),
     /** The question the example answers, on the Learn page. */
     question: z.string(),
+    /**
+     * A lesson teaches a money skill and doesn't need the app; a guide
+     * explains a figure the app shows.
+     */
+    kind: z.enum(["lesson", "guide"]).default("guide"),
+    /** The pathway a lesson belongs to. */
+    pathway: z.enum(["personal", "independent", "business"]).optional(),
+    /** What a reader can do after the lesson, shown above it. */
+    objectives: z.array(z.string()).default([]),
+    /** Minutes the lesson takes, exercise included. */
+    minutes: z.number().optional(),
+    /** When it first appeared. */
+    published: z.coerce.date().optional(),
     /** Who wrote it, shown under the title. */
     author: z.string().default("The Pesa Clarity team"),
     /** The app version the sums were last checked against, such as 0.5.26. */
