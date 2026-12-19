@@ -93,6 +93,11 @@ const version = source.label.replace(/^v/, "");
           <li>
             <a href="#workflow-title">{page.workflow.title}</a>
           </li>
+          {page.fits && (
+            <li>
+              <a href="#fits-title">{page.fits.title}</a>
+            </li>
+          )}
           <li>
             <a href="#rows-title">{page.rowsTitle}</a>
           </li>
@@ -113,7 +118,9 @@ const version = source.label.replace(/^v/, "");
           {page.workflow.steps.map((step, i) => (
             <li
               id={step.id}
-              class:list={{ "has-media": step.screen || step.example }}
+              class:list={{
+                "has-media": step.screen || step.example || step.figures,
+              }}
             >
               <div class="workflow-text">
                 <p class="workflow-n" aria-hidden="true">
@@ -157,6 +164,23 @@ const version = source.label.replace(/^v/, "");
                   </figcaption>
                 </figure>
               )}
+              {step.figures && (
+                <figure class="workflow-example">
+                  <table class="figures">
+                    <tbody>
+                      {step.figures.rows.map((r) => (
+                        <tr class:list={{ total: r.total }}>
+                          <th scope="row">{r.label}</th>
+                          <td>{r.value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <figcaption class="caption">
+                    {step.figures.caption}
+                  </figcaption>
+                </figure>
+              )}
             </li>
           ))}
         </ol>
@@ -164,45 +188,75 @@ const version = source.label.replace(/^v/, "");
     </section>
   )}
 
-  <section class="page-section band" aria-labelledby="rows-title">
-    <div class="wrap">
-      <h2 id="rows-title">{page.rowsTitle}</h2>
-      <ul class="ruled feature-rows">
-        {page.rows.map((r) => (
-          <li>
-            <span class="ruled-title">{r.title}</span>
-            <span class="ruled-detail">{r.body}</span>
-            {r.where && (
-              <span class="ruled-where">
-                <span class="visually-hidden">In the app: </span>
-                {r.where}
+  {page.fits && (
+    <section
+      class:list={["page-section", { "rule-top": !page.workflow }]}
+      aria-labelledby="fits-title"
+    >
+      <div class="wrap layout-statement">
+        <div>
+          <h2 id="fits-title">{page.fits.title}</h2>
+          <p>{page.fits.lead}</p>
+          {page.fits.limits && (
+            <p class="small muted fits-limits">{page.fits.limits}</p>
+          )}
+        </div>
+        <ul class="ruled">
+          {page.fits.items.map((f) => (
+            <li>
+              <span class="ruled-title">{f.who}</span>
+              <span class="ruled-detail">
+                {f.how}
+                {f.not && (
+                  <span class="fit-not">
+                    <strong>Not built:</strong> {f.not}
+                  </span>
+                )}
               </span>
-            )}
-            <span class="ruled-end">
-              <StatusLabel status={r.label} />
-            </span>
-          </li>
-        ))}
-      </ul>
-      {page.slug === "retail" && (
-        <Notice kind="check">
-          <p>
-            Receipts from the app aren't eTIMS tax invoices, and its tax figures
-            are estimates. Check them with KRA before you file.
-          </p>
-        </Notice>
-      )}
-      {page.slug === "spaces" && (
-        <Notice>
-          <p>
-            These spaces use the same tabs as Personal money, with their own
-            categories and summary on Home. There's no tenant list, member
-            register or crop record.
-          </p>
-        </Notice>
-      )}
-    </div>
-  </section>
+              {f.label && (
+                <span class="ruled-end">
+                  <StatusLabel status={f.label} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {page.rows.length > 0 && (
+    <section class="page-section band" aria-labelledby="rows-title">
+      <div class="wrap">
+        <h2 id="rows-title">{page.rowsTitle}</h2>
+        <ul class="ruled feature-rows">
+          {page.rows.map((r) => (
+            <li>
+              <span class="ruled-title">{r.title}</span>
+              <span class="ruled-detail">{r.body}</span>
+              {r.where && (
+                <span class="ruled-where">
+                  <span class="visually-hidden">In the app: </span>
+                  {r.where}
+                </span>
+              )}
+              <span class="ruled-end">
+                <StatusLabel status={r.label} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        {page.slug === "retail" && (
+          <Notice kind="check">
+            <p>
+              Receipts from the app aren't eTIMS tax invoices, and its tax
+              figures are estimates. Check them with KRA before you file.
+            </p>
+          </Notice>
+        )}
+      </div>
+    </section>
+  )}
 
   {page.shots && !page.workflow && (
     <section class="page-section" aria-label="More screens">
@@ -213,7 +267,7 @@ const version = source.label.replace(/^v/, "");
           ))}
         </div>
         <p class="caption shots-note">
-          Screens from version {version} with sample figures.{" "}
+          Screens from version {version} with example figures.{" "}
           <a href={withBase("/screens/")}>See every screen</a>
         </p>
       </div>
@@ -405,6 +459,44 @@ const version = source.label.replace(/^v/, "");
 
   .annotated-screen {
     margin-bottom: var(--space-6);
+  }
+
+  .figures {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .figures th,
+  .figures td {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .figures td {
+    text-align: right;
+    white-space: nowrap;
+    padding-left: var(--space-4);
+  }
+
+  .figures .total th,
+  .figures .total td {
+    font-weight: 600;
+    border-top: 1px solid var(--color-rule-strong);
+    border-bottom: 0;
+  }
+
+  .fit-not {
+    display: block;
+    margin-top: var(--space-1);
+  }
+
+  .fits-limits {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-rule);
   }
 
   .page-nav {
