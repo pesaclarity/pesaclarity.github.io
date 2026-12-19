@@ -17,6 +17,38 @@ export interface FeatureRow {
   label: FeatureLabel;
 }
 
+/** A numbered note on the hero screen: where it sits and what it shows. */
+export interface ScreenNote {
+  /** How far down the screen the marker sits, in per cent. */
+  top: number;
+  title: string;
+  body: string;
+}
+
+/** A made-up message and the records the app makes from it. */
+export interface MessageExample {
+  message: string;
+  /** The part of the message to underline. */
+  mark: string;
+  rows: readonly {
+    title: string;
+    detail: string;
+    amount: string;
+    in?: boolean;
+  }[];
+}
+
+/** One step of a complete workflow, in the order it happens. */
+export interface WorkflowStep {
+  id: string;
+  title: string;
+  body: string;
+  where: string;
+  screen?: ScreenKey;
+  caption?: string;
+  example?: MessageExample;
+}
+
 export interface FeaturePage {
   slug: "personal" | "retail" | "services" | "spaces" | "intelligence";
   /** Short name, for breadcrumbs, the overview and the page title. */
@@ -28,6 +60,14 @@ export interface FeaturePage {
   /** The tabs the app shows for it, when the page is about one space. */
   tabs?: readonly string[];
   hero: { screen: ScreenKey; caption: string };
+  /** Numbered notes on the hero screen, which replace the plain screen. */
+  notes?: readonly ScreenNote[];
+  /** A complete workflow, step by step, with a title and a short intro. */
+  workflow?: {
+    title: string;
+    lead: string;
+    steps: readonly WorkflowStep[];
+  };
   rowsTitle: string;
   rows: readonly FeatureRow[];
   shots?: readonly { screen: ScreenKey; caption: string }[];
@@ -38,16 +78,103 @@ export interface FeaturePage {
 export const featurePages: readonly FeaturePage[] = [
   {
     slug: "personal",
-    name: "Personal money",
+    name: "Personal finance",
     summary: "Safe to spend, where it went, bills, debts, goals and insights",
-    title: "Know where your money went, and what you can spend",
-    lead: "For salary, side gigs and money from family, all in one view. It's the Personal space, ready when you open the app.",
+    title: "Know where your money went, and what's safe to spend",
+    lead: "Salary, side gigs and money from family, in one view, with a plan that works when pay doesn't arrive monthly. It's the Personal space, ready when you open the app.",
     tabs: ["Home", "Activity", "Plan", "Goals", "Insights"],
     hero: {
       screen: "home",
-      caption: "Home, with Safe to spend at the top. Sample figures.",
+      caption: "Home in the Personal space. Example figures.",
     },
-    rowsTitle: "Eleven questions it answers",
+    notes: [
+      {
+        top: 27,
+        title: "Safe to spend today",
+        body: "What you can spend today and still cover the bills due before your next money.",
+      },
+      {
+        top: 41,
+        title: "Calculation",
+        body: "The sum behind it, line by line, from what's on hand to the daily amount.",
+      },
+      {
+        top: 71,
+        title: "For you",
+        body: "Bills due this week, and patterns worth knowing, such as your dearest weekday.",
+      },
+      {
+        top: 86,
+        title: "Ask about your money",
+        body: "Questions in plain words, answered from your records on your phone.",
+      },
+    ],
+    workflow: {
+      title: "A month, step by step",
+      lead: "From the day money arrives to the end of the month, this is what the Personal space does. The figures are examples.",
+      steps: [
+        {
+          id: "income",
+          title: "Money comes in",
+          body: "Each M-Pesa or bank message becomes a record as it arrives. The app asks you once to confirm your salary, and asks about money in it can't place, such as a transfer from family.",
+          where: "Home › Financial health › Salary check, and Money in to sort",
+          example: {
+            message:
+              "XX00XX0000 Confirmed. You have received KES 42,000.00 from EXAMPLE EMPLOYER LTD. New M-PESA balance is KES 44,350.00.",
+            mark: "KES 42,000.00",
+            rows: [
+              {
+                title: "Example Employer Ltd",
+                detail: "Salary · M-Pesa",
+                amount: "+42,000",
+                in: true,
+              },
+            ],
+          },
+        },
+        {
+          id: "spending",
+          title: "Spending sorts itself",
+          body: "Payments are sorted into categories as they happen, with the fee shown on each. Moving money between your own accounts isn't counted as spending. Anything the app isn't sure about waits in Things to sort.",
+          where: "Activity, and Home › Things to sort",
+          screen: "activity",
+          caption: "Activity: every payment, sorted.",
+        },
+        {
+          id: "balances",
+          title: "Balances that add up",
+          body: "Each account's balance is checked against its latest message. When something doesn't add up, the app shows the likely reason, such as a payment counted twice, and offers the fix.",
+          where: "Settings › Accounts › Balances › Check all balances",
+          screen: "personalBalanceCheck",
+          caption: "Balance check: what doesn't add up, and why.",
+        },
+        {
+          id: "plan",
+          title: "A plan for the month",
+          body: "Add rent, school fees and other bills once, set budgets by category with a warning before you go over, and tick bills off when they're paid. Safe to spend takes them all into account.",
+          where: "Plan, and Plan › My plan",
+          screen: "plan",
+          caption: "Plan: bills, budgets and what's left free.",
+        },
+        {
+          id: "debts",
+          title: "Debts and savings",
+          body: "See your Debt-free by date and the order to pay debts off, with Fuliza counted as a debt. Set savings goals with a date, including money in Chumz, M-Shwari or Ziidi.",
+          where: "Goals › Debts, and Goals",
+          screen: "debts",
+          caption: "Debts: your Debt-free by date.",
+        },
+        {
+          id: "review",
+          title: "How the month went",
+          body: "Insights shows spending by category and what changed since last month, fees and Fuliza charges as financial costs, possible leaks for you to confirm, and a financial health score out of 100.",
+          where: "Insights",
+          screen: "insights",
+          caption: "Insights: what changed this month.",
+        },
+      ],
+    },
+    rowsTitle: "Questions it answers",
     rows: [
       {
         title: "Can I spend today?",

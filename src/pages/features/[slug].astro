@@ -13,6 +13,7 @@ import NextStep from "../../components/NextStep.astro";
 import { withBase } from "../../lib/paths";
 import { featurePages, type FeaturePage } from "../../data/features";
 import source from "../../data/screens-source.json";
+import { links } from "../../data/site";
 
 export function getStaticPaths() {
   return featurePages.map((page) => ({
@@ -31,24 +32,137 @@ const version = source.label.replace(/^v/, "");
 
 <Base title={page.name} description={page.description}>
   <section class="page-section feature-head" aria-labelledby="page-title">
-    <div class="wrap layout-statement">
-      <div>
+    <div class:list={["wrap layout-statement", { "hero-notes": page.notes }]}>
+      <div class="hero-text">
         <nav aria-label="Breadcrumb" class="crumbs">
           <ol>
             <li>
-              <a href={withBase("/features/")}>What it does</a>
+              <a href={withBase("/features/")}>Product</a>
             </li>
           </ol>
         </nav>
+        <p class="eyebrow">{page.name}</p>
         <h1 id="page-title">{page.title}</h1>
         <p class="lead">{page.lead}</p>
         {page.tabs && (
           <p class="small muted">Its tabs are {page.tabs.join(", ")}.</p>
         )}
+        {page.notes && (
+          <div class="actions">
+            <a class="btn btn-primary" href={links.play}>
+              Get it on Google Play
+            </a>
+            <a href={withBase("/screens/")}>See every screen</a>
+          </div>
+        )}
       </div>
-      <Shot screen={page.hero.screen} caption={page.hero.caption} eager />
+      {page.notes && (
+        <div class="hero-legend">
+          <h2 class="h3 notes-title">On Home</h2>
+          <ol class="notes">
+            {page.notes.map((n) => (
+              <li>
+                <span class="ruled-title">{n.title}</span>
+                <span class="ruled-detail">{n.body}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {page.notes ? (
+        <div class="annotated">
+          <div class="annotated-screen">
+            <Shot screen={page.hero.screen} caption={page.hero.caption} eager />
+            {page.notes.map((n, i) => (
+              <span class="marker" style={`top: ${n.top}%`} aria-hidden="true">
+                {i + 1}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <Shot screen={page.hero.screen} caption={page.hero.caption} eager />
+      )}
     </div>
   </section>
+
+  {page.workflow && (
+    <nav class="page-nav" aria-label="On this page">
+      <div class="wrap">
+        <ul>
+          <li>
+            <a href="#workflow-title">{page.workflow.title}</a>
+          </li>
+          <li>
+            <a href="#rows-title">{page.rowsTitle}</a>
+          </li>
+          <li>
+            <a href={withBase(page.next.href)}>{page.next.title}</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  )}
+
+  {page.workflow && (
+    <section class="page-section" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <h2 id="workflow-title">{page.workflow.title}</h2>
+        <p class="lead measure">{page.workflow.lead}</p>
+        <ol class="workflow">
+          {page.workflow.steps.map((step, i) => (
+            <li
+              id={step.id}
+              class:list={{ "has-media": step.screen || step.example }}
+            >
+              <div class="workflow-text">
+                <p class="workflow-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <p class="ruled-where">
+                  <span class="visually-hidden">In the app: </span>
+                  {step.where}
+                </p>
+              </div>
+              {step.screen && (
+                <Shot screen={step.screen} caption={step.caption} />
+              )}
+              {step.example && (
+                <figure class="workflow-example">
+                  <p class="sms">
+                    {step.example.message.split(step.example.mark)[0]}
+                    <span class="sms-mark">{step.example.mark}</span>
+                    {step.example.message.split(step.example.mark)[1]}
+                  </p>
+                  <ul class="ruled">
+                    {step.example.rows.map((r) => (
+                      <li>
+                        <span class="ruled-title">{r.title}</span>
+                        <span class="ruled-detail">{r.detail}</span>
+                        <span
+                          class:list={[
+                            "ruled-end figure",
+                            { "money-in": r.in },
+                          ]}
+                        >
+                          {r.amount}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <figcaption class="caption">
+                    A made-up message, and the record the app makes from it.
+                  </figcaption>
+                </figure>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="page-section band" aria-labelledby="rows-title">
     <div class="wrap">
@@ -90,7 +204,7 @@ const version = source.label.replace(/^v/, "");
     </div>
   </section>
 
-  {page.shots && (
+  {page.shots && !page.workflow && (
     <section class="page-section" aria-label="More screens">
       <div class="wrap">
         <div class="screen-row">
@@ -174,6 +288,225 @@ const version = source.label.replace(/^v/, "");
 <style>
   .feature-head .lead {
     margin-bottom: var(--space-3);
+  }
+
+  .eyebrow {
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .notes-title {
+    margin: 0 0 var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-notes {
+      grid-template-areas: "text shot" "legend shot";
+      grid-template-rows: auto 1fr;
+    }
+
+    .hero-notes .hero-text {
+      grid-area: text;
+    }
+
+    .hero-notes .hero-legend {
+      grid-area: legend;
+    }
+
+    .hero-notes .annotated {
+      grid-area: shot;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .hero-notes .annotated {
+      order: 2;
+    }
+
+    .hero-notes .hero-legend {
+      order: 3;
+    }
+
+    .annotated-screen {
+      max-width: 15rem;
+    }
+  }
+
+  .notes {
+    list-style: none;
+    counter-reset: note;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-rule-strong);
+  }
+
+  .notes li {
+    counter-increment: note;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .notes li::before {
+    content: counter(note);
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-text);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .notes .ruled-title,
+  .notes .ruled-detail {
+    grid-column: 2;
+  }
+
+  .annotated {
+    display: flex;
+    justify-content: center;
+  }
+
+  .annotated-screen {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .marker {
+    position: absolute;
+    right: -0.875rem;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-page);
+    border: 1.5px solid var(--color-text);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 3px var(--color-page);
+  }
+
+  /* The markers are measured against the image, not the caption. */
+  .annotated-screen :global(figcaption) {
+    position: absolute;
+    top: 100%;
+  }
+
+  .annotated-screen {
+    margin-bottom: var(--space-6);
+  }
+
+  .page-nav {
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .page-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-3) 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .workflow {
+    list-style: none;
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .workflow > li {
+    display: grid;
+    gap: var(--space-5) clamp(1.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    .workflow > li.has-media {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+
+    .workflow > li.has-media:nth-child(even) > .workflow-text {
+      order: 2;
+    }
+  }
+
+  .workflow-text {
+    max-width: 34rem;
+    border-top: 1px solid var(--color-rule-strong);
+    padding-top: var(--space-3);
+  }
+
+  .workflow-n {
+    margin: 0 0 var(--space-3);
+    font: 600 var(--text-h2) / 1 var(--font-display);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .workflow-text h3 {
+    margin: 0 0 var(--space-2);
+  }
+
+  .workflow-text p {
+    margin: 0 0 var(--space-3);
+  }
+
+  .workflow :global(.screen-frame) {
+    justify-self: center;
+    width: 100%;
+    max-width: 16rem;
+  }
+
+  /* The top of each screen, where the step happens. */
+  .workflow :global(.screen-image) {
+    position: relative;
+    aspect-ratio: 390 / 600;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-media);
+    background: var(--color-band);
+  }
+
+  .workflow :global(.screen-image img) {
+    border: 0;
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  .workflow :global(.screen-image)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3rem;
+    background: linear-gradient(transparent, var(--color-band));
+  }
+
+  .workflow-example {
+    margin: 0;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+  }
+
+  .sms-mark {
+    border-bottom: 2px solid currentColor;
+    font-weight: 700;
   }
 
   .ruled-where {
