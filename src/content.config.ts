@@ -63,6 +63,8 @@ const learn = defineCollection({
     minutes: z.number().optional(),
     /** When it first appeared. */
     published: z.coerce.date().optional(),
+    /** A qualified reviewer's name and role. Lessons without one say so. */
+    reviewedBy: z.string().optional(),
     /** Who wrote it, shown under the title. */
     author: z.string().default("The Pesa Clarity team"),
     /** The app version the sums were last checked against, such as 0.5.26. */

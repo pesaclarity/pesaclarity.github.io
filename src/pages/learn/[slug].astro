@@ -61,6 +61,13 @@ const editUrl = `${links.webSource}/edit/main/src/content/learn/${article.id}.md
     `By ${data.author.replace(/^The/, "the")}`,
     ...(data.published ? [`Published ${longDate(data.published)}`] : []),
     `Checked ${longDate(data.updated)}`,
+    ...(lesson
+      ? [
+          data.reviewedBy
+            ? `Reviewed by ${data.reviewedBy}`
+            : "Not yet reviewed by a professional",
+        ]
+      : []),
     ...(data.appVersion ? [`Version ${data.appVersion}`] : []),
     lesson ? `About ${minutes} minutes` : `${minutes} minute read`,
   ]}
