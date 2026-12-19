@@ -30,7 +30,11 @@ const { page } = Astro.props;
 const version = source.label.replace(/^v/, "");
 ---
 
-<Base title={page.name} description={page.description}>
+<Base
+  search={{ area: "Product", crumb: "Product" }}
+  title={page.name}
+  description={page.description}
+>
   <section class="page-section feature-head" aria-labelledby="page-title">
     <div class:list={["wrap layout-statement", { "hero-notes": page.notes }]}>
       <div class="hero-text">

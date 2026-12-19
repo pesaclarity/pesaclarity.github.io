@@ -202,7 +202,7 @@ test("the Content-Security-Policy allows the theme script and search", () => {
   assert.deepEqual(directives["object-src"], ["'none'"]);
 });
 
-test("search: Pagefind's index is built, and help and docs are in it", () => {
+test("search: Pagefind's index is built, and every public page is in it", () => {
   for (const file of ["pagefind/pagefind.js", "pagefind/pagefind-entry.json"]) {
     assert.ok(existsSync(join(dist, file)), `${file} is missing`);
   }
@@ -211,6 +211,26 @@ test("search: Pagefind's index is built, and help and docs are in it", () => {
   assert.ok(names.includes("help/index.html"), "the common questions");
   assert.ok(names.some((n) => /^help\/[^/]+\/[^/]+\/index\.html$/.test(n)));
   assert.ok(names.includes("docs/parser-packs/write-a-parser-pack/index.html"));
+  // Every public page is searchable, except release notes and the 404.
+  for (const name of [
+    "index.html",
+    "features/index.html",
+    "features/services/index.html",
+    "learn/index.html",
+    "learn/budget-on-changing-income/index.html",
+    "privacy/index.html",
+    "install/index.html",
+    "about/index.html",
+    "sponsor/index.html",
+    "open-source/index.html",
+  ]) {
+    assert.ok(names.includes(name), `${name} is in search`);
+  }
+  assert.ok(!names.includes("404.html"), "the 404 page stays out");
+  for (const { name, html } of indexed) {
+    const bodies = html.match(/\sdata-pagefind-body/g).length;
+    assert.equal(bodies, 1, `${name} is indexed once`);
+  }
   // The script loads Pagefind from this site, never from another server.
   const assets = join(dist, "_astro");
   const search = readdirSync(assets).find((f) => /^Search.*\.js$/.test(f));
