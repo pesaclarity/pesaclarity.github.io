@@ -398,7 +398,7 @@ export const gallery: readonly {
 }[] = [
   {
     id: "personal",
-    title: "Personal money",
+    title: "Personal finance",
     lead: "The tabs you use every day, showing what's safe to spend, where your money went and what's coming up.",
     screens: [
       "home",

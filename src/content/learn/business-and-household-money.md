@@ -1,6 +1,6 @@
 ---
 title: Keeping business and household money apart
-description: Use Spaces so a shop's takings aren't mistaken for money to spend at home, and pay yourself like an employee. A worked example with made-up figures.
+description: Use Spaces so a shop's takings aren't mistaken for money to spend at home, and pay yourself like an employee. A worked example with example figures.
 question: My shop money and my own money are on the same M-Pesa, so how do I tell them apart?
 order: 3
 updated: 2026-12-18

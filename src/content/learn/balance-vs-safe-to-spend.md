@@ -1,6 +1,6 @@
 ---
 title: Balance or safe to spend?
-description: Why the money in your accounts isn't the same as the money you can spend today, worked through with made-up figures.
+description: Why the money in your accounts isn't the same as the money you can spend today, worked through with example figures.
 question: I have KES 38,500 in my accounts, so why does the app say I can only spend 1,100?
 order: 1
 updated: 2026-12-18

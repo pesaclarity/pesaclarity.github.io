@@ -77,7 +77,7 @@ const learn = defineCollection({
     sourceNote: z
       .string()
       .default(
-        "No outside fees, rates or rules are used in this guide. The figures are made up.",
+        "No outside fees, rates or rules are used in this guide. The figures are examples.",
       ),
   }),
 });
