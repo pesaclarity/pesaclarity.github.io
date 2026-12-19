@@ -51,8 +51,8 @@ export interface Provider {
 }
 
 export const coverageLabel: Record<Provider["coverage"], string> = {
-  full: "Read in full",
-  some: "Partly",
+  full: "Full coverage",
+  some: "Partial coverage",
   help: "With your help",
 };
 
