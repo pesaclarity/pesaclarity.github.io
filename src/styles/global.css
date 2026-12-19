@@ -955,6 +955,16 @@ main:focus {
   transform: rotate(45deg);
 }
 
+/* Forced colours drop backgrounds, so the filled marks are drawn in text colour. */
+@media (forced-colors: active) {
+  .status-live::before,
+  .status-android::before,
+  .status-estimate::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 /* The page's one lead figure. */
 .lead-figure {
   border-top: 1px solid var(--color-rule-strong);

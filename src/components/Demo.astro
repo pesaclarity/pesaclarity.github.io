@@ -277,6 +277,20 @@ const nav = [
     font-weight: 600;
   }
 
+  @media (forced-colors: active) {
+    .demo-tabs button {
+      border-top-color: GrayText;
+    }
+
+    .demo-tabs button[data-done] {
+      border-top-color: CanvasText;
+    }
+
+    .demo-tabs button[aria-selected="true"] {
+      border-top-color: Highlight;
+    }
+  }
+
   .tab-n {
     font-variant-numeric: tabular-nums;
     opacity: 0.7;
