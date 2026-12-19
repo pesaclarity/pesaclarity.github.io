@@ -1,5 +1,5 @@
 ---
-/* The site footer: four columns of links, the theme switch and the licence
+/* The site footer: five columns of links, the theme switch and the licence
    line, on a band (design/sitemap-and-navigation.md). */
 import { withBase } from "../lib/paths";
 import ThemeSwitch from "./ThemeSwitch.astro";
@@ -8,34 +8,41 @@ import { links } from "../data/site";
 const year = new Date().getFullYear();
 const groups = [
   {
-    title: "The app",
+    title: "Product",
     links: [
       { href: withBase("/features/"), label: "Product" },
       { href: withBase("/screens/"), label: "Screens" },
-      { href: withBase("/analyse/"), label: "Statement analyser" },
       { href: withBase("/install/"), label: "Get the app" },
       { href: withBase("/changes/"), label: "Release notes" },
     ],
   },
   {
-    title: "Help",
+    title: "Learn and help",
     links: [
+      { href: withBase("/learn/"), label: "Financial learning" },
+      { href: withBase("/learn/calculators/"), label: "Calculators" },
+      { href: withBase("/analyse/"), label: "Statement analyser" },
       { href: withBase("/help/"), label: "Help" },
       { href: withBase("/faq/"), label: "Common questions" },
-      { href: withBase("/help/getting-started/"), label: "Getting started" },
       { href: withBase("/about/#contact"), label: "Contact us" },
       { href: links.appIssues, label: "Report a problem" },
     ],
   },
   {
-    title: "Project",
+    title: "Community",
     links: [
-      { href: withBase("/about/"), label: "About" },
-      { href: withBase("/impact/"), label: "Impact" },
-      { href: withBase("/sponsor/"), label: "Support the project" },
+      { href: withBase("/open-source/"), label: "Open source" },
       { href: withBase("/contributors/"), label: "Contributors" },
       { href: withBase("/docs/"), label: "Docs" },
       { href: links.github, label: "GitHub" },
+    ],
+  },
+  {
+    title: "About",
+    links: [
+      { href: withBase("/about/"), label: "About" },
+      { href: withBase("/impact/"), label: "Impact" },
+      { href: withBase("/sponsor/"), label: "Support and funding" },
     ],
   },
   {
@@ -97,7 +104,13 @@ const groups = [
 
   @media (min-width: 48rem) {
     .footer-groups {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .footer-groups {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
