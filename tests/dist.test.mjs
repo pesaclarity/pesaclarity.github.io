@@ -383,9 +383,10 @@ test("Android downloads go to Google Play, with the Play button", () => {
 
 test("home: the promise, with Android links only to Google Play", () => {
   const home = pages.find((p) => p.name === "index.html").html;
-  assert.match(home, /<h1[^>]*>\s*Know what you can spend today/);
+  assert.match(home, /<h1[^>]*>\s*Understand your money/);
   assert.ok(
-    home.includes(`href="${playListing}">Get it on Google Play<`),
+    home.includes(`href="${playListing}"`) &&
+      /<a [^>]*play\.google\.com[^>]*>Get it on Google Play</.test(home),
     "the Play button",
   );
   // Every link to an app download on the home page goes to the Play listing.

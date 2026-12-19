@@ -8,33 +8,62 @@ import { withBase } from "../lib/paths";
 import Base from "../layouts/Base.astro";
 import Demo from "../components/Demo.astro";
 import NextStep from "../components/NextStep.astro";
-import LeadFigure from "../components/LeadFigure.astro";
 import { links } from "../data/site";
 import { playBuild, providers, coverageLabel } from "../data/product";
 import { networkCalls } from "../data/network";
 
-const questions = [
+/** One row per audience, each with what v0.7.0 does for it. */
+const audiences = [
   {
-    q: "Can I spend today, and where did my money go?",
-    page: "Personal money",
+    name: "Personal finance",
+    detail:
+      "Safe to spend today, bills, budgets, debts, savings goals and insights.",
     href: "/features/personal/",
   },
   {
-    q: "How did the shop do today, and who still owes me?",
-    page: "For your shop",
+    name: "Shops and retail",
+    detail:
+      "Sales, stock, receipts, customer credit, suppliers and closing the day.",
     href: "/features/retail/",
   },
   {
-    q: "Have I billed my hours, and was I paid in full?",
-    page: "For your services",
+    name: "Independent work and services",
+    detail:
+      "Clients, time and milestones, invoices in any currency and withholding tax.",
     href: "/features/services/",
   },
   {
-    q: "Can our household or chama see the same numbers?",
-    page: "Other spaces",
+    name: "Households and savings groups",
+    detail:
+      "Shared records for a home of up to 6 people or a group of up to 30, with a treasurer.",
+    href: "/features/spaces/",
+  },
+  {
+    name: "Rental property and farms",
+    detail: "Income, costs and profit, kept apart from your own money.",
     href: "/features/spaces/",
   },
 ];
+
+const different = [
+  {
+    title: "It starts from messages you already get",
+    body: "M-Pesa, Airtel Money and bank messages are read on your phone and become records. No bank login, and far less typing.",
+  },
+  {
+    title: "Your records stay on your phone",
+    body: "They're stored and analysed there, encrypted. They leave only when you export, share or back them up, or send them to your own server.",
+  },
+  {
+    title: "Free, with the code in the open",
+    body: "No ads and no data sold. Every feature is free today, and anyone can read the code to check what it does.",
+  },
+  {
+    title: "Made for money that doesn't arrive monthly",
+    body: "Plans work around gig pay, daily sales, harvests and money from family, not only a salary.",
+  },
+];
+
 const sends = networkCalls.filter((c) => c.short);
 const reads = providers.filter((p) => p.status === "live");
 ---
@@ -44,70 +73,81 @@ const reads = providers.filter((p) => p.status === "live");
     <div class="wrap layout-statement">
       <div>
         <h1 id="hero-title" class="display">
-          Know what you can spend today
+          Understand your money
         </h1>
         <p class="lead">
-          Pesa Clarity reads your M-Pesa and bank messages on your phone and
-          turns them into one clear answer. It's free, it has no ads, and your
-          money data stays on your phone.
+          Free, open-source tools to track spending, plan ahead and keep the
+          books, for your own money, your household, your savings group and your
+          business.
+        </p>
+        <p>
+          Pesa Clarity reads your M-Pesa and bank messages on your phone, so
+          your records fill in as money moves. You don't need an account, and
+          your records stay on your phone unless you choose to share or back
+          them up.
         </p>
         <div class="actions">
           <a class="btn btn-primary" href={links.play}>
             Get it on Google Play
           </a>
-          <a href={withBase("/privacy/")}>What leaves your phone</a>
+          <a href={withBase("/features/")}>Explore the product</a>
         </div>
         <p class="caption">
           Android {playBuild.minAndroid} or later. Version {playBuild.version}.
           On iPhone, it's in testing.
         </p>
       </div>
-      <div class="hero-sample" aria-label="A made-up example">
-        <p class="sms">
-          XX00XX0000 Confirmed. <span class="sms-mark">KES 1,200.00</span> paid
-          to Green Basket Grocers. New M-PESA balance KES 4,800.00.
-        </p>
-        <ul class="ruled">
+      <figure class="spaces-sample" aria-labelledby="spaces-sample-caption">
+        <ul class="spaces-list">
           <li>
-            <span class="ruled-title">Green Basket Grocers</span>
-            <span class="ruled-detail">Food · M-Pesa</span>
-            <span class="ruled-end figure">1,200</span>
+            <p class="label-text">Personal · Safe to spend today</p>
+            <p class="lead-figure-value">KES 1,440</p>
+            <p class="caption">After rent, due Monday.</p>
           </li>
           <li>
-            <span class="ruled-title">Wanjiku Designs</span>
-            <span class="ruled-detail">Client payment · Equity Bank</span>
-            <span class="ruled-end figure money-in">+40,000</span>
+            <p class="label-text">Shop · Sales today</p>
+            <p class="space-figure">KES 6,850</p>
+            <p class="caption">Three customers owe you KES 2,300.</p>
+          </li>
+          <li>
+            <p class="label-text">Consulting · Invoice 014</p>
+            <p class="space-figure">USD 1,200 paid</p>
+            <p class="caption">
+              With 5% withholding tax and a KES 1,340 exchange gain.
+            </p>
+          </li>
+          <li>
+            <p class="label-text">Savings group · In the group's pot</p>
+            <p class="space-figure">KES 84,000</p>
+            <p class="caption">12 members paid in this month.</p>
           </li>
         </ul>
-        <LeadFigure
-          label="Safe to spend today"
-          value="KES 1,440"
-          caption="After rent, due Monday, and today's groceries. Made-up figures, as in the demo below."
-        />
+        <figcaption id="spaces-sample-caption" class="caption">
+          Four spaces on one phone, each with its own records. Example figures.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="who-title">
+    <div class="wrap layout-statement reverse">
+      <div>
+        <h2 id="who-title">A space for each part of your money</h2>
+        <p>
+          Personal money, a shop, a consulting practice and a chama don't mix.
+          Each gets its own space, with the screens and categories it needs and
+          its own encrypted records.
+        </p>
+        <p>
+          <a href={withBase("/features/")}>See everything, space by space</a>
+        </p>
       </div>
-    </div>
-  </section>
-
-  <section id="demo" class="page-section band" aria-labelledby="demo-title">
-    <div class="wrap">
-      <h2 id="demo-title">Watch a week of messages turn into one number</h2>
-      <p class="lead">
-        Step through it and see how each message changes what you can spend
-        today.
-      </p>
-      <Demo />
-    </div>
-  </section>
-
-  <section class="page-section" aria-labelledby="questions-title">
-    <div class="wrap">
-      <h2 id="questions-title">Start with the question you already ask</h2>
-      <ul class="ruled ruled-question">
-        {questions.map((item) => (
+      <ul class="ruled">
+        {audiences.map((a) => (
           <li class="ruled-link">
-            <a href={withBase(item.href)}>
-              <span class="ruled-title">{item.q}</span>
-              <span class="ruled-detail">{item.page}</span>
+            <a href={withBase(a.href)}>
+              <span class="ruled-title">{a.name}</span>
+              <span class="ruled-detail">{a.detail}</span>
               <span class="ruled-chevron" aria-hidden="true">
                 ›
               </span>
@@ -118,26 +158,52 @@ const reads = providers.filter((p) => p.status === "live");
     </div>
   </section>
 
-  <section class="page-section band" aria-labelledby="privacy-title">
+  <section class="page-section" aria-labelledby="different-title">
+    <div class="wrap">
+      <h2 id="different-title">What makes it different</h2>
+      <ol class="numbered-grid">
+        {different.map((d) => (
+          <li>
+            <h3>{d.title}</h3>
+            <p>{d.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="demo" class="page-section band" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title">One example: a week of messages, one daily figure</h2>
+      <p class="lead">
+        Step through five days of M-Pesa messages and see how each one changes
+        what you can spend today.
+      </p>
+      <Demo />
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="privacy-title">
     <div class="wrap layout-pair">
       <div>
         <h2 id="privacy-title">Your records stay on your phone</h2>
         <p>
-          The app reads messages only from the senders you choose, and only on
-          your phone. Your records are kept there, encrypted, with a separate
-          store for each space.
+          Messages are read, and records stored and analysed, on your phone in
+          an encrypted database, with a separate store for each space. They
+          leave it only when you export, share or back them up, or send them to
+          your own server.
         </p>
         <p>
-          It can't send or move money, it has no permission to send SMS, and it
-          never asks for your M-Pesa PIN or a bank login. You don't need an
-          account to use it.
+          The app can't send or move money, has no permission to send SMS, and
+          never asks for your M-Pesa PIN or a bank login.
         </p>
         <p>
           <a href={withBase("/privacy/")}>See everything the app sends</a>
         </p>
       </div>
       <div>
-        <h3 class="list-head">What it sends, and when</h3>
+        <h3 class="list-head">It goes online for a few things</h3>
+        <p class="small muted">None of them carries your records.</p>
         <ul class="ruled">
           {sends.map((c) => (
             <li>
@@ -150,42 +216,63 @@ const reads = providers.filter((p) => p.status === "live");
     </div>
   </section>
 
-  <section class="page-section" aria-labelledby="reads-title">
-    <div class="wrap layout-statement">
+  <section class="page-section band" aria-labelledby="learn-title">
+    <div class="wrap layout-pair">
       <div>
-        <h2 id="reads-title">It reads the messages you already get</h2>
+        <h2 id="learn-title">Learn about money, with or without the app</h2>
         <p>
-          M-Pesa and KCB messages are read in full, including two M-Pesa lines
-          on one phone. For other banks, the app reads some messages and asks
-          you to check the rest once. After that, it reads the same wording on
-          its own.
+          Short lessons on budgeting, cash flow, debt, invoicing and running a
+          small business, with worked examples and a quick check at the end.
+          They don't promote the app, and they aren't financial advice.
         </p>
         <p>
-          <a href={withBase("/features/#works-with")}>
-            What it reads from each
+          <a class="btn btn-secondary" href={withBase("/learn/")}>
+            Go to financial learning
           </a>
         </p>
       </div>
-      <ul class="ruled">
+      <div>
+        <h2>See where your money went, in your browser</h2>
+        <p>
+          Open an M-Pesa or KCB statement and see money in and out, spending by
+          category, top payees and fees. It runs on your device, and nothing is
+          uploaded.
+        </p>
+        <p>
+          <a href={withBase("/analyse/")}>Open the statement analyser</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="reads-title">
+    <div class="wrap">
+      <h2 id="reads-title">Banks and wallets it reads</h2>
+      <ul class="providers">
         {reads.map((p) => (
           <li>
-            <span class="ruled-title">{p.name}</span>
-            <span class="ruled-detail">{p.kind}</span>
-            <span class="ruled-end small">{coverageLabel[p.coverage]}</span>
+            <span class="provider-name">{p.name}</span>
+            <span class="small muted">{coverageLabel[p.coverage]}</span>
           </li>
         ))}
       </ul>
+      <p class="small muted measure">
+        Full coverage: every kind of message the institution sends is read.
+        Partial coverage: the common ones are, and the app asks you to check the
+        rest once, then reads the same wording on its own.{" "}
+        <a href={withBase("/features/#works-with")}>What it reads from each</a>
+      </p>
     </div>
   </section>
 
   <section class="page-section rule-top" aria-labelledby="open-title">
     <div class="wrap layout-pair">
       <div>
-        <h2 id="open-title">Free and open, for good</h2>
+        <h2 id="open-title">An open project you can check and join</h2>
         <p>
-          There are no ads, no paywall and no investors. Every feature is free,
-          and a gift to the project unlocks nothing. The code is open, so anyone
-          can check what the app does with their data.
+          The app, its message readers, its on-phone models and this website are
+          open source. Anyone can read the code, report a problem, add their
+          bank or improve a lesson.
         </p>
         <p>
           <a href={withBase("/about/")}>How the project is run</a>
@@ -194,9 +281,9 @@ const reads = providers.filter((p) => p.status === "live");
       <ul class="ruled">
         <li class="ruled-link">
           <a href={withBase("/open-source/")}>
-            <span class="ruled-title">Read the code</span>
+            <span class="ruled-title">Community</span>
             <span class="ruled-detail">
-              The app, its message readers and its on-phone models
+              The code, the contributors, the docs and how to help
             </span>
             <span class="ruled-chevron" aria-hidden="true">
               ›
@@ -207,7 +294,7 @@ const reads = providers.filter((p) => p.status === "live");
           <a href={withBase("/impact/")}>
             <span class="ruled-title">Impact</span>
             <span class="ruled-detail">
-              The problem it solves, and the goals it aims to serve
+              What it sets out to change, and how we will know
             </span>
             <span class="ruled-chevron" aria-hidden="true">
               ›
@@ -216,9 +303,9 @@ const reads = providers.filter((p) => p.status === "live");
         </li>
         <li class="ruled-link">
           <a href={withBase("/sponsor/")}>
-            <span class="ruled-title">Support the project</span>
+            <span class="ruled-title">Support and funding</span>
             <span class="ruled-detail">
-              What gifts pay for, and why they unlock nothing
+              Gifts, grants, research and partnerships
             </span>
             <span class="ruled-chevron" aria-hidden="true">
               ›
@@ -229,27 +316,157 @@ const reads = providers.filter((p) => p.status === "live");
     </div>
   </section>
 
-  <NextStep
-    title="Try it on your own messages"
-    text="It takes a minute to set up, and your messages never leave your phone."
-    href={links.play}
-    label="Get it on Google Play"
-    primary
-  />
+  <section class="page-section band" aria-labelledby="start-title">
+    <div class="wrap">
+      <h2 id="start-title">Get started in a few minutes</h2>
+      <ol class="numbered-grid three">
+        <li>
+          <h3>Install it</h3>
+          <p>
+            From Google Play on Android {playBuild.minAndroid} or later, or as a
+            file from GitHub. <a href={withBase("/install/")}>Other ways</a>
+          </p>
+        </li>
+        <li>
+          <h3>Choose what it reads</h3>
+          <p>
+            Tick your banks and wallets. Only their messages are read, never
+            your chats.
+          </p>
+        </li>
+        <li>
+          <h3>See your money</h3>
+          <p>
+            The messages already on your phone become your first records. Sort
+            anything it isn't sure about, and you're done.
+          </p>
+        </li>
+      </ol>
+      <div class="actions">
+        <a class="btn btn-primary" href={links.play}>
+          Get it on Google Play
+        </a>
+        <a href={withBase("/help/getting-started/set-up-the-app/")}>
+          How setup works
+        </a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .hero-sample {
+  .spaces-sample {
+    margin: 0;
     padding-top: var(--space-2);
   }
 
-  .hero-sample .ruled {
-    margin-bottom: var(--space-5);
+  .spaces-list {
+    list-style: none;
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    display: grid;
+    gap: 0;
   }
 
-  .sms-mark {
-    border-bottom: 2px solid currentColor;
-    font-weight: 700;
+  .spaces-list li {
+    border-top: 1px solid var(--color-rule-strong);
+    padding: var(--space-3) 0 var(--space-4);
+  }
+
+  .spaces-list p {
+    margin: 0;
+  }
+
+  .spaces-list .lead-figure-value {
+    margin: var(--space-1) 0;
+  }
+
+  .space-figure {
+    font: 600 var(--text-h2) / 1.15 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    margin: var(--space-1) 0 !important;
+  }
+
+  @media (min-width: 48rem) {
+    .reverse > :first-child {
+      order: 2;
+    }
+  }
+
+  .numbered-grid {
+    list-style: none;
+    counter-reset: n;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6) clamp(1.5rem, 4vw, 4rem);
+  }
+
+  @media (min-width: 48rem) {
+    .numbered-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .numbered-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .numbered-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .numbered-grid li {
+    counter-increment: n;
+    border-top: 1px solid var(--color-rule-strong);
+    padding-top: var(--space-3);
+  }
+
+  .numbered-grid li::before {
+    content: counter(n);
+    display: block;
+    font: 600 var(--text-h2) / 1 var(--font-display);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: var(--space-3);
+  }
+
+  .numbered-grid h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+  }
+
+  .numbered-grid p {
+    margin: 0;
+  }
+
+  .providers {
+    list-style: none;
+    margin: var(--space-5) 0 var(--space-4);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    border-top: 1px solid var(--color-rule-strong);
+  }
+
+  .providers li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .provider-name {
+    font-weight: 600;
+  }
+
+  #start-title + .numbered-grid {
+    margin-bottom: var(--space-6);
   }
 
   .list-head {
