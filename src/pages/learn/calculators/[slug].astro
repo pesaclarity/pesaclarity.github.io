@@ -1,0 +1,298 @@
+---
+/*
+ * One calculator: inputs on the left, results on the right, then how it
+ * works and what it assumes. The example is worked out at build time, so
+ * the page reads without scripts; the script re-runs the sum as inputs
+ * change. Nothing typed leaves the browser.
+ */
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import CalcScript from "../../../components/CalcScript.astro";
+import { withBase } from "../../../lib/paths";
+import {
+  calculators,
+  type CalcInput,
+  type Calculator,
+} from "../../../lib/calculators";
+
+export function getStaticPaths() {
+  return calculators.map((calc) => ({
+    params: { slug: calc.id },
+    props: { calc },
+  }));
+}
+
+interface Props {
+  calc: Calculator;
+}
+
+const { calc } = Astro.props;
+const example = calc.compute(
+  Object.fromEntries(calc.inputs.map((i) => [i.id, i.value])),
+);
+// Inputs in their groups, in order; ungrouped ones stand alone.
+const groups: { name?: string; inputs: CalcInput[] }[] = [];
+for (const input of calc.inputs) {
+  const last = groups.at(-1);
+  if (input.group && last?.name === input.group) last.inputs.push(input);
+  else groups.push({ name: input.group, inputs: [input] });
+}
+---
+
+<Base
+  search={{ area: "Learn", crumb: "Calculators" }}
+  title={calc.title}
+  description={calc.lead}
+>
+  <PageHead
+    crumbs={[
+      { href: withBase("/learn/"), label: "Financial learning" },
+      { href: withBase("/learn/calculators/"), label: "Calculators" },
+    ]}
+    title={calc.title}
+    lead={calc.lead}
+  />
+
+  <section
+    class="page-section calc"
+    aria-label="Calculator"
+    data-calc={calc.id}
+  >
+    <div class="wrap layout-pair">
+      <form class="calc-form" novalidate>
+        {groups.map((g) => (
+          <fieldset class:list={{ plain: !g.name }}>
+            {g.name && <legend class="h3">{g.name}</legend>}
+            {g.inputs.map((i) => (
+              <div class="field">
+                <label for={`in-${i.id}`}>{i.label}</label>
+                <span class="field-box">
+                  <input
+                    id={`in-${i.id}`}
+                    name={i.id}
+                    type="number"
+                    inputmode="decimal"
+                    step="any"
+                    min="0"
+                    value={i.value}
+                    aria-describedby={i.hint ? `hint-${i.id}` : undefined}
+                  />
+                  {i.unit && <span class="unit">{i.unit}</span>}
+                </span>
+                {i.hint && (
+                  <span class="hint" id={`hint-${i.id}`}>
+                    {i.hint}
+                  </span>
+                )}
+              </div>
+            ))}
+          </fieldset>
+        ))}
+        <p class="small muted">
+          Everything is worked out in your browser. Nothing you type is sent
+          anywhere.
+        </p>
+      </form>
+
+      <div class="calc-out">
+        <h2 class="h3">Results</h2>
+        <div class="calc-results" aria-live="polite">
+          <dl class="results">
+            {example.rows.map((r) => (
+              <div class:list={{ strong: r.strong }}>
+                <dt>{r.label}</dt>
+                <dd>{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {example.note && <p class="note">{example.note}</p>}
+          {example.table && (
+            <table class="calc-table">
+              <caption>{example.table.caption}</caption>
+              <thead>
+                <tr>
+                  {example.table.head.map((h) => (
+                    <th scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {example.table.rows.map((row) => (
+                  <tr>
+                    {row.map((c) => (
+                      <td>{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+        <noscript>
+          <p class="small muted">
+            These results are for the example figures. Turn on JavaScript to
+            work out your own.
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section band" aria-labelledby="how-title">
+    <div class="wrap layout-pair">
+      <div>
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          {calc.method.map((m) => (
+            <li>{m}</li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <h2>What it assumes</h2>
+        <ul class="assume">
+          {calc.assumptions.map((a) => (
+            <li>{a}</li>
+          ))}
+        </ul>
+        <p class="small muted">
+          The results are estimates to help you think it through. They aren't
+          financial, tax or legal advice for your situation.
+        </p>
+        {calc.lesson && (
+          <p>
+            Worked through in the lesson{" "}
+            <a href={withBase(calc.lesson.href)}>{calc.lesson.label}</a>.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<CalcScript />
+
+<style>
+  fieldset {
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-3);
+    padding: 0;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+  }
+
+  .field label {
+    font-weight: 600;
+  }
+
+  .field-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .field input {
+    width: 100%;
+    max-width: 14rem;
+    min-height: var(--size-touch-target);
+    padding: 0 var(--space-3);
+    font: inherit;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+    background: var(--color-page);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 4px;
+  }
+
+  .field input:focus-visible {
+    outline: 3px solid var(--color-brand-link);
+    outline-offset: 2px;
+  }
+
+  .unit,
+  .hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .calc-out h2 {
+    margin: 0 0 var(--space-3);
+  }
+
+  .calc-results :global(.results) {
+    margin: 0;
+    border-top: 2px solid var(--color-text);
+  }
+
+  .calc-results :global(.results > div) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .calc-results :global(.results dd) {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .calc-results :global(.results .strong) {
+    font-weight: 600;
+  }
+
+  .calc-results :global(.results .strong dd) {
+    font-family: var(--font-display, inherit);
+    font-size: var(--text-lg);
+  }
+
+  .calc-results :global(.note) {
+    margin-top: var(--space-3);
+  }
+
+  .calc-results :global(.calc-table) {
+    width: 100%;
+    margin-top: var(--space-5);
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-results :global(.calc-table caption) {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: var(--space-2);
+  }
+
+  .calc-results :global(.calc-table th),
+  .calc-results :global(.calc-table td) {
+    padding: var(--space-2) var(--space-2) var(--space-2) 0;
+    border-bottom: 1px solid var(--color-rule);
+    text-align: right;
+  }
+
+  .calc-results :global(.calc-table th:first-child),
+  .calc-results :global(.calc-table td:first-child) {
+    text-align: left;
+  }
+
+  .assume {
+    padding-left: 1.25rem;
+  }
+
+  .assume li + li {
+    margin-top: var(--space-2);
+  }
+</style>

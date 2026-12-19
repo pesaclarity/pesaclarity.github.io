@@ -1,0 +1,43 @@
+---
+/*
+ * The calculators: each answers one question, works in the browser and
+ * says how it works and what it assumes.
+ */
+import Base from "../../../layouts/Base.astro";
+import PageHead from "../../../components/PageHead.astro";
+import { withBase } from "../../../lib/paths";
+import { calculators } from "../../../lib/calculators";
+---
+
+<Base
+  search={{ area: "Learn", crumb: "Calculators" }}
+  title="Calculators"
+  description="Free money calculators that work in your browser: debt repayment, savings goals, budgeting on changing income, profit and margin, and checking an invoice payment."
+>
+  <PageHead
+    crumbs={[{ href: withBase("/learn/"), label: "Financial learning" }]}
+    title="Calculators"
+    lead="Each one answers a question, works in your browser and shows how it works and what it assumes. Nothing you type is sent anywhere."
+  >
+    <ul class="ruled ruled-question calcs">
+      {calculators.map((c) => (
+        <li class="ruled-link">
+          <a href={withBase(`/learn/calculators/${c.id}/`)}>
+            <span class="ruled-title">{c.question}</span>
+            <span class="ruled-detail">{c.title}</span>
+            <span class="ruled-chevron" aria-hidden="true">
+              ›
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </PageHead>
+</Base>
+
+<style>
+  .calcs {
+    margin-top: var(--space-7);
+    max-width: var(--width-wide-prose);
+  }
+</style>

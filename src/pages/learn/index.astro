@@ -7,6 +7,7 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import { withBase } from "../../lib/paths";
 import { learnArticles, learnUrl, pathways } from "../../lib/learn";
+import { calculators } from "../../lib/calculators";
 
 const articles = await learnArticles();
 const lessons = articles.filter((a) => a.data.kind === "lesson");
@@ -57,6 +58,34 @@ const groups = pathways
           </section>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="page-section rule-top" aria-labelledby="calc-title">
+    <div class="wrap layout-statement">
+      <div>
+        <h2 id="calc-title">Work it out with a calculator</h2>
+        <p>
+          Put in your own figures. Each calculator shows how it works and what
+          it assumes, and nothing you type leaves your browser.
+        </p>
+        <p>
+          <a href={withBase("/learn/calculators/")}>All calculators</a>
+        </p>
+      </div>
+      <ul class="ruled ruled-question">
+        {calculators.map((c) => (
+          <li class="ruled-link">
+            <a href={withBase(`/learn/calculators/${c.id}/`)}>
+              <span class="ruled-title">{c.question}</span>
+              <span class="ruled-detail">{c.title}</span>
+              <span class="ruled-chevron" aria-hidden="true">
+                ›
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

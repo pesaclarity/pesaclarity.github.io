@@ -1,0 +1,67 @@
+---
+/*
+ * Re-runs a calculator as its inputs change (src/pages/learn/calculators).
+ * The results are written as text, never as markup.
+ */
+---
+
+<script>
+  import { calculators } from "../lib/calculators";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-calc]")) {
+    const calc = calculators.find((c) => c.id === root.dataset.calc);
+    const form = root.querySelector("form");
+    const out = root.querySelector<HTMLElement>(".calc-results");
+    if (!calc || !form || !out) continue;
+
+    const el = (tag: string, text?: string, cls?: string) => {
+      const e = document.createElement(tag);
+      if (text !== undefined) e.textContent = text;
+      if (cls) e.className = cls;
+      return e;
+    };
+
+    const render = () => {
+      const values: Record<string, number> = {};
+      for (const input of calc.inputs) {
+        const box = form.elements.namedItem(input.id) as HTMLInputElement;
+        const n = box.valueAsNumber;
+        values[input.id] = Number.isFinite(n) && n >= 0 ? n : 0;
+      }
+      const r = calc.compute(values);
+      const dl = el("dl", undefined, "results");
+      for (const row of r.rows) {
+        const div = el("div", undefined, row.strong ? "strong" : undefined);
+        div.append(el("dt", row.label), el("dd", row.value));
+        dl.append(div);
+      }
+      const parts: Node[] = [dl];
+      if (r.note) parts.push(el("p", r.note, "note"));
+      if (r.table) {
+        const t = el("table", undefined, "calc-table");
+        t.append(el("caption", r.table.caption));
+        const head = el("tr");
+        for (const h of r.table.head) {
+          const th = el("th", h);
+          th.setAttribute("scope", "col");
+          head.append(th);
+        }
+        const thead = el("thead");
+        thead.append(head);
+        t.append(thead);
+        const body = el("tbody");
+        for (const row of r.table.rows) {
+          const tr = el("tr");
+          for (const c of row) tr.append(el("td", c));
+          body.append(tr);
+        }
+        t.append(body);
+        parts.push(t);
+      }
+      out.replaceChildren(...parts);
+    };
+
+    form.addEventListener("input", render);
+    form.addEventListener("submit", (e) => e.preventDefault());
+  }
+</script>

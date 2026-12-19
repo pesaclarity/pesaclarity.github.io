@@ -111,19 +111,22 @@ for (const { name, html } of pages) {
     assert.equal(inline.length, 1, "one inline script, the theme switch");
     assert.equal(inline[0][1], "", "the theme script has no attributes");
     assert.match(inline[0][2], /data-theme-switch/);
-    // Any other script is the search, the docs' controls, the analyser or
-    // the home demo: files of this site, each on the pages that use it.
+    // Any other script is the search, the docs' controls, the analyser, the
+    // home demo or a calculator: files of this site, each on the pages that
+    // use it.
     for (const [, attrs, body] of scripts.filter((s) => /\ssrc=/.test(s[1]))) {
       assert.match(
         attrs,
         new RegExp(
-          `src="${base}/_astro/(Search|DocBody|analyse|Demo)[^"]+\\.js"`,
+          `src="${base}/_astro/(Search|DocBody|analyse|Demo|CalcScript)[^"]+\\.js"`,
         ),
       );
       assert.equal(body.trim(), "");
       if (/DocBody/.test(attrs)) assert.match(name, /^docs\/[^/]+\/[^/]+\//);
       else if (/analyse/.test(attrs)) assert.equal(name, "analyse/index.html");
       else if (/Demo/.test(attrs)) assert.equal(name, "index.html");
+      else if (/CalcScript/.test(attrs))
+        assert.match(name, /^learn\/calculators\/[^/]+\/index\.html$/);
       else assert.match(html, /data-search-input/);
     }
     assert.doesNotMatch(html, /\son[a-z]+="/i);
@@ -499,9 +502,32 @@ test("Impact: linked from home and every footer, with honest goals", () => {
   }
 });
 
+test("every calculator labels its inputs and says how it works and what it assumes", () => {
+  const calcs = pages.filter((p) =>
+    /^learn\/calculators\/[^/]+\/index\.html$/.test(p.name),
+  );
+  assert.equal(calcs.length, 5, "five calculators");
+  for (const { name, html } of calcs) {
+    const inputs = [...html.matchAll(/<input[^>]*\sid="(in-[a-z0-9-]+)"/gi)];
+    assert.ok(inputs.length >= 3, `${name}: inputs`);
+    for (const [, id] of inputs)
+      assert.match(html, new RegExp(`<label for="${id}"`), `${name}: ${id}`);
+    assert.match(html, /aria-live="polite"/, `${name}: results announced`);
+    assert.match(html, /id="how-title"/, `${name}: how it works`);
+    assert.match(html, /What it assumes/, `${name}: assumptions`);
+    assert.match(
+      html,
+      /aren't\s+financial, tax or legal advice/,
+      `${name}: not advice`,
+    );
+  }
+});
+
 test("every Learn guide names who wrote it, when it was checked and its sources", () => {
-  const guides = pages.filter((p) =>
-    /^learn\/[^/]+\/index\.html$/.test(p.name),
+  const guides = pages.filter(
+    (p) =>
+      /^learn\/[^/]+\/index\.html$/.test(p.name) &&
+      p.name !== "learn/calculators/index.html",
   );
   assert.ok(guides.length >= 3, "the guides are built");
   for (const { name, html } of guides) {
