@@ -43,7 +43,7 @@ const threats = [
   {
     when: "If a fake app uploads",
     title: "The vault checks the app",
-    body: "The vault checks with Google or Apple that each backup comes from the genuine app.",
+    body: "On iPhone, the vault checks with Apple that each backup comes from the genuine app. The same check for Android isn't switched on yet.",
   },
   {
     when: "If someone studies the models",
@@ -172,8 +172,8 @@ const threats = [
         </div>
         <p class="caption source">
           Other services see a little too: Shorebird for app patches, GitHub for
-          the larger Ask model and, if you count money in other currencies, the
-          exchange-rate service.{" "}
+          the larger Ask model and, each time the app opens, at most every 12
+          hours, the exchange-rate service.{" "}
           <a href={withBase("/privacy/")}>Everything the app sends</a>. The
           server's own account:{" "}
           <a href={withBase("/docs/server/overview/")}>Server overview</a>.
