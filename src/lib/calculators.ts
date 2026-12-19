@@ -380,7 +380,7 @@ export const calculators: Calculator[] = [
         value: 5,
         unit: "%",
         group: "The invoice",
-        hint: "Use 0 if they don't.",
+        hint: "In Kenya, KRA sets 5% for professional, consultancy, management and training fees paid to residents, and 3% for contractual fees. Use 0 if they don't withhold.",
       },
       {
         id: "received",
@@ -452,7 +452,7 @@ export const calculators: Calculator[] = [
       "The exchange gain or loss is what the client sent × (rate when it arrived − rate on the invoice).",
     ],
     assumptions: [
-      "Withholding tax is a percentage of the whole invoice.",
+      "Withholding tax is a percentage of the whole invoice. The rates in the hint are KRA's, checked 19 December 2026.",
       "Bank charges were taken off on the way, so the client did send them.",
       "Tax rules for exchange gains and the rate KRA expects you to use can differ from this. Check with KRA or a tax adviser.",
     ],
