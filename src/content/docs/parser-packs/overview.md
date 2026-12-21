@@ -5,8 +5,8 @@ section: "parser-packs"
 order: 5
 repo: "ujumbe-parsers"
 path: "README.md"
-commit: "07ad926149776c1918720dd8fb6a2ea599c8c592"
-source: "https://github.com/pesaclarity/ujumbe-parsers/blob/07ad926149776c1918720dd8fb6a2ea599c8c592/README.md"
+commit: "176b792fe095291dfd5ba286112beedfd5250c42"
+source: "https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/README.md"
 edit: "https://github.com/pesaclarity/ujumbe-parsers/edit/main/README.md"
 ---
 SMS parser packs and the pure Dart engine that reads them (and M-Pesa statements), for [Pesa Clarity](https://github.com/pesaclarity/docs). Each institution (M-Pesa, Airtel Money, Co-operative Bank, Equity, I&M, KCB, Loop, Standard Chartered and, with your help, many more) gets a YAML pack of regex rules with synthetic sample messages. The engine reads only the senders a user has selected, turns each message into a typed transaction with amounts in integer cents, keeps a hash instead of the raw text, drops messages a pack knows are not transactions (such as a declined card payment), and sends anything else it cannot read to the user's review inbox. It has no Flutter dependency, so it runs in phone isolates and with plain Dart on any machine.
@@ -158,4 +158,4 @@ Checks run on your machine, not on GitHub; see [CONTRIBUTING.md](/docs/parser-pa
 
 ## Licence
 
-Apache-2.0, see [LICENSE](https://github.com/pesaclarity/ujumbe-parsers/blob/07ad926149776c1918720dd8fb6a2ea599c8c592/LICENSE). Packs and fixtures are under the same licence so banks, fintechs and other projects can use them freely. The Pesa Clarity name and logo are trademarks and are not covered by this licence.
+Apache-2.0, see [LICENSE](https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/LICENSE). Packs and fixtures are under the same licence so banks, fintechs and other projects can use them freely. The Pesa Clarity name and logo are trademarks and are not covered by this licence.

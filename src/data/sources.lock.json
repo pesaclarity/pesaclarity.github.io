@@ -7,7 +7,7 @@
     },
     "ujumbe-parsers": {
       "ref": "main",
-      "commit": "07ad926149776c1918720dd8fb6a2ea599c8c592"
+      "commit": "176b792fe095291dfd5ba286112beedfd5250c42"
     },
     "rayo": {
       "ref": "main",
@@ -19,7 +19,7 @@
     },
     "pesaclarity-backend": {
       "ref": "main",
-      "commit": "b19922b52c9bcc72ecf0d31f8e98bcc6b996690e"
+      "commit": "4cc5dc591068d8d913a774f6179c16c6bc52ae84"
     },
     ".github": {
       "ref": "main",
@@ -27,24 +27,24 @@
     },
     "docs": {
       "ref": "main",
-      "commit": "b8ed803f493564b5b1f487b1566e9e02567e1061"
+      "commit": "bd04580a50023f5fb2264955110eb1ae435371b4"
     }
   },
   "dates": {
     "parsers@0.1.0": "2026-10-27"
   },
   "files": {
-    "src/content/docs/app/repositories.md": "08fa07f72e16180e2cc73eb019de2e75448af7662ea437d7dbdfa90209bc5e31",
+    "src/content/docs/app/repositories.md": "255e3415be5cbc0ddf953988800bcd999e834434ebf874b9001508696f0414fe",
     "src/content/docs/app/performance-budget.md": "a2173c7b89a9e82bcf73b7dba5d9a982b8176997dddd063aae0a1924a74aee6a",
     "src/content/docs/app/auto-categorise.md": "6abbf2c07b6b8f2d19bd9307c41520327d42aac59de3f9391c40b0f77eefbdae",
     "src/content/docs/app/message-reader.md": "902a9aefdb4dcd0635255d04b485e1a8e37ce5df58499bc3d238a71bf42bd032",
     "src/content/docs/app/runtime-overhead.md": "2ffc512ea1f811002f6fa82423e2dc4d79c64c7ff715d53456b9930e290cdc7e",
-    "src/content/docs/parser-packs/overview.md": "a435ca3758fd0c082df06c967e704d1fbde4a444f9a302ebae373dec1fd61ceb",
-    "src/content/docs/parser-packs/write-a-parser-pack.md": "6acbecde990ae2a36587488a4a585d848431823754bbd08d64e06a05a21a85f4",
-    "src/content/docs/parser-packs/signing-and-releases.md": "e640864b9d6374f8cdde7970a0912d2fa675e97a82f312fa43902806ef8092d6",
-    "src/content/docs/parser-packs/signing-packs.md": "4d92022118fe9c2efb7ea15ebf9da9cb5f8680085308ac8ed26c3145be0f872b",
-    "src/content/docs/parser-packs/example-messages.md": "206e12de9c05777a264d445c70d1d49c3fe52f238456164a38ef2a123849f89a",
-    "src/content/docs/parser-packs/contributing.md": "5b4b266c0875c22ee6a0c51c0afccfce4efd476999b7c89d774d70ba8280dfed",
+    "src/content/docs/parser-packs/overview.md": "08bf1b593af945cc1d3c583b3af5a7f7f294b511b2da66c0ffd63fe091b56b7f",
+    "src/content/docs/parser-packs/write-a-parser-pack.md": "0b1db35cf20eec0a74006e117e811ea3d64616cfca117a8c896208ab6ced7ff2",
+    "src/content/docs/parser-packs/signing-and-releases.md": "412b6ebe42a34d188d9497c48236b3272f0a519c8fc0b79dea9334621f29c6d0",
+    "src/content/docs/parser-packs/signing-packs.md": "79d44a28531a66d0c239f11dfd3c5f4e2c7a285170f4d491309781afc68537ae",
+    "src/content/docs/parser-packs/example-messages.md": "7a683acc41ca14232ca4e6e8af2f9177aaa5425ee038690ff486f48e5b83793d",
+    "src/content/docs/parser-packs/contributing.md": "97bba8f2ccf081eba68856352feebae2f1dfe675f3e3e280192dd4facd58a788",
     "src/content/docs/rayo/overview.md": "bb393a4a0c791e17095a301144fad17a273a4f5bbc04e24da8bc26fe87aeeb05",
     "src/content/docs/rayo/getting-started.md": "d5c9491745308ce07a5cd7719709c64888e2235b762fb8d6b7645d5d561bdd7f",
     "src/content/docs/rayo/concepts.md": "6a6b4eeba06b6bfbfa1f1b13eaa60e8ceb65cb6f4caacf12eb93a4b2bac8d0c2",
@@ -67,19 +67,19 @@
     "src/content/docs/ml/dp-sgd-review.md": "1fb68e58eee064312d637b12982b7612d5acf396c7006d566978790af1910ef3",
     "src/content/docs/ml/privacy-audit.md": "b2a0c8e88fbe55de6f887c19755f17010198ddff4bbb3399ffda9e119a7456ad",
     "src/content/docs/ml/model-weights.md": "2efdf4bb17ff213c26ed331842c3f52343602c7627aaf2462970f08854228b6d",
-    "src/content/docs/server/overview.md": "847f036f52183d97593fb59082c08647b86ebd8a3ebf47d3f154bacaad9c0f68",
-    "src/content/docs/server/deploying.md": "6a0cbb6ed122113e43c3e1caf8902fd63f7ce2f1b166b92730bf6ba4b41c9249",
-    "src/content/docs/server/settings-on-cloud-run.md": "4f3cdc805d358147e11ba780014148513b3bee58eb86f648e170ecfcb754635d",
-    "src/content/docs/server/settings-in-github.md": "8f0adbacd7d304aef5d0411530a46cc35997a4f5f600376541ad076566c4b614",
+    "src/content/docs/server/overview.md": "1b67dea03b66e9f4ec2a152cf96178b2788d10be0e6908d5e30540a5cf36eb25",
+    "src/content/docs/server/deploying.md": "bde223ca625ab0999fcbe0c7889dcd38c2ed3855bd623f7078e31894a4beaf4d",
+    "src/content/docs/server/settings-on-cloud-run.md": "8dc2fa0c50c62e43192c7a3f25643102a9845c7d321c28062b1faba55b62274e",
+    "src/content/docs/server/settings-in-github.md": "d426db076c166dba8d07aae6636c1820a018bc44dd4aa46444e584fa7c3ad1cb",
     "src/content/docs/security/security-policy.md": "dbff86d98468f02284034ece448fd5abce19541ca6d7de2107811e9994b89979",
-    "src/content/docs/security/pinned-certificate-authorities.md": "de0de36924074662e650c6eba6b51a2b4cb9ffc57dd505812331af57b6553390",
-    "src/content/docs/security/federated-learning.md": "f78a4474e870cea3c3c475c9d773026c30870daa960c01522a23ce5ec1ee84a0",
+    "src/content/docs/security/pinned-certificate-authorities.md": "54008ffcf65ba32c646adf6809ae745cf32473fcba6ce9a05597a3a65de46222",
+    "src/content/docs/security/federated-learning.md": "6db48374f1a1064b8555251415c7ba0c1051ffae9d53001d5785297d5eb015fa",
     "src/content/docs/verify/reproducible-builds.md": "ea477498e9a60ce09e25c2c109ca6f154bb4bee8f5a026e8842817b7fedca8cc",
     "src/content/docs/verify/releasing.md": "a4f9083dff1041b1738f35bd4f6a67c076114dd610c1df7690414c1911e23a1c",
     "src/content/docs/contribute/contributing.md": "2682bd683addba6366455104f9565961f0a9daee0f8b257956b3d2cfa978023b",
     "src/content/docs/contribute/code-of-conduct.md": "f19091d3c1cf809761c83f4580c4d3d76e75f074fad11073e94ed293da08c9b8",
     "src/data/changes/app.md": "297b659d02c25646d8660051e09f502747db9e7e12a15a1de56a03f9ac6b7137",
-    "src/data/changes/parsers.md": "6b5399ab5d16376942ab6a1d276df96deb0215eef5f0bc4306a24ae536599561",
+    "src/data/changes/parsers.md": "189c5533dad84a4be3a3c59dfa8bd4e10c8d587a12d021ef7522ccc2c0c40e00",
     "src/data/changes/rayo.md": "e494c6357503c3e55efa6fa6adf045aaa915e0fea18e715b80a955a3afdbfa4a",
     "src/data/changes/ml.md": "911b6683aeaf3fa359d6777dcb6ff82643d2d3222010518106ac882ab10a5963",
     "src/data/changes/server.md": "e14e57fcaecb82a19222d171bc43fe3fc3bb1deb9e5d1cb153484261720713b7"

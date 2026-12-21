@@ -5,8 +5,8 @@ section: "parser-packs"
 order: 10
 repo: "ujumbe-parsers"
 path: "CONTRIBUTING.md"
-commit: "07ad926149776c1918720dd8fb6a2ea599c8c592"
-source: "https://github.com/pesaclarity/ujumbe-parsers/blob/07ad926149776c1918720dd8fb6a2ea599c8c592/CONTRIBUTING.md"
+commit: "176b792fe095291dfd5ba286112beedfd5250c42"
+source: "https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/CONTRIBUTING.md"
 edit: "https://github.com/pesaclarity/ujumbe-parsers/edit/main/CONTRIBUTING.md"
 ---
 Thank you for helping. The code of conduct, security policy and general contribution terms are the organisation defaults in [pesaclarity/.github](https://github.com/pesaclarity/.github). Please report security issues privately as described there, not in public issues.

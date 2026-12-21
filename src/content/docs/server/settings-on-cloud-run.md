@@ -5,8 +5,8 @@ section: "server"
 order: 35
 repo: "pesaclarity-backend"
 path: "docs/specs/0001-settings-live-on-cloud-run.md"
-commit: "b19922b52c9bcc72ecf0d31f8e98bcc6b996690e"
-source: "https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/docs/specs/0001-settings-live-on-cloud-run.md"
+commit: "4cc5dc591068d8d913a774f6179c16c6bc52ae84"
+source: "https://github.com/pesaclarity/pesaclarity-backend/blob/4cc5dc591068d8d913a774f6179c16c6bc52ae84/docs/specs/0001-settings-live-on-cloud-run.md"
 edit: "https://github.com/pesaclarity/pesaclarity-backend/edit/main/docs/specs/0001-settings-live-on-cloud-run.md"
 ---
 **Status:** Implemented, then amended

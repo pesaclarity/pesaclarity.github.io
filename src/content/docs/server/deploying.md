@@ -5,8 +5,8 @@ section: "server"
 order: 34
 repo: "pesaclarity-backend"
 path: "docs/deploying.md"
-commit: "b19922b52c9bcc72ecf0d31f8e98bcc6b996690e"
-source: "https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/docs/deploying.md"
+commit: "4cc5dc591068d8d913a774f6179c16c6bc52ae84"
+source: "https://github.com/pesaclarity/pesaclarity-backend/blob/4cc5dc591068d8d913a774f6179c16c6bc52ae84/docs/deploying.md"
 edit: "https://github.com/pesaclarity/pesaclarity-backend/edit/main/docs/deploying.md"
 ---
 How the server runs in production, and the commands to set it up and look after it. Everything here runs from a terminal with `gcloud`, `gh` and `jq`, plus a few clicks in the Cloud Run and GitHub consoles. The design is in [specs 0001](/docs/server/settings-on-cloud-run/) and [0002](/docs/server/settings-in-github/).

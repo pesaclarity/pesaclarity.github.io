@@ -5,8 +5,8 @@ section: "security"
 order: 39
 repo: "docs"
 path: "spec/federated-learning.md"
-commit: "b8ed803f493564b5b1f487b1566e9e02567e1061"
-source: "https://github.com/pesaclarity/docs/blob/b8ed803f493564b5b1f487b1566e9e02567e1061/spec/federated-learning.md"
+commit: "bd04580a50023f5fb2264955110eb1ae435371b4"
+source: "https://github.com/pesaclarity/docs/blob/bd04580a50023f5fb2264955110eb1ae435371b4/spec/federated-learning.md"
 edit: "https://github.com/pesaclarity/docs/edit/main/spec/federated-learning.md"
 ---
 **Status:** Accepted (step 1 built: pesaclarity/pesaclarity-ml#26, pesaclarity/pesaclarity-app#154) · **Date:** 2026-11-04 · **Issues:** pesaclarity/pesaclarity-backend#8, pesaclarity/pesaclarity-app#27, pesaclarity/pesaclarity-ml#3
