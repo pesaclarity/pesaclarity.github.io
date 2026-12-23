@@ -5,8 +5,8 @@ section: "parser-packs"
 order: 7
 repo: "ujumbe-parsers"
 path: "docs/RELEASING.md"
-commit: "07ad926149776c1918720dd8fb6a2ea599c8c592"
-source: "https://github.com/pesaclarity/ujumbe-parsers/blob/07ad926149776c1918720dd8fb6a2ea599c8c592/docs/RELEASING.md"
+commit: "176b792fe095291dfd5ba286112beedfd5250c42"
+source: "https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/docs/RELEASING.md"
 edit: "https://github.com/pesaclarity/ujumbe-parsers/edit/main/docs/RELEASING.md"
 ---
 Each release of this package is also an over-the-air pack release: phones download the signed packs from the GitHub release and use them without waiting for an app update. This page covers how a release is made, how the signing key is kept, how to rotate it, and how the app trusts it.

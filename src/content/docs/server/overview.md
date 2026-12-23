@@ -5,8 +5,8 @@ section: "server"
 order: 33
 repo: "pesaclarity-backend"
 path: "README.md"
-commit: "b19922b52c9bcc72ecf0d31f8e98bcc6b996690e"
-source: "https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/README.md"
+commit: "4cc5dc591068d8d913a774f6179c16c6bc52ae84"
+source: "https://github.com/pesaclarity/pesaclarity-backend/blob/4cc5dc591068d8d913a774f6179c16c6bc52ae84/README.md"
 edit: "https://github.com/pesaclarity/pesaclarity-backend/edit/main/README.md"
 ---
 The server for [Pesa Clarity](https://github.com/pesaclarity/docs), the free, ad-free app for Android and iPhone that turns M-Pesa and bank messages into a daily plan. All analysis runs on the phone, so this server never sees a transaction. It has a few narrow jobs: sign people in (a one-time code sent by email, or Google on the Play Store build), keep a backup vault of files the phone has already encrypted and that the server cannot read, combine clipped, noised federated model updates under secure aggregation, answer the app's signed update check, count installs and take crash reports without identifiers ([ADR 0024](https://github.com/pesaclarity/docs/blob/main/decisions/0024-counting-installs-and-crash-reports.md)), and pass sealed updates between the phones of a shared space ([decision 0035](https://github.com/pesaclarity/docs/blob/main/decisions/0035-group-sync-through-the-backend.md)).
@@ -256,7 +256,7 @@ It prints the username and a random 24-character temporary password, once. Open 
 
 A shared space (a household, a chama) lives on each member's phone. The phones pass each other sealed `.pcshare` updates, by hand as files or through these routes ([decisions 0031](https://github.com/pesaclarity/docs/blob/main/decisions/0031-group-budgets.md), [0033](https://github.com/pesaclarity/docs/blob/main/decisions/0033-group-sync-server-on-celld.md) and [0035](https://github.com/pesaclarity/docs/blob/main/decisions/0035-group-sync-through-the-backend.md)). The server stores and passes on what the phones send and **never opens it**. It has no keys, never parses a batch and merges nothing; merging happens on the phones. The entries in a batch are sealed (AES-256-GCM, to one member). Not everything in the stored bytes is ciphertext, though: the app writes the file's true length in front of it, and the `.pcshare` file starts with a header in clear (random ids of the space, the file, the sender and the recipient, which space key sealed it, and the phone's time). Hiding those needs a change to the app's format ([decision 0035](https://github.com/pesaclarity/docs/blob/main/decisions/0035-group-sync-through-the-backend.md)).
 
-It is the wire protocol of the Worker in [`sync/`](https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/sync/README.md), which it replaces, so the app's `GroupSyncClient` needs no change. The app already uses this server's address when no `GROUP_SYNC_URL` is set.
+It is the wire protocol of the Worker in [`sync/`](https://github.com/pesaclarity/pesaclarity-backend/blob/4cc5dc591068d8d913a774f6179c16c6bc52ae84/sync/README.md), which it replaces, so the app's `GroupSyncClient` needs no change. The app already uses this server's address when no `GROUP_SYNC_URL` is set.
 
 | Call | Who | What |
 | --- | --- | --- |
@@ -407,8 +407,8 @@ Group sync waits on licence issuing (decision 0032); live notices over a WebSock
 - **Star [the app](https://github.com/pesaclarity/pesaclarity-app)** so more people find a private money app that runs on their phone.
 - Python and FastAPI help is welcome: deployment, retention jobs, and federated learning (see the open issues).
 - **Pick a first issue:** [good first issues](https://github.com/pesaclarity/pesaclarity-backend/issues?q=is%3Aopen+label%3A%22good+first+issue%22) or [help wanted](https://github.com/pesaclarity/pesaclarity-backend/issues?q=is%3Aopen+label%3A%22help+wanted%22).
-- **Read [CONTRIBUTING.md](https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/CONTRIBUTING.md)** before your first pull request. Never include real messages, statements or phone numbers.
+- **Read [CONTRIBUTING.md](https://github.com/pesaclarity/pesaclarity-backend/blob/4cc5dc591068d8d913a774f6179c16c6bc52ae84/CONTRIBUTING.md)** before your first pull request. Never include real messages, statements or phone numbers.
 
 ## Licence
 
-AGPL-3.0; see [LICENSE](https://github.com/pesaclarity/pesaclarity-backend/blob/b19922b52c9bcc72ecf0d31f8e98bcc6b996690e/LICENSE). If you run a modified version as a network service, you must offer its source to its users. A commercial licence is available on request for organisations that cannot accept the AGPL. The Pesa Clarity name and logo are trademarks and are not covered by the code licence.
+AGPL-3.0; see [LICENSE](https://github.com/pesaclarity/pesaclarity-backend/blob/4cc5dc591068d8d913a774f6179c16c6bc52ae84/LICENSE). If you run a modified version as a network service, you must offer its source to its users. A commercial licence is available on request for organisations that cannot accept the AGPL. The Pesa Clarity name and logo are trademarks and are not covered by the code licence.
