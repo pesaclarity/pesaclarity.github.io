@@ -5,8 +5,8 @@ section: "parser-packs"
 order: 9
 repo: "ujumbe-parsers"
 path: "docs/MESSAGES.md"
-commit: "176b792fe095291dfd5ba286112beedfd5250c42"
-source: "https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/docs/MESSAGES.md"
+commit: "785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f"
+source: "https://github.com/pesaclarity/ujumbe-parsers/blob/785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f/docs/MESSAGES.md"
 edit: "https://github.com/pesaclarity/ujumbe-parsers/edit/main/docs/MESSAGES.md"
 ---
 Every sample message the packs are tested with, generated from `packs/*/fixtures.yaml` by `tool/message_examples.dart`. Do not edit; regenerate with `dart run tool/message_examples.dart`.

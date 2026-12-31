@@ -5,8 +5,8 @@ section: "parser-packs"
 order: 6
 repo: "ujumbe-parsers"
 path: "README.md"
-commit: "176b792fe095291dfd5ba286112beedfd5250c42"
-source: "https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/README.md"
+commit: "785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f"
+source: "https://github.com/pesaclarity/ujumbe-parsers/blob/785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f/README.md"
 edit: "https://github.com/pesaclarity/ujumbe-parsers/edit/main/README.md"
 ---
 New banks, SACCOs and wallets are the main way to contribute. Every pack is gated by its own samples.

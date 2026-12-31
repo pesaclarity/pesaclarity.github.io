@@ -5,8 +5,8 @@ section: "parser-packs"
 order: 8
 repo: "ujumbe-parsers"
 path: "README.md"
-commit: "176b792fe095291dfd5ba286112beedfd5250c42"
-source: "https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/README.md"
+commit: "785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f"
+source: "https://github.com/pesaclarity/ujumbe-parsers/blob/785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f/README.md"
 edit: "https://github.com/pesaclarity/ujumbe-parsers/edit/main/README.md"
 ---
 Phones accept a downloaded pack only if its Ed25519 signature verifies against a key built into the app. The signature is detached: base64 of the signature over the exact bytes of `pack.yaml`, written to `pack.yaml.sig`.
@@ -19,4 +19,4 @@ dart run tool/sign_pack.dart --key-file /secure/place/ujumbe.seed packs/mpesa
 
 The tool refuses to sign a pack whose fixtures fail. Private keys stay outside the repo, in a hardware key or secrets manager; tests generate throwaway keys.
 
-Releases are signed by a GitHub Actions workflow: pushing a `v*` tag runs `tool/build_release.dart` to sign each pack and write a signed `index.json` listing them, then uploads them to the GitHub release for phones to download. A pack that needs a newer engine sets `min_engine: x.y.z` in `pack.yaml`, and older apps skip it (see "Engine versions" under [Adding an institution](https://github.com/pesaclarity/ujumbe-parsers/blob/176b792fe095291dfd5ba286112beedfd5250c42/README.md#adding-an-institution)). See [docs/RELEASING.md](/docs/parser-packs/signing-and-releases/) for the steps, key custody, rotation and where the app pins its keys.
+Releases are signed by a GitHub Actions workflow: pushing a `v*` tag runs `tool/build_release.dart` to sign each pack and write a signed `index.json` listing them, then uploads them to the GitHub release for phones to download. A pack that needs a newer engine sets `min_engine: x.y.z` in `pack.yaml`, and older apps skip it (see "Engine versions" under [Adding an institution](https://github.com/pesaclarity/ujumbe-parsers/blob/785e8e75b56ffd3cd372ab9fb72d8677ebcadd6f/README.md#adding-an-institution)). See [docs/RELEASING.md](/docs/parser-packs/signing-and-releases/) for the steps, key custody, rotation and where the app pins its keys.
