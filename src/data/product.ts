@@ -77,7 +77,7 @@ export const playBuild = {
  * network.ts were last checked against. Pages that promise their claims are
  * true say this version, not the one on Play, until someone checks again.
  */
-export const claimsChecked = "0.7.0";
+export const claimsChecked = "0.9.0";
 
 /** A provider whose SMS the Play build reads. Kenya only, in KES. */
 export interface Provider {
