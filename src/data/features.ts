@@ -112,17 +112,17 @@ export const featurePages: readonly FeaturePage[] = [
       {
         top: 27,
         title: "Safe to spend today",
-        body: "What you can spend today and still cover the bills due before your next money.",
+        body: "What you can spend today and still cover the bills due before your next money, and how much a day until payday.",
       },
       {
-        top: 41,
-        title: "Calculation",
-        body: "The sum behind it, line by line, from what's on hand to the daily amount.",
+        top: 42,
+        title: "Since payday",
+        body: "Money in, money out and the difference since your last payday, with the fees you paid.",
       },
       {
-        top: 71,
-        title: "For you",
-        body: "Bills due this week, and patterns worth knowing, such as your dearest weekday.",
+        top: 66,
+        title: "Coming up",
+        body: "Bills and payments due next, by date, with the calendar a tap away.",
       },
       {
         top: 86,
@@ -138,7 +138,7 @@ export const featurePages: readonly FeaturePage[] = [
           id: "income",
           title: "Money comes in",
           body: "Each M-Pesa or bank message becomes a record as it arrives. The app asks you once to confirm your salary, and asks about money in it can't place, such as a transfer from family.",
-          where: "Home › Financial health › Salary check, and Money in to sort",
+          where: "Home › Data checks › Salary check, and Money in to sort",
           example: {
             message:
               "XX00XX0000 Confirmed. You have received KES 42,000.00 from EXAMPLE EMPLOYER LTD. New M-PESA balance is KES 44,350.00.",
@@ -175,7 +175,7 @@ export const featurePages: readonly FeaturePage[] = [
           body: "Add rent, school fees and other bills once, set budgets by category with a warning before you go over, and tick bills off when they're paid. Safe to spend takes them all into account.",
           where: "Plan, and Plan › My plan",
           screen: "plan",
-          caption: "Plan: bills, budgets and what's left free.",
+          caption: "Plan: what's left this month, and each budget.",
         },
         {
           id: "debts",
@@ -183,7 +183,8 @@ export const featurePages: readonly FeaturePage[] = [
           body: "See your Debt-free by date and the order to pay debts off, with Fuliza counted as a debt. Set savings goals with a date, including money in Chumz, M-Shwari or Ziidi.",
           where: "Goals › Debts, and Goals",
           screen: "debts",
-          caption: "Debts: your Debt-free by date.",
+          caption:
+            "Debts: highest interest first, and what paying more a month would change.",
         },
         {
           id: "review",
@@ -191,7 +192,7 @@ export const featurePages: readonly FeaturePage[] = [
           body: "Insights shows spending by category and what changed since last month, fees and Fuliza charges as financial costs, possible leaks for you to confirm, and a financial health score out of 100.",
           where: "Insights",
           screen: "insights",
-          caption: "Insights: what changed this month.",
+          caption: "Insights: where this month's money went.",
         },
       ],
     },
@@ -199,7 +200,7 @@ export const featurePages: readonly FeaturePage[] = [
     rows: [
       {
         title: "Can I spend today?",
-        body: "One number at the top of Home. If your pay is irregular, bills due before your next money come off it first. Tap Calculation to see the sum behind it, line by line.",
+        body: "One number at the top of Home. If your pay is irregular, bills due before your next money come off it first. Tap Full calculation to see the sum behind it, line by line.",
         where: "Home › Safe to spend today",
         label: "live",
       },
@@ -224,7 +225,7 @@ export const featurePages: readonly FeaturePage[] = [
       {
         title: "Does a number look wrong?",
         body: "Report a total, balance or category that looks off. The report stays on your phone, and Home keeps it in view until you mark it resolved.",
-        where: "Home › Financial health › Report issue",
+        where: "Home › Data checks › Report issue",
         label: "live",
       },
       {
@@ -254,7 +255,7 @@ export const featurePages: readonly FeaturePage[] = [
       {
         title: "How much goes on needs?",
         body: "Mark each category as basic needs, secondary needs or luxuries, and Insights splits your spending that way.",
-        where: "Settings › Space settings › Spending priorities",
+        where: "Settings › Spending priorities",
         label: "live",
       },
       {
@@ -270,7 +271,11 @@ export const featurePages: readonly FeaturePage[] = [
         screen: "planMarkPaid",
         caption: "Plan: tick a bill off when it's paid.",
       },
-      { screen: "debts", caption: "Debts: your Debt-free by date." },
+      {
+        screen: "debts",
+        caption:
+          "Debts: highest interest first, and what paying more a month would change.",
+      },
       {
         screen: "issueSheet",
         caption: "Report a number that looks wrong. It stays on your phone.",
@@ -303,14 +308,14 @@ export const featurePages: readonly FeaturePage[] = [
         body: "Split by cash, M-Pesa and credit, next to a usual day of the week.",
       },
       {
-        top: 51,
-        title: "Bought, got paid, paid",
-        body: "One tap to record stock or a cost, a customer paying, or paying a supplier.",
+        top: 50,
+        title: "Bought, got paid, paid, close day",
+        body: "One tap to record stock or a cost, a customer paying or paying a supplier, or to close the day and count the drawer.",
       },
       {
         top: 63,
-        title: "Close the day",
-        body: "Count the cash and see whether the drawer matches.",
+        title: "Waiting for payment",
+        body: "M-Pesa sales and purchases waiting for their message. Each matches on its own when the message names the customer or its code; otherwise you tap to confirm.",
       },
       {
         top: 86,
@@ -347,7 +352,7 @@ export const featurePages: readonly FeaturePage[] = [
           body: "Share it as a picture, PDF or text on WhatsApp or SMS, or print it on a Bluetooth receipt printer. Add your logo, till number, M-PESA QR and KRA PIN once, in Settings.",
           where: "After a sale › Share receipt or Print",
           screen: "receipt",
-          caption: "Share or print a receipt with the M-Pesa code.",
+          caption: "Share or print a receipt.",
         },
         {
           id: "credit",
@@ -375,7 +380,7 @@ export const featurePages: readonly FeaturePage[] = [
           id: "close",
           title: "Close the day",
           body: "See what should be in the drawer, enter the cash you counted, and keep a note of any difference or book it. Payments that aren't matched to a sale wait here to be matched. It works even if you close at 2, 4 or 6 am.",
-          where: "Today › Close the day",
+          where: "Today › Close day",
           screen: "closeDay",
           caption: "Does the drawer match?",
         },
@@ -460,7 +465,7 @@ export const featurePages: readonly FeaturePage[] = [
       {
         title: "Does the drawer match?",
         body: "Count the cash and see what should be there, even if you close at 2, 4 or 6 am.",
-        where: "Today › Close the day",
+        where: "Today › Close day",
         label: "live",
       },
       {
@@ -504,24 +509,24 @@ export const featurePages: readonly FeaturePage[] = [
     },
     notes: [
       {
-        top: 33,
+        top: 31,
+        title: "Outstanding",
+        body: "What clients owe, how much of it is overdue and how late, in the client's currency.",
+      },
+      {
+        top: 51,
         title: "Do next",
         body: "Hours not yet billed, late invoices and money in that isn't matched to an invoice.",
       },
       {
-        top: 57,
-        title: "Outstanding",
-        body: "What clients owe, in their currency, by how late it is.",
-      },
-      {
-        top: 68,
-        title: "Received this month",
-        body: "What has arrived, with nothing converted into one total.",
+        top: 69,
+        title: "Owed by",
+        body: "Each client who owes you, how much and how late, with Clients a tap away.",
       },
       {
         top: 93,
-        title: "Withholding tax certificates",
-        body: "Tax clients held back, with their certificates.",
+        title: "Received this month",
+        body: "What clients have paid this month, in each currency.",
       },
     ],
     workflow: {

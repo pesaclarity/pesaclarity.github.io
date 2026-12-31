@@ -2,7 +2,7 @@
 title: "Find your way around Personal"
 description: "Personal is your own money. Five tabs hold it: Home, Activity, Plan, Goals and Insights, with Settings at the top of Home."
 order: 3
-updated: 2026-12-18
+updated: 2026-12-31
 screen: insights
 screenCaption: "Insights. Tap any figure to see the payments behind it. All records are made up."
 ---
@@ -11,11 +11,11 @@ Personal is the space for your own money, and the one the app starts in. Five ta
 
 ## The five tabs
 
-1. **Home** leads with what is safe to spend today, then what is left this month, bills coming up and your financial health.
-2. **Activity** lists every transaction, newest first. Search it, or filter by account and type.
-3. **Plan** splits your money across bills, debts, savings and living, and shows spending by category.
-4. **Goals** holds what you are saving for, and **Debts**: your debt-free date, the payoff order, with Fuliza counted as a debt.
-5. **Insights** shows what changed this month and where your money goes.
+1. **Home** leads with what is safe to spend today, then money in and out since payday, what is coming up, and any data checks that need you.
+2. **Activity** lists every transaction, newest first. Search it, or filter by type, account and time.
+3. **Plan** shows what is left this month, where the month is heading, and each budget against what you have spent.
+4. **Goals** holds what you are saving for, then **Borrowing and lending**: your debts with the date they clear, money you lent, and your net worth.
+5. **Insights** shows where this month's money went, by category, against last month.
 
 ## Settings
 

@@ -2,7 +2,7 @@
 title: "Organise your categories"
 description: "Rename, reorder, move, merge or archive categories, and add subcategories one level deep. Every total stays the same."
 order: 2
-updated: 2026-12-18
+updated: 2026-12-31
 appVersion: 0.7.0
 screen: categoriesReorganise
 screenCaption: "Reorganise: categories with their subcategories. All records are made up."
@@ -12,7 +12,7 @@ Each space has its own categories. You can shape them to fit how you think about
 
 ## Find them
 
-Tap **Settings** at the top right of Home, then **Categories** under **Space settings**. In a consulting space, Settings is under **More**.
+Tap **Settings** at the top right of Home, then **Categories** under **This space**. In a consulting space, Settings is under **More**.
 
 Search for a category, or tap one to open it.
 
