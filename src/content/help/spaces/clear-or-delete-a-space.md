@@ -3,7 +3,7 @@ title: "Clear or delete a space"
 description: "Clear a space's records and keep its settings, or delete the space. Either way you can keep a locked copy for 30 days."
 order: 4
 updated: 2026-12-18
-appVersion: 0.7.0
+appVersion: 0.9.0
 ---
 
 You can clear a space's records and keep the space, or delete the space and its file. Either way, you can keep a locked copy on your phone for 30 days in case you change your mind.

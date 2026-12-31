@@ -2,8 +2,8 @@
 title: "Move transactions to another space"
 description: "When a payment lands in the wrong space, such as a sale on your personal M-Pesa line, move it. It goes with its category, and does not come back."
 order: 3
-updated: 2026-12-18
-appVersion: 0.7.0
+updated: 2026-12-31
+appVersion: 0.9.0
 ---
 
 When a payment lands in the wrong space, such as a sale paid to your personal M-Pesa number, move it to the right one. Transactions are never edited, only recategorised or moved.
@@ -26,9 +26,9 @@ When a payment lands in the wrong space, such as a sale paid to your personal M-
 
 - They move, not copy: the space they leave will not have them any more.
 - Only the transactions go. Payees stay where they were.
-- Each one goes with its account, matched by bank or name in the other space.
+- The account it came from keeps its balance. In the other space, it shows on an account named for that one, such as **Your M-Pesa** for a payment from Personal. One you typed in goes on the account with the same name there.
 - Reading the same message again does not bring it back.
 
 ## A line used for both
 
-In a business, **Settings › Business or personal** sets each account to the business, **Personal** or **Both**. For a line used for both, business Home asks about each recent payment: **Was this for the business?** Tap **Business sale** (or **Business cost** for money out) or **Personal**. Tap **Always do this for** that person to have their payments sorted from then on.
+In a business, **Settings › Business or personal** sets each account to the business, **Personal** or **Both**. For a line used for both, business Home asks about each recent payment: **Was this for the business?** Tap **Business sale** (or **Business cost** for money out) or **Personal**. Leave **Always do this for** that person on to have their payments sorted from then on.
