@@ -10,7 +10,7 @@ import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import NextStep from "../components/NextStep.astro";
 import { faqGroups } from "../data/faq";
-import { doesNot, playBuild } from "../data/product";
+import { claimsChecked, doesNot, playBuild } from "../data/product";
 import { links, supportMail } from "../data/site";
 
 const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
@@ -23,7 +23,7 @@ const href = (h: string) => (h.startsWith("/") ? withBase(h) : h);
   <PageHead
     crumbs={[{ href: withBase("/help/"), label: "Help" }]}
     title="Before you install"
-    lead={`Straight answers about privacy, the SMS permission, banks and backups. Everything here is true for the Google Play version (${playBuild.version}).`}
+    lead={`Straight answers about privacy, the SMS permission, banks and backups. ${claimsChecked === playBuild.version ? `Everything here is true for the Google Play version (${playBuild.version}).` : `Everything here was checked against version ${claimsChecked} of the app; Google Play has ${playBuild.version}.`}`}
   >
     <nav aria-label="Topics">
       <ul class="section-links">

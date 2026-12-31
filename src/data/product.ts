@@ -15,6 +15,8 @@
  * request that added it.
  */
 
+import play from "./play.json";
+
 export type Status = "live" | "testing" | "planned";
 
 export const statusLabel: Record<Status, string> = {
@@ -54,14 +56,28 @@ export const labels: Record<FeatureLabel, { word: string; meaning: string }> = {
 };
 
 /**
- * The version on Google Play, read from the listing. GitHub's "latest"
- * release can be ahead of Play, so the site never infers this from it.
+ * The version on Google Play, read from the store listing before each build
+ * by tool/play-listing.mjs (src/data/play.json is the committed fallback).
+ * GitHub's "latest" release can be ahead of Play, so the site never infers
+ * this from it.
  */
 export const playBuild = {
-  version: "0.7.0",
-  updated: "17 December 2026",
-  minAndroid: "7.0",
+  version: play.version,
+  updated: new Date(`${play.updated}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }),
+  minAndroid: play.minAndroid,
 } as const;
+
+/**
+ * The app version the claims in this file, features.ts, faq.ts and
+ * network.ts were last checked against. Pages that promise their claims are
+ * true say this version, not the one on Play, until someone checks again.
+ */
+export const claimsChecked = "0.7.0";
 
 /** A provider whose SMS the Play build reads. Kenya only, in KES. */
 export interface Provider {

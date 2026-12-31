@@ -17,6 +17,7 @@ import {
   coverageLabel,
   doesNot,
   labels,
+  claimsChecked,
   playBuild,
   providers,
 } from "../../data/product";
@@ -137,8 +138,9 @@ const labelList = (Object.keys(labels) as FeatureLabel[]).map((status) => ({
       })}
     </ul>
     <p class="caption routes-note">
-      Everything is in the Google Play version ({playBuild.version}) unless it's
-      marked otherwise.
+      {claimsChecked === playBuild.version
+        ? `Everything is in the Google Play version (${playBuild.version}) unless it's marked otherwise.`
+        : `Labels were checked against version ${claimsChecked}. Google Play has ${playBuild.version}, so some features marked In testing may already be there.`}
     </p>
   </PageHead>
 
