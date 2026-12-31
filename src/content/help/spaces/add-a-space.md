@@ -2,8 +2,8 @@
 title: "Add a space"
 description: "A space keeps one part of your life apart, such as a business, a household or a savings group, with its own accounts, plan and records."
 order: 1
-updated: 2026-12-18
-appVersion: 0.7.0
+updated: 2026-12-31
+appVersion: 0.9.0
 screen: spaces
 screenCaption: "Spaces: Personal, a business and a household. All records are made up."
 ---
@@ -12,7 +12,7 @@ A space keeps one part of your life apart, such as a business, your household or
 
 ## Add a space
 
-1. On **Home**, tap the space chip at the top. **Your spaces** opens.
+1. On **Home**, tap the space's name at the top left. **Your spaces** opens.
 2. Tap **Add a space**.
 3. Give it a name, such as Vegetable stall, and choose its kind.
 4. Leave **Default categories** on to start with the usual categories for that kind, or turn it off to start with only the app's own and make your own.
@@ -31,7 +31,7 @@ A business then asks what it sells, and adds categories to match, such as Packag
 - **Farm**: inputs, labour and harvest sales.
 - **Something else**: a project or anything to keep apart.
 
-Each kind starts with its own categories, such as rent collected, repairs and caretaker for a rental. To change them later, see [Organise your categories](/help/spaces/organise-categories/). Home for a space that is not Personal leads with its own figure, such as profit this month for a business.
+Each kind starts with its own categories, such as rent collected, repairs and caretaker for a rental. To change them later, see [Organise your categories](/help/spaces/organise-categories/). Home for a space that is not Personal leads with its own figure, such as profit this month for a rental.
 
 ## Which money goes where
 
@@ -39,6 +39,6 @@ An account's messages land in the space that reads it. When one line is used for
 
 ## Switch spaces
 
-Tap the space chip at the top of Home and choose a space. To choose which one the app opens in, tap **Open the app in** under **Your spaces**: **The last space you used**, a space you pick, or **Ask each time**.
+Tap the space's name at the top left of Home and choose a space. To choose which one the app opens in, tap **Open the app in** under **Your spaces**: **The last space you used**, a space you pick, or **Ask each time**.
 
 All spaces use the same app lock, and the same sign-in.

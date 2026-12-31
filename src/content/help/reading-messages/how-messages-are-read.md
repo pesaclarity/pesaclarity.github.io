@@ -2,8 +2,8 @@
 title: "How the app reads your messages"
 description: "The app reads SMS only from the banks and wallets you tick, keeps the amount, date, fee and payee, and deletes the text. It all happens on your phone."
 order: 1
-updated: 2026-12-18
-appVersion: 0.7.0
+updated: 2026-12-31
+appVersion: 0.9.0
 ---
 
 The app reads SMS only from the banks and wallets you tick. From each message it keeps the amount, date, fee, balance and who you paid, then deletes the message text. All of it happens on your phone.
@@ -32,8 +32,8 @@ When a bank words a message in a way the app has not seen, the message reader on
 
 ## Read your messages again
 
-When the app's readers improve, Home may say that messages were read again, with how many payments were found or updated. To read them again yourself, open **Settings › Accounts › Add or remove accounts** and, under **Read messages again**, tap **Read again**.
+When the app's readers improve, **Things to sort** on Home may say that messages were read again, with how many payments were found or updated. To read them again yourself, open **Settings › Accounts › Add or remove accounts** and, under **Read messages again**, tap **Read again**.
 
 ## Which banks and wallets
 
-M-Pesa, Airtel Money, Co-operative Bank, Equity Bank, I&M Bank, KCB, Loop and Standard Chartered. To add yours, see [Add your bank](https://github.com/pesaclarity/ujumbe-parsers) on GitHub.
+M-Pesa, Airtel Money, Co-operative Bank, Equity Bank, Etica Capital, I&M Bank, KCB, NCBA Bank, NCBA Loop and Standard Chartered. [What it reads from each](/features/#works-with) is on the Product page. To add yours, see [Add your bank](https://github.com/pesaclarity/ujumbe-parsers) on GitHub.

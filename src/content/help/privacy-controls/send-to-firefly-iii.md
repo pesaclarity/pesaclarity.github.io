@@ -2,7 +2,8 @@
 title: "Send to Firefly III"
 description: "If you run your own Firefly III server, Pesa Clarity can send your transactions to it, one way. They go only to your server, never to ours."
 order: 4
-updated: 2026-12-18
+updated: 2026-12-31
+appVersion: 0.9.0
 ---
 
 [Firefly III](https://github.com/firefly-iii/firefly-iii) is a free personal finance manager that you run on your own server, often at home. If you use it, Pesa Clarity can send it the transactions it reads from your M-Pesa and bank messages, so you don't type them again.
@@ -27,11 +28,11 @@ The token stays in your phone's secure storage. It is never in a backup, a log o
 
 ## Set it up
 
-1. On **Home**, tap **Settings** at the top right, then **Firefly III**, under **App settings**.
+1. On **Home**, tap **Settings** at the top right, then **More app settings**, then **Firefly III**, under **Connections**.
 2. Under **Your server**, type the **Server address**, such as `https://firefly.example.home`.
 3. Paste the token into **Personal access token**. Tap the eye to see what you pasted.
 4. Tap **Check connection**. The app says **Connected to Firefly III** and the version it found.
-5. Under **What to send**, switch on each space you want to send. Each space goes as a tag with its name.
+5. Under **What to send**, every space starts switched on. Switch off any you don't want to send. Each space goes as a tag with its name.
 6. Choose **Send from**: 1 January this year (the usual), the 1st of this month, or **Everything**.
 7. Tap **Start sending**. The first send can take a while. If you close the app, it carries on next time.
 
@@ -58,13 +59,13 @@ On iPhone, the first time the app reaches a server on your home network, the pho
 
 ## What is sent
 
-- **Spaces** become tags: each transaction is tagged with its space's name and `pesaclarity`.
+- **Spaces** become tags: each transaction is tagged with its space's name and `pesaclarity`, and with any tags you gave it.
 - **Accounts**: your M-Pesa, bank and Cash accounts become asset accounts. Fuliza, loans and debts you owe become liabilities. A space's own accounts carry its name, such as "M-Pesa · Example Shop".
 - **Payees** become expense or revenue accounts, so Firefly III's reports by payee work. A payee you haven't named yet goes as "Not named yet", tagged `pesaclarity-to-name`, and is changed when you name it.
 - **Categories** go by name. Firefly III makes any it doesn't have.
 - **Fees**: an M-Pesa or bank fee goes as a separate withdrawal to the expense account "Fees", so your totals match Pesa Clarity's.
 - **Opening balances**: each account starts with its balance in Pesa Clarity on the Send from day, 1 January this year unless you chose another. Transactions before that day are not sent. If you move Send from earlier, the older transactions are sent and the opening balances change.
-- **The M-Pesa code** and the time go in each transaction's notes and date.
+- **The M-Pesa code** or bank reference, and any note you added, go in each transaction's notes. The time goes in its date.
 
 Message text is never sent (the app doesn't keep it). Goals, budgets, invoices and stock are not sent either.
 

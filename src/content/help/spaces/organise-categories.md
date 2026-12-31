@@ -3,7 +3,7 @@ title: "Organise your categories"
 description: "Rename, reorder, move, merge or archive categories, and add subcategories one level deep. Every total stays the same."
 order: 2
 updated: 2026-12-31
-appVersion: 0.7.0
+appVersion: 0.9.0
 screen: categoriesReorganise
 screenCaption: "Reorganise: categories with their subcategories. All records are made up."
 ---
@@ -26,7 +26,7 @@ A payment with no subcategory stays plain Transport. Every subcategory still add
 
 ## Reorder and move
 
-- Tap **Reorganise** at the top of Categories, then drag a category to reorder it, or tap it to move it.
+- Tap **Reorder** at the top of Categories, then drag a category to reorder it, or tap it to move it.
 - To put a category under another one, open it, tap the menu at the top right, then **Move under another category**. If it has a budget, the budget moves with it.
 
 ## Merge two categories

@@ -5,7 +5,7 @@ order: 4
 updated: 2026-12-18
 screen: currencies
 screenCaption: "Activity with a rent payment in KES and about USD 193.50 under it. All records are made up."
-appVersion: 0.7.0
+appVersion: 0.9.0
 ---
 
 Your totals, budgets and goals show in one base currency, such as KES. Each transaction keeps the currency it moved in, and is converted at the rate of its day.

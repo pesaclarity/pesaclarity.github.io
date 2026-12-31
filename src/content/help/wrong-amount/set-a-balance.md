@@ -5,7 +5,7 @@ order: 2
 updated: 2026-12-18
 screen: home
 screenCaption: "Home. Settings is the round button at the top right. All records are made up."
-appVersion: 0.7.0
+appVersion: 0.9.0
 ---
 
 When you know what an account really holds, type it in. The app records the difference as a correction, which you can undo.

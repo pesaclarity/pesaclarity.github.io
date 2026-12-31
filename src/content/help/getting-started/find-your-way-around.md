@@ -5,6 +5,7 @@ order: 3
 updated: 2026-12-31
 screen: insights
 screenCaption: "Insights. Tap any figure to see the payments behind it. All records are made up."
+appVersion: 0.9.0
 ---
 
 Personal is the space for your own money, and the one the app starts in. Five tabs at the bottom hold it: **Home**, **Activity**, **Plan**, **Goals** and **Insights**.
@@ -26,9 +27,10 @@ Personal is the space for your own money, and the one the app starts in. Five ta
 The figure on Home is what you can spend today and still cover your bills.
 
 - With a salary and a plan, it comes from your monthly plan.
+- With no day-to-day budget, once it has a week of your spending, it is what a usual day costs you, less what you have spent today. It is never more than the money you have after the bills due before your next money.
 - Otherwise it takes the money you have, less the bills due before your next money and 10% kept back, and spreads it over the days until then. It is never more than you usually spend on a day like today.
 
-You told the app how money comes to you during setup. To change it, open **Settings › Income sources**.
+You told the app how money comes to you during setup. To change it, open **Settings › More for this space › Income sources**.
 
 ## Hide your amounts
 

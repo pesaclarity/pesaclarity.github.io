@@ -2,9 +2,10 @@
 title: "Which download is for me?"
 description: "Most Android phones take the app from Google Play. There is also an F-Droid build without Google services, and a test build for iPhone."
 order: 2
-updated: 2026-12-18
+updated: 2026-12-31
 screen: support
 screenCaption: "Support Pesa Clarity, which only the F-Droid build shows. All records are made up."
+appVersion: 0.9.0
 ---
 
 There are two Android builds: the Google Play build, and the F-Droid build without Google services. Almost everything is in both; the few differences are below.
@@ -22,7 +23,7 @@ The Google Play build can also:
 
 - sign in with **Continue with Google**, as well as with an email code;
 - back up to **My Google Drive**, once the app shows it as ready rather than coming soon;
-- import a past M-Pesa statement from **Settings › Import statement**.
+- import a past M-Pesa statement from **Settings › Backup and data › Import statement**.
 
 The F-Droid build:
 
