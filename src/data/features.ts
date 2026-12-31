@@ -180,7 +180,7 @@ export const featurePages: readonly FeaturePage[] = [
         {
           id: "debts",
           title: "Debts and savings",
-          body: "See your Debt-free by date and the order to pay debts off, with Fuliza counted as a debt. Set savings goals with a date, including money in Chumz, M-Shwari or Ziidi.",
+          body: "See the month you'll be debt-free and the order to pay debts off, with Fuliza counted as a debt. Set savings goals with a date, including money in Chumz, M-Shwari or Ziidi.",
           where: "Goals › Debts, and Goals",
           screen: "debts",
           caption:
@@ -230,7 +230,7 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "When will I be debt-free?",
-        body: "Your Debt-free by date and what to pay off first, with Fuliza counted as a debt. You can keep track of who you lent money to as well.",
+        body: "The month you'll be debt-free and what to pay off first, with Fuliza counted as a debt. You can keep track of who you lent money to as well.",
         where: "Goals › Debts",
         label: "live",
       },
@@ -330,8 +330,8 @@ export const featurePages: readonly FeaturePage[] = [
         {
           id: "sell",
           title: "Ring up a sale",
-          body: "Tap items or type an amount, then take cash, M-Pesa, bank, credit or a split. Stock goes down, and the M-Pesa or bank message is matched to the sale when it arrives.",
-          where: "Today › + (Sell)",
+          body: "Tap items or type an amount, then take cash, M-Pesa, bank, credit or a split. Stock goes down. When the M-Pesa or bank message arrives, it matches the sale on its own if it names the customer or its code; otherwise the app suggests it for you to confirm.",
+          where: "Today › +, then Sell",
           example: {
             message:
               "XX00XX0000 Confirmed. Ksh450.00 received from EXAMPLE CUSTOMER on 5/11/26 at 10:42 AM. New Account balance is Ksh8,210.00.",
@@ -440,8 +440,8 @@ export const featurePages: readonly FeaturePage[] = [
       },
       {
         title: "Ring up a sale",
-        body: "Tap items or type an amount, take cash, M-Pesa, bank or credit, and the M-Pesa message matches itself to the sale.",
-        where: "Today › + (Sell)",
+        body: "Tap items or type an amount, take cash, M-Pesa, bank or credit. The M-Pesa message matches the sale on its own when it names the customer; otherwise you confirm it with a tap.",
+        where: "Today › +, then Sell",
         label: "live",
       },
       {
