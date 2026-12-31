@@ -52,7 +52,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "A random number your phone makes each month, sent with the update check. It isn't made from anything about you.",
     when: "With the update check",
     default: "On",
-    stop: "Settings › Privacy › Count this phone in monthly totals",
+    stop: "Settings › Privacy and security › Privacy › Count this phone in monthly totals",
     short:
       "A random number, so we know how many phones use it. You can switch it off.",
   },
@@ -64,7 +64,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "The app and system version, the chip type and details of the fault. You see it all first.",
     when: "After the app closes because of a fault",
     default: "Asks each time",
-    stop: "Settings › Privacy: choose Never send",
+    stop: "Settings › Privacy and security › Privacy: choose Never send",
     short: "Only if you say yes, after seeing what would be sent.",
   },
   {
@@ -75,7 +75,7 @@ export const networkCalls: readonly NetworkCall[] = [
       "App ID, release and patch number, platform, chip type and an installation ID, sent to Shorebird.",
     when: "When the app opens",
     default: "On",
-    stop: "Can't be switched off in the Google Play build. Settings › About › Update automatically decides whether a patch downloads without asking.",
+    stop: "Can't be switched off in the Google Play build. Update automatically, in the Support group of Settings, decides whether a patch downloads without asking.",
   },
   {
     id: "sign-in",
@@ -131,4 +131,4 @@ export const networkCalls: readonly NetworkCall[] = [
 
 /** What the F-Droid build does differently. */
 export const fdroidNote =
-  "The F-Droid build on our download page checks for updates and counts phones like the Google Play build. You can switch the count off in Settings › Privacy.";
+  "The F-Droid build on our download page checks for updates and counts phones like the Google Play build. You can switch the count off in Settings › Privacy and security › Privacy.";
