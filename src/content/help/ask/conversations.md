@@ -2,10 +2,10 @@
 title: "Ask's conversations and settings"
 description: "Each space keeps its own Ask conversations, on your phone, for as long as you choose. Backups leave them out."
 order: 2
-updated: 2026-12-18
+updated: 2026-12-31
 screen: askConversations
 screenCaption: "Ask's conversations, grouped under Today, This week and Earlier. All records are made up."
-appVersion: 0.7.0
+appVersion: 0.9.0
 ---
 
 Each space keeps its own Ask conversations, encrypted on your phone, for as long as you choose. Backups leave them out, and they never leave the phone.
@@ -24,7 +24,7 @@ A saved answer keeps the numbers of the day you asked, and says **Numbers as of*
 
 ## Ask settings
 
-Open **Settings › Ask**, or in a conversation tap **More**, then **AI assistant**. Apart from **Show Ask**, the settings are for the space you have open.
+Open **Settings › More app settings › Ask**, or in a conversation tap **More**, then **AI assistant**. Apart from **Show Ask**, the settings are for the space you have open.
 
 - **Show Ask**: the bar and the button on Home. Switch it off to hide Ask in every space.
 - **Save conversations**: on this phone, in each space. Switch it off to keep none.

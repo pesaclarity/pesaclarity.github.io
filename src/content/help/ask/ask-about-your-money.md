@@ -5,7 +5,7 @@ order: 1
 updated: 2026-12-18
 screen: ask
 screenCaption: "Ask, answering how much was spent on food last month, with suggestions for what to ask next. All records are made up."
-appVersion: 0.7.0
+appVersion: 0.9.0
 ---
 
 Ask answers questions about your money in your own words, such as "How much did I spend on food last month?". Small models inside the app read your question and word the answer, on your phone. Every number comes from your own records.
