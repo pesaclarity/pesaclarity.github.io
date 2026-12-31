@@ -3,7 +3,7 @@ title: Setting aside money for bills
 description: Add your bills to Plan so rent and school fees come off what's safe to spend before the money is gone. A worked example with example figures.
 question: How do I stop spending the rent money?
 order: 2
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 The easiest way to avoid spending the rent is to never count it as spending money in the first place. When you put each bill in Plan with its due date, Pesa Clarity takes it off your safe-to-spend amount until the bill is paid.
@@ -39,7 +39,7 @@ If she hadn't set a date in My plan, the app would plan one week at a time, and 
 3. Choose **Repeats** or **One-off**. For a bill that repeats, pick **How often** it comes (every week, month, three months or year) and the **First due date**.
 4. Give it a name and an amount, then save.
 
-When you pay the bill, the app matches its M-Pesa or bank message to it for you. If you paid in cash or some other way, tap **Mark paid**, and you can add a photo or PDF under **Proof (optional)** if you want to keep a record.
+When you pay the bill, the app looks for its M-Pesa or bank message. It links it on its own only when it is sure, such as when you have put the payment in the bill's category; otherwise it shows the likely payment for you to confirm. If you paid in cash or some other way, tap **Mark paid**, and you can add a photo or PDF under **Proof (optional)** if you want to keep a record.
 
 ## Getting a reminder
 
