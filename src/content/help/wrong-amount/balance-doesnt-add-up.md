@@ -2,7 +2,7 @@
 title: "When a balance doesn't add up"
 description: "Each account's balance comes from its messages. When a balance and the money in and out before it disagree, the app shows where the gap is and helps you close it."
 order: 1
-updated: 2026-12-18
+updated: 2026-12-31
 appVersion: 0.7.0
 ---
 
@@ -10,7 +10,7 @@ Each account's balance comes from its messages. When the balance one message rep
 
 ## Where you see it
 
-- On **Home**, under **Financial health**, **Reported balances** says which account's latest balance is off, and by how much. Tap **Check**.
+- On **Home**, under **Data checks**, **Reported balances** says which account's latest balance is off, and by how much. Tap **Check**.
 - Or tap **Settings** at the top right of Home, then **Accounts**, then **Balances**, then **Check all balances**.
 
 Both open **Balance check**. It says how many things there are to fix, and lists the accounts that already match.
@@ -37,7 +37,7 @@ Until you add what is missing or add a correction, the gap is kept as not yet so
 
 In the Personal space, if a total, balance or category looks wrong and you can't find why, report it.
 
-1. On **Home**, under **Financial health**, tap **Report** next to **Report issue**. Or tap **Calculation** on the Safe to spend card, then **Report issue**.
+1. On **Home**, under **Data checks**, tap **Report issue**. Or tap **Full calculation** under Safe to spend, then **Report issue**.
 2. Choose what looks wrong, such as **Money out** or **Account balance**, and the account.
 3. Add what you expected and a note if you like, then tap **Report**.
 
