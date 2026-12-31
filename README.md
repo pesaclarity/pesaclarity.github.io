@@ -15,15 +15,16 @@ npm ci
 npm run dev       # http://localhost:4321
 ```
 
-| Command                           | What it does                                                                                                                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev`                     | Local dev server                                                                                                                                                                                 |
-| `npm run build`                   | Static build into `dist/`                                                                                                                                                                        |
-| `npm run preview`                 | Serve `dist/` locally                                                                                                                                                                            |
-| `npm run check`                   | Type and template checks (`astro check`, TypeScript strict)                                                                                                                                      |
-| `npm run format` / `format:check` | Prettier, with the Astro plugin                                                                                                                                                                  |
-| `npm test`                        | Checks the built site: only the theme script and search, the Content-Security-Policy, nothing loaded from other servers, titles, Open Graph, sitemap, the copied docs. Run after `npm run build` |
-| `npm run sync`                    | Copies the docs and changelogs from the other repositories again, at the pinned commits (`-- --update` moves the pins). See below                                                                |
+| Command                           | What it does                                                                                                                                                                                               |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                     | Local dev server                                                                                                                                                                                           |
+| `npm run build`                   | Static build into `dist/`                                                                                                                                                                                  |
+| `npm run preview`                 | Serve `dist/` locally                                                                                                                                                                                      |
+| `npm run check`                   | Type and template checks (`astro check`, TypeScript strict)                                                                                                                                                |
+| `npm run format` / `format:check` | Prettier, with the Astro plugin                                                                                                                                                                            |
+| `npm test`                        | Checks the built site: only the theme script and search, the Content-Security-Policy, nothing loaded from other servers, titles, Open Graph, sitemap, the copied docs. Run after `npm run build`           |
+| `npm run sync`                    | Copies the docs and changelogs from the other repositories again, at the pinned commits (`-- --update` moves the pins). See below                                                                          |
+| `npm run play`                    | Reads the version on Google Play, its update date and the lowest Android into `src/data/play.json`. The Pages workflow runs it before each build and keeps the committed file if the listing can't be read |
 
 `tool/check` runs the format check, `astro check`, build and the tests; the git hooks run it for you (see CONTRIBUTING.md).
 

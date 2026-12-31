@@ -46,6 +46,11 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # Reads the version on Google Play into src/data/play.json. If the
+      # listing can't be read, the committed file is used.
+      - name: Read the Google Play listing
+        run: node tool/play-listing.mjs
+        continue-on-error: true
       # Checks run in check.yml on every pull request and push to main, and
       # locally with tool/check; this job only builds.
       - name: Build
